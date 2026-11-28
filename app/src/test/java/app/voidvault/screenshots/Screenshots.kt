@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import app.voidvault.VoidApp
 import app.voidvault.ui.Route
-import app.voidvault.ui.Session
 import app.voidvault.ui.VoidRoot
 import app.voidvault.ui.screens.HealthKind
 import app.voidvault.vault.CardData
@@ -96,8 +95,7 @@ class Screenshots {
 
     @Test fun s07_health() {
         seed()
-        Session.lastScanAt = System.currentTimeMillis()
-        Session.breachCounts = mapOf(firstId("Netflix") to 3_861_401, firstId("X") to 10_713_794)
+        runBlocking { app.vault.recordBreachScan(mapOf(firstId("Netflix") to 3_861_401, firstId("X") to 10_713_794, firstId("GitHub") to 0)) }
         shot("07_health", 3200) { VoidRoot(app.vault, listOf(Route.Health)) }
     }
 

@@ -150,5 +150,31 @@ class VaultHardeningTest {
         assertNotEquals("1.1", Domains.registrable("192.168.1.1"))
     }
 
+    // ---- breach results persist across lock/unlock and expire when the password changes
+
+    @Test fun breachScanPersistsAndExpiresOnPasswordChange() = runBlocking {
+        val vm = fresh()
+        vm.create(pw.toCharArray())
+        val leaked = VaultItem(title = "Old", password = "password123")
+        val fine = VaultItem(title = "New", password = "Zq8!vT2#pL9@")
+        vm.importItems(listOf(leaked, fine))
+        val ids = vm.vault!!.items.associate { it.title to it.id }
+        vm.recordBreachScan(mapOf(ids["Old"]!! to 3_861_401, ids["New"]!! to 0))
+
+        vm.lock()
+        vm.unlock(pw.toCharArray())
+        val v = vm.vault!!
+        assertTrue(v.lastBreachScanAt > 0)
+        assertEquals(3_861_401, v.items.first { it.title == "Old" }.breachCount)
+        assertEquals(0, v.items.first { it.title == "New" }.breachCount)
+
+        // Changing the password (any code path) invalidates the stale result.
+        val old = v.items.first { it.title == "Old" }
+        vm.upsert(old.withPassword("a fresh long passphrase"))
+        assertEquals(null, vm.vault!!.items.first { it.title == "Old" }.breachCount)
+        vm.upsert(vm.vault!!.items.first { it.title == "New" }.copy(password = "changed-directly"))
+        assertEquals(null, vm.vault!!.items.first { it.title == "New" }.breachCount)
+    }
+
     @Suppress("unused") private fun never(): Nothing = fail("unreachable") as Nothing
 }

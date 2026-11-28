@@ -267,6 +267,19 @@ class VaultManager(private val context: Context, val settings: Settings) {
         v.copy(items = v.items.map { if (it.id == id) it.copy(lastUsedAt = System.currentTimeMillis()) else it })
     }
 
+    /** Persists breach-scan results (itemId → count) into the encrypted vault. */
+    suspend fun recordBreachScan(results: Map<String, Int>) = mutate { v ->
+        val now = System.currentTimeMillis()
+        v.copy(
+            items = v.items.map { item ->
+                val c = results[item.id]
+                if (c == null || item.password.isEmpty()) item
+                else item.copy(breach = BreachResult(c, now, passwordFingerprint(item.password)))
+            },
+            lastBreachScanAt = now,
+        )
+    }
+
     /**
      * Adds items, skipping exact duplicates (same title, username and password). Items whose id is
      * already taken get a fresh id, so a restored backup can never collide. Returns count added.

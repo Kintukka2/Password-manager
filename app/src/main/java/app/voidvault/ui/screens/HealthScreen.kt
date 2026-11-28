@@ -37,8 +37,8 @@ import app.voidvault.audit.HealthReport
 import app.voidvault.audit.PwnedPasswords
 import app.voidvault.ui.Navigator
 import app.voidvault.ui.Route
-import app.voidvault.ui.Session
 import app.voidvault.ui.components.ArrowLink
+import app.voidvault.ui.components.guard
 import app.voidvault.ui.components.OutlineButton
 import app.voidvault.ui.components.VoidIcons
 import androidx.compose.foundation.layout.heightIn
@@ -83,13 +83,17 @@ private fun HealthReport.items(kind: HealthKind): List<VaultItem> = when (kind) 
 private fun rememberReport(vm: VaultManager): HealthReport? {
     val state by vm.state.collectAsStateWithLifecycle()
     val items = (state as? VaultState.Unlocked)?.vault?.items ?: emptyList()
-    val breaches = Session.breachCounts
-    return remember(items, breaches) { HealthAnalyzer.analyze(items, breaches) }
+    return remember(items) {
+        val breaches = items.mapNotNull { i -> i.breachCount?.let { i.id to it } }.toMap()
+        HealthAnalyzer.analyze(items, breaches)
+    }
 }
 
 @Composable
 fun HealthScreen(vm: VaultManager, nav: Navigator) {
     val report = rememberReport(vm)
+    val vaultState by vm.state.collectAsStateWithLifecycle()
+    val lastScanAt = (vaultState as? VaultState.Unlocked)?.vault?.lastBreachScanAt ?: 0L
     val scope = rememberCoroutineScope()
     val toaster = LocalToaster.current
     val haptics = rememberHaptics()
@@ -109,8 +113,7 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
         scope.launch {
             try {
                 val result = PwnedPasswords.scan(items) { done, total -> progress = if (total == 0) 1f else done / total.toFloat() }
-                Session.breachCounts = result
-                Session.lastScanAt = System.currentTimeMillis()
+                if (!toaster.guard { vm.recordBreachScan(result) }) return@launch
                 val hits = result.count { it.value > 0 }
                 haptics.confirm()
                 toaster.show(if (hits == 0) "No breached passwords found" else "$hits breached password${if (hits == 1) "" else "s"} found")
@@ -153,6 +156,7 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
             when {
                 report == null -> ""
                 report.totalLogins == 0 -> "Nothing to audit yet."
+                lastScanAt == 0L && score >= 90 -> "Looks good. Run a breach scan to be sure."
                 score >= 90 -> "Airtight."
                 score >= 75 -> "Solid, with loose ends."
                 score >= 50 -> "Needs attention."
@@ -170,7 +174,7 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
                 kind == HealthKind.REUSED -> r.reused.sumOf { it.size }
                 else -> r.items(kind).size
             }
-            val unknown = kind == HealthKind.BREACHED && Session.lastScanAt == 0L
+            val unknown = kind == HealthKind.BREACHED && lastScanAt == 0L
             Hairline()
             Row(
                 Modifier
@@ -211,8 +215,8 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
             VSpace(8.dp)
             MonoLabel("Scanning · ${(progress * 100).toInt()}%", color = VoidColors.Accent)
         } else {
-            OutlineButton(if (Session.lastScanAt == 0L) "Run breach scan" else "Scan again", Modifier.fillMaxWidth(), icon = VoidIcons.ShieldCheck) { scan() }
-            if (Session.lastScanAt != 0L) { VSpace(10.dp); MonoLabel("Last scan ${relativeTime(Session.lastScanAt)}", color = VoidColors.TextMuted) }
+            OutlineButton(if (lastScanAt == 0L) "Run breach scan" else "Scan again", Modifier.fillMaxWidth(), icon = VoidIcons.ShieldCheck) { scan() }
+            if (lastScanAt != 0L) { VSpace(10.dp); MonoLabel("Last scan ${relativeTime(lastScanAt)}", color = VoidColors.TextMuted) }
         }
         VSpace(48.dp)
     }
@@ -250,7 +254,7 @@ fun HealthListScreen(vm: VaultManager, nav: Navigator, kind: HealthKind) {
                         Text(item.title, style = VoidType.BodyLarge, color = VoidColors.TextPrimary)
                         Text(
                             when (kind) {
-                                HealthKind.BREACHED -> "Seen ${Session.breachCounts[item.id] ?: 0} times"
+                                HealthKind.BREACHED -> "Seen ${item.breachCount ?: 0} times"
                                 HealthKind.OLD -> "Changed ${relativeTime(item.passwordUpdatedAt)}"
                                 else -> item.subtitle
                             },

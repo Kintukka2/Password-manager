@@ -9,6 +9,19 @@ enum class ItemType { LOGIN, CARD, NOTE }
 @Serializable
 data class HistoryEntry(val password: String, val retiredAt: Long)
 
+/**
+ * Result of the last breach check for an item. Stored inside the encrypted vault. [pwHash] is a
+ * truncated SHA-256 of the password that was checked, so the result silently expires the moment the
+ * password changes, whichever code path changed it.
+ */
+@Serializable
+data class BreachResult(val count: Int, val checkedAt: Long, val pwHash: String)
+
+fun passwordFingerprint(password: String): String {
+    val d = java.security.MessageDigest.getInstance("SHA-256").digest(password.toByteArray(Charsets.UTF_8))
+    return d.take(8).joinToString("") { "%02x".format(it) }
+}
+
 @Serializable
 data class CardData(
     val holder: String = "",
@@ -39,7 +52,12 @@ data class VaultItem(
     val passwordUpdatedAt: Long = System.currentTimeMillis(),
     val lastUsedAt: Long = 0,
     val history: List<HistoryEntry> = emptyList(),
+    val breach: BreachResult? = null,
 ) {
+    /** Breach count from the last scan, or null if never scanned or the password changed since. */
+    val breachCount: Int?
+        get() = breach?.takeIf { password.isNotEmpty() && it.pwHash == passwordFingerprint(password) }?.count
+
     val subtitle: String
         get() = when (type) {
             ItemType.LOGIN -> username.ifBlank { primaryHost ?: "" }
@@ -64,6 +82,8 @@ data class Vault(
     val updatedAt: Long = System.currentTimeMillis(),
     /** Monotonic counter; detects rollback to an older copy of the vault file. */
     val revision: Long = 0,
+    /** When the last breach scan completed (0 = never). */
+    val lastBreachScanAt: Long = 0,
 )
 
 /**
