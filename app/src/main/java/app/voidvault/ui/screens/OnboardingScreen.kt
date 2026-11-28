@@ -247,7 +247,7 @@ private fun EnableBiometric(vm: VaultManager, onFinish: () -> Unit) {
             runCatching { vm.biometricEnrollCipher() }.onSuccess { cipher ->
                 Biometric.prompt(
                     act, cipher, "Enable fingerprint unlock", negative = "Cancel",
-                    onSuccess = { c -> vm.enableBiometric(c); haptics.confirm(); onFinish() },
+                    onSuccess = { c -> runCatching { vm.enableBiometric(c) }.onSuccess { haptics.confirm(); onFinish() }.onFailure { error = "Vault locked · try again" } },
                     onError = { error = it },
                 )
             }.onFailure { error = it.message }

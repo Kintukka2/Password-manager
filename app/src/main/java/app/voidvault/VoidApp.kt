@@ -27,6 +27,7 @@ class VoidApp : Application() {
         vault = VaultManager(this, settings)
         clipboard = SecureClipboard(this)
         app.voidvault.generator.Strength.init(this)
+        vault.onLocked = { clipboard.clearPending() }
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) = vault.onAppForegrounded()

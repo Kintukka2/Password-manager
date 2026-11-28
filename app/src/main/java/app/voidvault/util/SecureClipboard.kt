@@ -27,12 +27,18 @@ class SecureClipboard(private val context: Context) {
         cm.setPrimaryClip(clip)
         pending?.let(handler::removeCallbacks)
         if (clearAfterSeconds > 0) {
-            val r = Runnable {
-                val current = cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()
-                if (current == value) cm.clearPrimaryClip()
-            }
+            // Android 10+ hides the clipboard from background apps, so we can't check whether it
+            // still holds our value. Clear unconditionally: losing a newer clip beats leaking a secret.
+            val r = Runnable { cm.clearPrimaryClip(); pending = null }
             pending = r
             handler.postDelayed(r, clearAfterSeconds * 1000L)
         }
+    }
+
+    /** Clears immediately if a copied secret is still pending its timer (called on lock). */
+    fun clearPending() {
+        val r = pending ?: return
+        handler.removeCallbacks(r)
+        r.run()
     }
 }

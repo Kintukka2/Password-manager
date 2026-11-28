@@ -54,6 +54,7 @@ import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.VoidField
 import app.voidvault.ui.components.VoidSheet
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.guard
 import app.voidvault.ui.components.rememberHaptics
 import app.voidvault.ui.theme.Motion
 import app.voidvault.ui.theme.Space
@@ -259,7 +260,7 @@ private fun ItemRow(vm: VaultManager, item: VaultItem, index: Int, modifier: Mod
                             val clear = vm.settings.current.clipboardClearSeconds
                             context.voidApp.clipboard.copy(item.title, secret, clearAfterSeconds = clear)
                             toaster.show(if (clear > 0) "Copied · clears in ${clear}s" else "Copied")
-                            scope.launch { vm.touch(item.id) }
+                            scope.launch { toaster.guard { vm.touch(item.id) } }
                         }
                     },
                 )

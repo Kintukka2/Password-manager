@@ -54,6 +54,7 @@ import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.VoidField
 import app.voidvault.ui.components.VoidSheet
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.guard
 import app.voidvault.ui.components.rememberHaptics
 import app.voidvault.ui.theme.Space
 import app.voidvault.ui.theme.VoidColors
@@ -151,7 +152,11 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
             val act = activity ?: return@ToggleRow
             if (!Biometric.available(act)) { toaster.show("No strong biometrics enrolled"); return@ToggleRow }
             Biometric.prompt(act, vm.biometricEnrollCipher(), "Enable fingerprint unlock", negative = "Cancel",
-                onSuccess = { c -> vm.enableBiometric(c); haptics.confirm(); toaster.show("Fingerprint enabled") },
+                onSuccess = { c ->
+                    runCatching { vm.enableBiometric(c) }
+                        .onSuccess { haptics.confirm(); toaster.show("Fingerprint enabled") }
+                        .onFailure { toaster.show("Vault locked · try again") }
+                },
                 onError = { toaster.show(it) })
         }
         CycleRow("Auto-lock", "After leaving the app", autoLockOptions, prefs.autoLockSeconds) { v -> vm.settings.update { it.copy(autoLockSeconds = v) } }
@@ -210,6 +215,10 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
                 }
             }
         }
+        if (vm.restoredFromBackup) {
+            VSpace(12.dp)
+            MonoLabel("⚠ opened the last-known-good copy · latest edit may be missing", color = VoidColors.Warn)
+        }
         if (vm.rollbackDetected) {
             VSpace(12.dp)
             MonoLabel("⚠ vault file is older than the last saved revision", color = VoidColors.Danger)
@@ -235,8 +244,8 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
             onConfirm = {
                 pending = null
                 scope.launch {
-                    val n = vm.importItems(p.result.items)
-                    haptics.confirm(); toaster.show("$n items sealed into vault")
+                    var n = 0
+                    if (toaster.guard { n = vm.importItems(p.result.items) }) { haptics.confirm(); toaster.show("$n items sealed into vault") }
                 }
             },
         )
@@ -246,7 +255,7 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
                 scope.launch {
                     try {
                         val v = vm.readBackup(p.text, pw)
-                        val n = vm.importItems(v.items)
+                        val n = vm.importItems(v.items) // errors fall through to the generic catch below
                         pending = null
                         haptics.confirm(); toaster.show("$n items restored")
                     } catch (e: WrongPasswordException) {
@@ -364,6 +373,10 @@ private fun ChangePasswordSheet(vm: VaultManager, onDismiss: () -> Unit) {
             VoidField(next, { next = it }, "New", secret = true)
             StrengthMeter(strength)
             VoidField(confirm, { confirm = it }, "Confirm new", secret = true, imeAction = ImeAction.Done)
+            Text(
+                "The vault is re-encrypted under a brand-new key. Fingerprint unlock resets (re-enable it after). Backups you exported earlier still open with the old password.",
+                style = VoidType.BodySmall, color = VoidColors.TextTertiary,
+            )
             error?.let { MonoLabel(it, color = VoidColors.Danger) }
             PrimaryButton(if (busy) "Re-sealing…" else "Change password  →", Modifier.fillMaxWidth(), enabled = ok && !busy) {
                 busy = true
@@ -374,6 +387,10 @@ private fun ChangePasswordSheet(vm: VaultManager, onDismiss: () -> Unit) {
                         haptics.confirm(); toaster.show("Master password changed"); onDismiss()
                     } catch (e: WrongPasswordException) {
                         haptics.reject(); error = "Current password is wrong"
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        error = e.message ?: "Could not change password"
                     } finally {
                         a.fill('\u0000'); b.fill('\u0000'); busy = false
                     }

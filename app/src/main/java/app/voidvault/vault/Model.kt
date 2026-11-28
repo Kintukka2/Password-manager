@@ -66,29 +66,82 @@ data class Vault(
     val revision: Long = 0,
 )
 
+/**
+ * Domain logic for autofill matching, backed by the full Public Suffix List (ICANN + private
+ * sections, bundled as a Java resource). IP literals and single-label hosts only match exactly,
+ * and hosts that are themselves public suffixes (e.g. "github.io") never share a registrable domain.
+ */
 object Domains {
-    private val multiPartTlds = setOf(
-        "co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "org.au", "co.nz", "co.jp",
-        "com.br", "com.mx", "co.in", "co.za", "com.sg", "com.hk", "com.tr", "com.cn",
-    )
+    private class Rules(val exact: Set<String>, val wildcard: Set<String>, val exception: Set<String>)
+
+    private val rules: Rules by lazy {
+        val exact = HashSet<String>(16_000); val wild = HashSet<String>(256); val exc = HashSet<String>(64)
+        val stream = Domains::class.java.getResourceAsStream("/public_suffix_list.dat")
+        stream?.bufferedReader(Charsets.UTF_8)?.useLines { lines ->
+            lines.forEach { raw ->
+                val l = raw.trim()
+                if (l.isEmpty() || l.startsWith("//")) return@forEach
+                val rule = toAscii(l.substringBefore(' '))
+                when {
+                    rule.startsWith("!") -> exc += rule.substring(1)
+                    rule.startsWith("*.") -> wild += rule.substring(2)
+                    else -> exact += rule
+                }
+            }
+        }
+        Rules(exact, wild, exc)
+    }
+
+    private val ipv4 = Regex("""^\d{1,3}(\.\d{1,3}){3}$""")
+
+    private fun toAscii(s: String): String =
+        runCatching { java.net.IDN.toASCII(s, java.net.IDN.ALLOW_UNASSIGNED) }.getOrDefault(s).lowercase()
 
     fun host(url: String): String? {
-        val s = url.trim().lowercase()
+        val s = url.trim()
         if (s.isEmpty()) return null
         val withScheme = if ("://" in s) s else "https://$s"
-        return runCatching { java.net.URI(withScheme).host?.removePrefix("www.") }.getOrNull()
+        val h = runCatching { java.net.URI(withScheme).host }.getOrNull()
+            ?: runCatching { java.net.URL(withScheme).host }.getOrNull()
+            ?: return null
+        return toAscii(h.trim('.', '[', ']')).removePrefix("www.").ifEmpty { null }
     }
 
-    /** Registrable domain ("accounts.google.com" → "google.com"). */
+    fun isIpOrSingleLabel(host: String): Boolean = ipv4.matches(host) || ':' in host || '.' !in host
+
+    /** The public suffix of [host] per PSL rules (default rule "*"). */
+    fun publicSuffix(host: String): String {
+        val labels = host.lowercase().trim('.').split('.')
+        val r = rules
+        var best: Int = labels.size - 1 // default rule "*": last label
+        for (i in labels.indices) {
+            val suffix = labels.subList(i, labels.size).joinToString(".")
+            if (suffix in r.exception) { best = i + 1; return labels.subList(best, labels.size).joinToString(".") }
+            val parent = if (i + 1 < labels.size) labels.subList(i + 1, labels.size).joinToString(".") else null
+            val matches = suffix in r.exact || (parent != null && parent in r.wildcard)
+            if (matches) { best = i; break } // first hit from the left is the longest rule
+        }
+        return labels.subList(best, labels.size).joinToString(".")
+    }
+
+    /** Registrable domain ("accounts.google.com" → "google.com"); the host itself when none exists. */
     fun registrable(host: String): String {
-        val parts = host.lowercase().trim('.').split('.')
-        if (parts.size <= 2) return parts.joinToString(".")
-        val lastTwo = parts.takeLast(2).joinToString(".")
-        return if (lastTwo in multiPartTlds) parts.takeLast(3).joinToString(".") else lastTwo
+        val h = host.lowercase().trim('.').removePrefix("www.")
+        if (isIpOrSingleLabel(h)) return h
+        val ps = publicSuffix(h)
+        if (ps == h) return h
+        val rest = h.removeSuffix(".$ps").split('.')
+        return rest.last() + "." + ps
     }
 
+    /** True when [itemUrl]'s host and [webDomain] belong to the same registrable domain. */
     fun matches(itemUrl: String, webDomain: String): Boolean {
-        val h = host(itemUrl) ?: return false
-        return registrable(h) == registrable(webDomain.removePrefix("www."))
+        val a = host(itemUrl) ?: return false
+        val b = host(webDomain) ?: return false
+        if (isIpOrSingleLabel(a) || isIpOrSingleLabel(b)) return a == b
+        val ra = registrable(a); val rb = registrable(b)
+        // A host that *is* a public suffix (github.io) has no registrable domain: exact only.
+        if (ra == publicSuffix(a) || rb == publicSuffix(b)) return a == b
+        return ra == rb
     }
 }

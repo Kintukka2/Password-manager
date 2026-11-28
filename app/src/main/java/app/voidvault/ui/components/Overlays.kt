@@ -56,6 +56,17 @@ class Toaster {
 
 val LocalToaster = staticCompositionLocalOf { Toaster() }
 
+/** Runs a vault operation; a lock mid-way or an I/O failure becomes a toast instead of a crash. */
+suspend fun Toaster.guard(block: suspend () -> Unit): Boolean = try {
+    block(); true
+} catch (e: kotlinx.coroutines.CancellationException) {
+    throw e
+} catch (e: app.voidvault.vault.VaultLockedException) {
+    show("Vault locked"); false
+} catch (e: Exception) {
+    show(e.message?.take(60) ?: "Something went wrong"); false
+}
+
 /** White bar, black mono text, rises from the bottom (2.4s). */
 @Composable
 fun BoxScope.ToastHost(toaster: Toaster) {

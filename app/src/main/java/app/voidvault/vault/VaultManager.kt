@@ -1,6 +1,7 @@
 package app.voidvault.vault
 
 import android.content.Context
+import android.os.SystemClock
 import app.voidvault.crypto.BiometricKey
 import app.voidvault.crypto.Crypto
 import kotlinx.coroutines.CoroutineScope
@@ -16,6 +17,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.FileOutputStream
+import java.util.UUID
 import javax.crypto.Cipher
 
 sealed interface VaultState {
@@ -24,19 +27,39 @@ sealed interface VaultState {
     data class Unlocked(val vault: Vault) : VaultState
 }
 
+/** Thrown by mutations when the vault was locked before or during the operation. */
+class VaultLockedException : IllegalStateException("Vault locked")
+
 /**
  * Owns the vault file, the in-memory vault key and the lock state. Process-wide singleton so the
  * app UI and the autofill service share one session.
+ *
+ * Concurrency model:
+ *  - [stateLock] guards the live session (key + envelope) and [epoch]. It is only ever held for
+ *    O(1) work, so [lock] can be called from the main thread at any moment without blocking.
+ *  - Every operation snapshots a *private copy* of the key under [stateLock], works on the copy,
+ *    and wipes it afterwards. [lock] wipes only the session's own copy, so it can never zero a key
+ *    another thread is using.
+ *  - [epoch] increments on every lock. A finished operation commits its result to the session only
+ *    if the epoch is unchanged; otherwise the vault stays locked.
+ *  - [io] serialises everything that reads-modifies-writes the file.
  */
 class VaultManager(private val context: Context, val settings: Settings) {
     private val file = File(context.filesDir, "vault.void")
     private val backup = File(context.filesDir, "vault.void.bak")
-    private val mutex = Mutex()
+    private val io = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private var dek: ByteArray? = null
-    private var envelope: VaultEnvelope? = null
+    private class Live(val dek: ByteArray, val env: VaultEnvelope)
+    private val stateLock = Any()
+    private var live: Live? = null          // guarded by stateLock
+    private var epoch = 0L                  // guarded by stateLock
+
     private var lockJob: Job? = null
+    @Volatile private var backgroundAt = 0L // elapsedRealtime when the app left the foreground; 0 = foreground
+
+    /** Called after every lock (e.g. to wipe a pending clipboard secret). */
+    var onLocked: (() -> Unit)? = null
 
     /** Set while the app deliberately leaves the foreground (file picker, QR scanner). */
     @Volatile var holdAutoLock: Boolean = false
@@ -50,28 +73,49 @@ class VaultManager(private val context: Context, val settings: Settings) {
     val isUnlocked: Boolean get() = _state.value is VaultState.Unlocked
 
     /** True if the file on disk is older than the newest revision this device has written. */
-    var rollbackDetected: Boolean = false
+    @Volatile var rollbackDetected: Boolean = false
         private set
+
+    /** True if the primary file was unreadable and the last-known-good copy was opened instead. */
+    @Volatile var restoredFromBackup: Boolean = false
+        private set
+
+    private data class Snapshot(val dek: ByteArray, val env: VaultEnvelope, val vault: Vault, val epoch: Long)
+
+    private fun snapshot(): Snapshot = synchronized(stateLock) {
+        val l = live ?: throw VaultLockedException()
+        val v = (_state.value as? VaultState.Unlocked)?.vault ?: throw VaultLockedException()
+        Snapshot(l.dek.copyOf(), l.env, v, epoch)
+    }
+
+    /** Commits a new session if no lock happened since [startEpoch]. Takes ownership of [dek]. */
+    private fun commit(startEpoch: Long, dek: ByteArray, env: VaultEnvelope, vault: Vault): Boolean = synchronized(stateLock) {
+        if (epoch != startEpoch) { Crypto.wipe(dek); return false }
+        live?.dek?.let { if (it !== dek) Crypto.wipe(it) }
+        live = Live(dek, env)
+        _state.value = VaultState.Unlocked(vault)
+        true
+    }
+
+    private fun currentEpoch(): Long = synchronized(stateLock) { epoch }
 
     // ---------------------------------------------------------------- lifecycle
 
     suspend fun create(password: CharArray) = withContext(Dispatchers.Default) {
-        mutex.withLock {
+        io.withLock {
+            val e = currentEpoch()
             val (env, key) = VaultCodec.create(password, Vault())
-            writeAtomic(env)
-            envelope = env
-            dek = key
+            writeAtomic(env, key, keepBackup = false)
             settings.lastRevision = 0
-            _state.value = VaultState.Unlocked(Vault())
+            commit(e, key, env, Vault())
         }
     }
 
     /** @throws WrongPasswordException */
     suspend fun unlock(password: CharArray) = withContext(Dispatchers.Default) {
-        mutex.withLock {
-            val env = readEnvelope()
-            val key = VaultCodec.unwrapKey(env, password)
-            open(env, key)
+        io.withLock {
+            val e = currentEpoch()
+            openWith(e) { env -> VaultCodec.unwrapKey(env, password) }
         }
     }
 
@@ -79,58 +123,95 @@ class VaultManager(private val context: Context, val settings: Settings) {
     fun biometricUnlockCipher(): Cipher? {
         if (!settings.current.biometricEnabled) return null
         val blob = settings.bioBlob ?: return null
-        val c = biometricKey.decryptCipher(blob.first)
+        val c = try {
+            biometricKey.decryptCipher(blob.first)
+        } catch (e: java.security.GeneralSecurityException) {
+            null
+        } catch (e: java.security.ProviderException) {
+            null
+        }
         if (c == null) disableBiometric()
         return c
     }
 
     suspend fun unlockWithBiometric(authenticated: Cipher) = withContext(Dispatchers.Default) {
-        mutex.withLock {
+        io.withLock {
+            val e = currentEpoch()
             val blob = settings.bioBlob ?: error("No biometric key")
             val key = authenticated.doFinal(blob.second)
-            open(readEnvelope(), key)
+            try {
+                openWith(e) { key.copyOf() }
+            } finally {
+                Crypto.wipe(key)
+            }
         }
+    }
+
+    /**
+     * Opens the primary vault file, falling back to the last-known-good copy if the primary is
+     * unreadable or fails authentication. [keyFor] derives the vault key for an envelope.
+     */
+    private fun openWith(startEpoch: Long, keyFor: (VaultEnvelope) -> ByteArray) {
+        val candidates = listOf(file, backup).filter { it.exists() }
+        if (candidates.isEmpty()) throw CorruptVaultException("Vault missing")
+        var firstError: Exception? = null
+        for ((i, f) in candidates.withIndex()) {
+            val env = try { VaultCodec.decode(f.readText()) } catch (e: Exception) { firstError = firstError ?: e; continue }
+            val key = try { keyFor(env) } catch (e: WrongPasswordException) {
+                // Wrong password on the primary is the user's answer; don't silently try older copies.
+                if (i == 0) throw e else { firstError = firstError ?: e; continue }
+            }
+            val v = try { VaultCodec.decryptPayload(env, key) } catch (e: Exception) {
+                Crypto.wipe(key); firstError = firstError ?: e; continue
+            }
+            rollbackDetected = v.revision < settings.lastRevision
+            restoredFromBackup = i > 0
+            if (commit(startEpoch, key, env, v)) settings.update { it.copy(failedAttempts = 0) }
+            return
+        }
+        throw firstError ?: CorruptVaultException("Vault unreadable")
     }
 
     fun biometricEnrollCipher(): Cipher = biometricKey.encryptCipher()
 
+    /** @throws VaultLockedException if the vault locked while the prompt was showing. */
     fun enableBiometric(authenticated: Cipher) {
-        val key = dek ?: error("Vault locked")
-        val ct = authenticated.doFinal(key)
-        settings.bioBlob = authenticated.iv to ct
-        settings.update { it.copy(biometricEnabled = true) }
+        val s = snapshot()
+        try {
+            val ct = authenticated.doFinal(s.dek)
+            settings.bioBlob = authenticated.iv to ct
+            settings.update { it.copy(biometricEnabled = true) }
+        } finally {
+            Crypto.wipe(s.dek)
+        }
     }
 
     fun disableBiometric() {
         settings.bioBlob = null
-        biometricKey.delete()
+        runCatching { biometricKey.delete() }
         settings.update { it.copy(biometricEnabled = false) }
-    }
-
-    private fun open(env: VaultEnvelope, key: ByteArray) {
-        val v = VaultCodec.decryptPayload(env, key)
-        rollbackDetected = v.revision < settings.lastRevision
-        envelope = env
-        dek?.let { Crypto.wipe(it) }
-        dek = key
-        settings.update { it.copy(failedAttempts = 0) }
-        _state.value = VaultState.Unlocked(v)
     }
 
     fun recordFailedAttempt() = settings.update { it.copy(failedAttempts = it.failedAttempts + 1) }
 
+    /** Wipes the key from memory. Safe to call from any thread, at any time. */
     fun lock() {
+        val wasUnlocked: Boolean
+        synchronized(stateLock) {
+            epoch++
+            live?.dek?.let { Crypto.wipe(it) }
+            live = null
+            wasUnlocked = _state.value is VaultState.Unlocked
+            if (wasUnlocked) _state.value = VaultState.Locked
+        }
         lockJob?.cancel()
-        dek?.let { Crypto.wipe(it) }
-        dek = null
-        envelope = null
-        if (_state.value is VaultState.Unlocked) _state.value = VaultState.Locked
+        if (wasUnlocked) onLocked?.invoke()
     }
 
     fun onAppBackgrounded() {
-        if (!isUnlocked || holdAutoLock) return
-        val secs = settings.current.autoLockSeconds
-        if (secs < 0) return // never
+        if (!isUnlocked) return
+        backgroundAt = SystemClock.elapsedRealtime()
+        val secs = timeoutSeconds() ?: return
         lockJob?.cancel()
         lockJob = scope.launch {
             delay(secs * 1000L)
@@ -139,8 +220,28 @@ class VaultManager(private val context: Context, val settings: Settings) {
     }
 
     fun onAppForegrounded() {
+        enforceTimeout()
         lockJob?.cancel()
+        backgroundAt = 0L
         holdAutoLock = false
+    }
+
+    /**
+     * Locks if the app has been in the background longer than the timeout. Uses elapsedRealtime,
+     * which keeps counting in deep sleep (coroutine delays don't). Call from any entry point.
+     */
+    fun enforceTimeout() {
+        val since = backgroundAt
+        if (since == 0L || !isUnlocked) return
+        val secs = timeoutSeconds() ?: return
+        if (SystemClock.elapsedRealtime() - since >= secs * 1000L) lock()
+    }
+
+    /** Effective timeout; while deliberately away (picker/scanner) it is capped, never infinite. */
+    private fun timeoutSeconds(): Int? {
+        val secs = settings.current.autoLockSeconds
+        if (secs < 0) return null // "never"
+        return if (holdAutoLock) maxOf(secs, 300) else secs
     }
 
     fun onScreenOff() {
@@ -166,51 +267,71 @@ class VaultManager(private val context: Context, val settings: Settings) {
         v.copy(items = v.items.map { if (it.id == id) it.copy(lastUsedAt = System.currentTimeMillis()) else it })
     }
 
-    /** Adds items, skipping exact duplicates (same title, username and password). Returns count added. */
+    /**
+     * Adds items, skipping exact duplicates (same title, username and password). Items whose id is
+     * already taken get a fresh id, so a restored backup can never collide. Returns count added.
+     */
     suspend fun importItems(items: List<VaultItem>): Int {
         var added = 0
         mutate { v ->
             val seen = v.items.map { Triple(it.title.lowercase(), it.username, it.password) }.toMutableSet()
-            val fresh = items.filter { seen.add(Triple(it.title.lowercase(), it.username, it.password)) }
+            val ids = v.items.mapTo(HashSet()) { it.id }
+            val fresh = items
+                .filter { seen.add(Triple(it.title.lowercase(), it.username, it.password)) }
+                .map { if (ids.add(it.id)) it else it.copy(id = UUID.randomUUID().toString()).also { c -> ids.add(c.id) } }
             added = fresh.size
             v.copy(items = v.items + fresh)
         }
         return added
     }
 
+    /** @throws VaultLockedException when locked before or during the write. */
     private suspend fun mutate(f: (Vault) -> Vault) = withContext(Dispatchers.Default) {
-        mutex.withLock {
-            val current = vault ?: error("Vault locked")
-            val key = dek ?: error("Vault locked")
-            val env = envelope ?: error("Vault locked")
-            val next = f(current).copy(updatedAt = System.currentTimeMillis(), revision = current.revision + 1)
-            val newEnv = env.copy(payload = VaultCodec.encryptPayload(key, next, env.kdf))
-            writeAtomic(newEnv)
-            envelope = newEnv
-            settings.lastRevision = next.revision
-            _state.value = VaultState.Unlocked(next)
+        io.withLock {
+            val s = snapshot()
+            try {
+                val next = f(s.vault).copy(updatedAt = System.currentTimeMillis(), revision = s.vault.revision + 1)
+                val newEnv = s.env.copy(payload = VaultCodec.encryptPayload(s.dek, next, s.env.kdf))
+                writeAtomic(newEnv, s.dek)
+                settings.lastRevision = next.revision
+                // The write is valid either way; only re-publish the session if still unlocked.
+                if (!commit(s.epoch, s.dek.copyOf(), newEnv, next)) throw VaultLockedException()
+            } finally {
+                Crypto.wipe(s.dek)
+            }
         }
     }
 
     // ---------------------------------------------------------------- master password, backup
 
-    /** @throws WrongPasswordException if [current] is wrong. */
+    /**
+     * Re-encrypts the vault under a brand-new vault key derived from [new] (fresh salt, fresh DEK),
+     * so an old envelope + old password can't decrypt anything written afterwards. The previous
+     * last-known-good copy is replaced and fingerprint unlock is reset (it wrapped the old key).
+     * @throws WrongPasswordException if [current] is wrong.
+     */
     suspend fun changeMasterPassword(current: CharArray, new: CharArray) = withContext(Dispatchers.Default) {
-        mutex.withLock {
-            val env = envelope ?: error("Vault locked")
-            val check = VaultCodec.unwrapKey(env, current)
-            val key = dek ?: error("Vault locked")
-            val same = Crypto.constantTimeEquals(check, key)
-            Crypto.wipe(check)
-            if (!same) throw WrongPasswordException()
-            val newEnv = VaultCodec.rewrap(env, key, vault!!, new)
-            writeAtomic(newEnv)
-            envelope = newEnv
+        io.withLock {
+            val s = snapshot()
+            try {
+                val check = VaultCodec.unwrapKey(s.env, current)
+                val same = Crypto.constantTimeEquals(check, s.dek)
+                Crypto.wipe(check)
+                if (!same) throw WrongPasswordException()
+                val next = s.vault.copy(revision = s.vault.revision + 1, updatedAt = System.currentTimeMillis())
+                val (newEnv, newKey) = VaultCodec.create(new, next, VaultCodec.newKdf(s.env.kdf.m, s.env.kdf.t))
+                writeAtomic(newEnv, newKey, keepBackup = false)
+                settings.lastRevision = next.revision
+                disableBiometric()
+                if (!commit(s.epoch, newKey, newEnv, next)) throw VaultLockedException()
+            } finally {
+                Crypto.wipe(s.dek)
+            }
         }
     }
 
     /** Encrypted backup: the vault file itself, protected by the master password. */
-    fun exportEncrypted(): String = VaultCodec.encode(envelope ?: error("Vault locked"))
+    fun exportEncrypted(): String = synchronized(stateLock) { VaultCodec.encode(live?.env ?: throw VaultLockedException()) }
 
     /** Decrypts a backup made by [exportEncrypted] with that backup's password. */
     suspend fun readBackup(text: String, password: CharArray): Vault = withContext(Dispatchers.Default) {
@@ -230,24 +351,35 @@ class VaultManager(private val context: Context, val settings: Settings) {
 
     // ---------------------------------------------------------------- disk
 
-    private fun readEnvelope(): VaultEnvelope {
-        val primary = runCatching { VaultCodec.decode(file.readText()) }
-        primary.getOrNull()?.let { return it }
-        // Primary unreadable (interrupted write): fall back to the previous good copy.
-        if (backup.exists()) return VaultCodec.decode(backup.readText())
-        throw primary.exceptionOrNull() ?: CorruptVaultException("Vault missing")
-    }
+    /**
+     * temp file → fsync → verify it decrypts with [key] → (copy primary to .bak, fsync) → rename.
+     * With [keepBackup] false the .bak is replaced by the new file itself (no older envelope kept).
+     */
+    private fun writeAtomic(env: VaultEnvelope, key: ByteArray, keepBackup: Boolean = true) {
+        val bytes = VaultCodec.encode(env).toByteArray(Charsets.UTF_8)
+        // Never put something on disk we can't read back.
+        VaultCodec.decryptPayload(VaultCodec.decode(String(bytes, Charsets.UTF_8)), key)
 
-    private fun writeAtomic(env: VaultEnvelope) {
         val tmp = File(context.filesDir, "vault.void.tmp")
-        tmp.outputStream().use { out ->
-            out.write(VaultCodec.encode(env).toByteArray(Charsets.UTF_8))
-            out.fd.sync()
+        writeSynced(tmp, bytes)
+        if (keepBackup && file.exists()) {
+            writeSynced(File(context.filesDir, "vault.void.bak.tmp"), file.readBytes())
+            File(context.filesDir, "vault.void.bak.tmp").renameTo(backup)
         }
-        if (file.exists()) file.copyTo(backup, overwrite = true)
         if (!tmp.renameTo(file)) {
             file.delete()
             check(tmp.renameTo(file)) { "Could not write vault" }
+        }
+        if (!keepBackup) {
+            writeSynced(File(context.filesDir, "vault.void.bak.tmp"), bytes)
+            File(context.filesDir, "vault.void.bak.tmp").renameTo(backup)
+        }
+    }
+
+    private fun writeSynced(f: File, bytes: ByteArray) {
+        FileOutputStream(f).use { out ->
+            out.write(bytes)
+            out.fd.sync()
         }
     }
 }

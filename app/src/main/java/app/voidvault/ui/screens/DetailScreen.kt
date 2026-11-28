@@ -55,6 +55,7 @@ import app.voidvault.ui.components.ScrambleText
 import app.voidvault.ui.components.TopBar
 import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.guard
 import app.voidvault.ui.components.rememberHaptics
 import app.voidvault.ui.theme.Space
 import app.voidvault.ui.theme.VoidColors
@@ -86,7 +87,7 @@ fun DetailScreen(vm: VaultManager, nav: Navigator, id: String) {
         val clear = if (sensitive) vm.settings.current.clipboardClearSeconds else 0
         context.voidApp.clipboard.copy(label, value, sensitive, clear)
         toaster.show(if (sensitive && clear > 0) "$label copied · clears in ${clear}s" else "$label copied")
-        scope.launch { vm.touch(item.id) }
+        scope.launch { toaster.guard { vm.touch(item.id) } }
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Space.Gutter)) {
@@ -98,7 +99,7 @@ fun DetailScreen(vm: VaultManager, nav: Navigator, id: String) {
                 if (item.favorite) "★" else "☆", style = VoidType.LabelLarge,
                 color = if (item.favorite) VoidColors.Accent else VoidColors.TextTertiary,
                 modifier = Modifier
-                    .clickable(remember { MutableInteractionSource() }, null) { haptics.tick(); scope.launch { vm.toggleFavorite(item.id) } }
+                    .clickable(remember { MutableInteractionSource() }, null) { haptics.tick(); scope.launch { toaster.guard { vm.toggleFavorite(item.id) } } }
                     .padding(12.dp),
             )
             ArrowLink("Edit", underline = false) { nav.push(Route.Edit(item.id, item.type)) }
@@ -151,7 +152,7 @@ fun DetailScreen(vm: VaultManager, nav: Navigator, id: String) {
             onDismiss = { confirmDelete = false },
             onConfirm = {
                 confirmDelete = false
-                scope.launch { vm.delete(item.id); haptics.confirm(); toaster.show("Deleted"); nav.pop() }
+                scope.launch { if (toaster.guard { vm.delete(item.id) }) { haptics.confirm(); toaster.show("Deleted"); nav.pop() } }
             },
         )
     }

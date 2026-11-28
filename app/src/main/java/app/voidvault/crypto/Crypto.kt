@@ -21,6 +21,8 @@ data class KdfParams(
     init {
         require(memoryKiB >= 19 * 1024) { "Argon2 memory below OWASP minimum" }
         require(iterations >= 2) { "Argon2 iterations below minimum" }
+        require(memoryKiB <= 1024 * 1024) { "Argon2 memory above 1 GiB" }
+        require(iterations <= 64) { "Argon2 iterations above 64" }
         require(parallelism in 1..8)
         require(salt.size >= 16)
     }
