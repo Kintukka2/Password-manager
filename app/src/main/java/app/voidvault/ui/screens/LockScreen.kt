@@ -4,7 +4,15 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,7 +39,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import app.voidvault.ui.Biometric
-import app.voidvault.ui.components.ArrowLink
+import app.voidvault.ui.components.OutlineButton
+import app.voidvault.ui.components.VoidIcons
 import app.voidvault.ui.components.DashedBadge
 import app.voidvault.ui.components.LetterReveal
 import app.voidvault.ui.components.MonoLabel
@@ -61,6 +70,7 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
     var password by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var shake by remember { mutableStateOf(0) }
 
     val intro = remember { Animatable(0f) }
     val contract = remember { Animatable(0f) }
@@ -84,6 +94,7 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
 
     fun fail(msg: String) {
         error = msg
+        shake++
         haptics.reject()
         scope.launch {
             agitation.snapTo(1f)
@@ -137,7 +148,7 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
     }
 
     val clock by produceState(LocalTime.now()) {
-        while (true) { value = LocalTime.now(); delay(1000) }
+        while (true) { value = LocalTime.now(); delay(15_000) }
     }
 
     Box(
@@ -158,9 +169,9 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
             Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 MonoLabel("Void", color = VoidColors.TextPrimary)
                 Spacer(Modifier.padding(start = 10.dp))
-                DashedBadge("v1.0 · local")
+                DashedBadge("v1.1 · local")
                 Spacer(Modifier.weight(1f))
-                MonoLabel(clock.format(DateTimeFormatter.ofPattern("HH:mm:ss")), color = VoidColors.TextTertiary)
+                MonoLabel(clock.format(DateTimeFormatter.ofPattern("HH:mm")), color = VoidColors.TextTertiary)
             }
 
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -174,19 +185,17 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
                 Column(
                     Modifier.align(Alignment.BottomStart).graphicsLayer { alpha = 1f - disperse.value },
                 ) {
-                    MonoLabel(
-                        when {
-                            busy -> "Deriving key · argon2id"
-                            error != null -> error!!
-                            else -> "Vault sealed"
-                        },
-                        color = if (error != null) VoidColors.Danger else VoidColors.TextTertiary,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(VoidIcons.Lock, null, tint = if (busy) VoidColors.Accent else VoidColors.TextTertiary, modifier = Modifier.size(13.dp))
+                        Spacer(Modifier.width(8.dp))
+                        MonoLabel(if (busy) "Deriving key · argon2id" else "Vault sealed", color = if (busy) VoidColors.Accent else VoidColors.TextTertiary)
+                    }
                 }
             }
 
             Column(Modifier.graphicsLayer { alpha = 1f - disperse.value; translationY = disperse.value * 40f }) {
                 LetterReveal("Locked.", style = VoidType.DisplayXL, delayMs = 250)
+                Spacer(Modifier.height(4.dp))
                 Text(
                     "Nothing to see here.",
                     style = VoidType.DisplayL.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Light, fontSize = VoidType.Title.fontSize * 1.45f),
@@ -201,18 +210,25 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
                     secret = true,
                     imeAction = ImeAction.Go,
                     onIme = { unlockWithPassword() },
+                    error = error,
+                    shake = shake,
                 )
                 VSpace(20.dp)
-                PrimaryButton(
-                    if (busy) "Unlocking…" else "Unlock  →",
-                    Modifier.fillMaxWidth(),
-                    enabled = password.isNotEmpty() && !busy,
-                ) { unlockWithPassword() }
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (bioReady) ArrowLink("Fingerprint", glyph = "◉", underline = false) { tryBiometric() }
-                    Spacer(Modifier.weight(1f))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PrimaryButton(
+                        if (busy) "Unlocking" else "Unlock",
+                        Modifier.weight(1f),
+                        enabled = password.isNotEmpty(),
+                        busy = busy,
+                        icon = if (busy) null else VoidIcons.ArrowRight,
+                    ) { unlockWithPassword() }
+                    if (bioReady) {
+                        OutlineButton("", Modifier.width(52.dp).semantics { contentDescription = "Unlock with fingerprint" }, icon = VoidIcons.Fingerprint) { tryBiometric() }
+                    }
+                }
+                Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     val fails = vm.settings.current.failedAttempts
-                    if (fails > 0) MonoLabel("$fails failed attempt${if (fails == 1) "" else "s"}", color = VoidColors.TextMuted)
+                    if (fails > 0) MonoLabel("$fails failed attempt${if (fails == 1) "" else "s"} since last unlock", color = VoidColors.TextMuted)
                 }
             }
         }

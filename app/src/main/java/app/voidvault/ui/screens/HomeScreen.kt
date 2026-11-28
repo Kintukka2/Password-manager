@@ -1,6 +1,18 @@
 package app.voidvault.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.material3.Icon
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import app.voidvault.ui.components.IconAction
+import app.voidvault.ui.components.VoidIcons
+import app.voidvault.ui.components.pressScale
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -125,15 +137,14 @@ fun HomeScreen(vm: VaultManager, nav: Navigator) {
         LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 120.dp), modifier = Modifier.fillMaxSize()) {
             item(key = "head") {
                 Column(Modifier.padding(horizontal = Space.Gutter)) {
-                    Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        MonoLabel("Void / ${items.size.toString().padStart(3, '0')} items", color = VoidColors.TextPrimary)
-                        Spacer(Modifier.weight(1f))
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        MonoLabel("Void", color = VoidColors.TextPrimary)
+                        Spacer(Modifier.width(10.dp))
                         PulseDot()
-                        MonoLabel("Unlocked", color = VoidColors.TextTertiary)
-                        Spacer(Modifier.width(16.dp))
-                        ArrowLink("Lock", glyph = "■", underline = false, color = VoidColors.TextSecondary) { vm.lock() }
+                        Spacer(Modifier.weight(1f))
+                        IconAction(VoidIcons.Lock, "Lock vault", tint = VoidColors.TextSecondary, modifier = Modifier.graphicsLayer { translationX = 12.dp.toPx() }) { vm.lock() }
                     }
-                    VSpace(40.dp)
+                    VSpace(28.dp)
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text("Vault", style = VoidType.DisplayXL, color = VoidColors.TextPrimary, modifier = Modifier.enter(0))
                         Text(
@@ -142,18 +153,21 @@ fun HomeScreen(vm: VaultManager, nav: Navigator) {
                         )
                     }
                     VSpace(28.dp)
-                    VoidField(
-                        query, { query = it }, "Search",
-                        placeholder = "Sites, usernames, tags", imeAction = ImeAction.Search,
+                    if (items.isNotEmpty()) VoidField(
+                        query, { query = it }, "Search vault",
+                        placeholder = "Search ${items.size} items", imeAction = ImeAction.Search,
+                        showLabel = false, leading = VoidIcons.Search,
                         modifier = Modifier.enter(2),
+                        trailing = if (query.isNotEmpty()) ({ IconAction(VoidIcons.Close, "Clear search", tint = VoidColors.TextTertiary, size = 16.dp) { query = "" } }) else null,
                     )
-                    VSpace(18.dp)
+                    VSpace(10.dp)
                 }
-                Row(
+                if (items.isNotEmpty()) Row(
                     Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Space.Gutter).enter(3),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Filter.entries.forEach { f ->
+                        // Filters with nothing behind them stay hidden (unless currently selected).
                         val count = when (f) {
                             Filter.ALL -> items.size
                             Filter.FAV -> items.count { it.favorite }
@@ -162,10 +176,27 @@ fun HomeScreen(vm: VaultManager, nav: Navigator) {
                             Filter.NOTE -> items.count { it.type == ItemType.NOTE }
                             Filter.TOTP -> items.count { it.totp.isNotBlank() }
                         }
-                        Chip(f.label, filter == f, count = count) { filter = f }
+                        if (count > 0 || f == Filter.ALL || filter == f) {
+                            if (f == Filter.FAV) Chip("", filter == f, count = count, icon = if (filter == f) VoidIcons.StarFilled else VoidIcons.Star, modifier = Modifier.semantics { contentDescription = "Favourites" }) { filter = f }
+                            else Chip(f.label, filter == f, count = count) { filter = f }
+                        }
                     }
                 }
-                VSpace(24.dp)
+                var hint by remember { mutableStateOf(items.size >= 3 && !vm.settings.longPressHintSeen) }
+                AnimatedVisibility(hint) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = Space.Gutter).padding(top = 8.dp)
+                            .clickable { hint = false; vm.settings.longPressHintSeen = true }
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(VoidIcons.Copy, null, tint = VoidColors.Accent, modifier = Modifier.size(14.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text("Hold any item to copy its password", style = VoidType.BodySmall, color = VoidColors.TextSecondary, modifier = Modifier.weight(1f))
+                        Icon(VoidIcons.Close, "Dismiss hint", tint = VoidColors.TextTertiary, modifier = Modifier.size(14.dp))
+                    }
+                }
+                VSpace(16.dp)
             }
 
             if (items.isEmpty()) {
@@ -198,7 +229,7 @@ fun HomeScreen(vm: VaultManager, nav: Navigator) {
                     Triple(ItemType.LOGIN, "Login", "Website or app credentials"),
                     Triple(ItemType.CARD, "Card", "Payment card"),
                     Triple(ItemType.NOTE, "Secure note", "Anything else, encrypted"),
-                ).forEachIndexed { i, (type, title, sub) ->
+                ).forEach { (type, title, sub) ->
                     Hairline()
                     Row(
                         Modifier
@@ -207,12 +238,13 @@ fun HomeScreen(vm: VaultManager, nav: Navigator) {
                             .padding(vertical = 18.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        MonoLabel("0${i + 1}", color = VoidColors.TextMuted, modifier = Modifier.width(36.dp))
+                        Icon(when (type) { ItemType.LOGIN -> VoidIcons.Key; ItemType.CARD -> VoidIcons.Card; ItemType.NOTE -> VoidIcons.Note }, null, tint = VoidColors.TextSecondary, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(title, style = VoidType.BodyLarge, color = VoidColors.TextPrimary)
                             Text(sub, style = VoidType.MonoBody, color = VoidColors.TextTertiary)
                         }
-                        Text("→", style = VoidType.LabelLarge, color = VoidColors.TextTertiary)
+                        Icon(VoidIcons.ChevronRight, null, tint = VoidColors.TextTertiary, modifier = Modifier.size(18.dp))
                     }
                 }
                 Hairline()
@@ -248,6 +280,7 @@ private fun ItemRow(vm: VaultManager, item: VaultItem, index: Int, modifier: Mod
                 .fillMaxWidth()
                 .combinedClickable(
                     interactionSource = src, indication = null,
+                    onClickLabel = "Open", onLongClickLabel = "Copy secret",
                     onClick = { haptics.tap(); onClick() },
                     onLongClick = {
                         val secret = when (item.type) {
@@ -267,15 +300,17 @@ private fun ItemRow(vm: VaultManager, item: VaultItem, index: Int, modifier: Mod
                 .padding(horizontal = Space.Gutter, vertical = Space.RowPad),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MonoLabel(index.toString().padStart(2, '0'), color = VoidColors.TextMuted, modifier = Modifier.width(34.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(item.title.ifBlank { "Untitled" }, style = VoidType.BodyLarge, color = VoidColors.TextPrimary, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                    if (item.favorite) Text("  ★", style = VoidType.Label, color = VoidColors.Accent)
+                    Text(item.title.ifBlank { "Untitled" }, style = VoidType.BodyLarge, color = VoidColors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    if (item.favorite) {
+                        Spacer(Modifier.width(8.dp))
+                        Icon(VoidIcons.StarFilled, "Favourite", tint = VoidColors.Accent, modifier = Modifier.size(12.dp))
+                    }
                 }
                 val sub = item.subtitle
                 if (sub.isNotBlank()) {
-                    Text(sub, style = VoidType.MonoBody, color = VoidColors.TextTertiary, maxLines = 1)
+                    Text(sub, style = VoidType.MonoBody, color = VoidColors.TextTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             Spacer(Modifier.width(12.dp))
@@ -286,8 +321,6 @@ private fun ItemRow(vm: VaultManager, item: VaultItem, index: Int, modifier: Mod
                 else -> null
             }
             if (tag != null) MonoLabel(tag, color = VoidColors.TextMuted)
-            Spacer(Modifier.width(10.dp))
-            Text("→", style = VoidType.LabelLarge, color = VoidColors.TextMuted)
         }
         Hairline(Modifier.padding(horizontal = Space.Gutter))
     }
@@ -304,14 +337,15 @@ private fun NewButton(modifier: Modifier, compact: Boolean, onClick: () -> Unit)
         modifier
             .background(bg)
             .then(Modifier.graphicsLayer { })
-            .clickable(src, null) { haptics.tap(); onClick() }
-            .padding(horizontal = 20.dp, vertical = 18.dp),
+            .pressScale(src)
+            .clickable(src, null, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "New item") { haptics.tap(); onClick() }
+            .semantics { contentDescription = "New item" }
+            .padding(horizontal = 19.dp, vertical = 17.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("+", style = VoidType.LabelLarge, color = fg)
-        if (!compact) {
-            Spacer(Modifier.width(12.dp))
-            Text("NEW", style = VoidType.LabelLarge, color = fg)
+        Icon(VoidIcons.Plus, null, tint = fg, modifier = Modifier.size(18.dp))
+        AnimatedVisibility(!compact, enter = expandHorizontally(tween(Motion.QUICK, easing = Motion.EaseOutQuint)) + fadeIn(), exit = shrinkHorizontally(tween(Motion.QUICK)) + fadeOut()) {
+            Text("NEW", style = VoidType.LabelLarge, color = fg, modifier = Modifier.padding(start = 12.dp))
         }
     }
 }

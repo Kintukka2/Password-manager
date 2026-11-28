@@ -31,7 +31,12 @@ object VoidColors {
     val TextPrimary = Color(0xFFFFFFFF)
     val TextSecondary = Color(0xFFB8B8B8)
     val TextTertiary = Color(0xFF8C8C8C)
-    val TextMuted = Color(0xFF5A5A5A)
+    /** 4.9:1 on black — the floor for any text that carries meaning. */
+    val TextMuted = Color(0xFF7A7A7A)
+    /** Purely decorative numerals/ornaments only (never information). */
+    val TextFaint = Color(0xFF4A4A4A)
+    /** Boundaries of interactive controls (chips, toggles, input underlines): ≥3:1 non-text contrast. */
+    val ControlLine = Color(0xFF5E5E5E)
     val OnWhite = Color(0xFF0A0A0A)
     val Accent = Color(0xFF6EF0DC)
     val AccentDim = Color(0xFF60D2C1)
@@ -90,8 +95,15 @@ object Space {
 /** Whether haptic feedback is enabled (user preference). */
 val LocalHaptics = staticCompositionLocalOf { true }
 
+/** True when the system "Remove animations" setting is on: decorative motion stops, reveals snap. */
+val LocalReducedMotion = staticCompositionLocalOf { false }
+
 @Composable
 fun VoidTheme(haptics: Boolean = true, content: @Composable () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val reducedMotion = androidx.compose.runtime.remember {
+        android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
     val scheme = darkColorScheme(
         primary = VoidColors.TextPrimary,
         onPrimary = VoidColors.OnWhite,
@@ -112,6 +124,7 @@ fun VoidTheme(haptics: Boolean = true, content: @Composable () -> Unit) {
     ) {
         CompositionLocalProvider(
             LocalHaptics provides haptics,
+            LocalReducedMotion provides reducedMotion,
             LocalTextSelectionColors provides TextSelectionColors(VoidColors.Accent, VoidColors.AccentLow),
             content = content,
         )
