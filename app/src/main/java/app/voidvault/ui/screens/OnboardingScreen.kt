@@ -42,7 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import app.voidvault.generator.Strength
 import app.voidvault.ui.Biometric
-import app.voidvault.ui.components.ArrowLink
+import app.voidvault.ui.components.IconAction
+import app.voidvault.ui.components.VoidIcons
 import app.voidvault.ui.components.DashedBadge
 import app.voidvault.ui.components.DitherOrb
 import app.voidvault.ui.components.LetterReveal
@@ -128,7 +129,7 @@ private fun Intro(onNext: () -> Unit) {
             DashedBadge("Zero tracking")
         }
         VSpace(28.dp)
-        PrimaryButton("Begin  →", Modifier.fillMaxWidth().enter(4, 400), onClick = onNext)
+        PrimaryButton("Begin", Modifier.fillMaxWidth().enter(4, 400), icon = VoidIcons.ArrowRight, onClick = onNext)
         VSpace(16.dp)
     }
 }
@@ -156,22 +157,22 @@ private fun CreatePassword(error: String?, onSubmit: (CharArray) -> Unit) {
             style = VoidType.Body, color = VoidColors.TextSecondary, modifier = Modifier.enter(2),
         )
         VSpace(40.dp)
-        VoidField(pw, { pw = it }, "Master password", secret = true, revealed = reveal)
-        Box(Modifier.fillMaxWidth()) {
-            ArrowLink(if (reveal) "Hide" else "Reveal", glyph = if (reveal) "◌" else "◉", underline = false) { reveal = !reveal }
-        }
+        VoidField(
+            pw, { pw = it }, "Master password", secret = true, revealed = reveal,
+            trailing = { IconAction(if (reveal) VoidIcons.EyeOff else VoidIcons.Eye, if (reveal) "Hide password" else "Reveal password") { reveal = !reveal } },
+        )
+        VSpace(14.dp)
         StrengthMeter(strength)
         VSpace(28.dp)
-        VoidField(confirm, { confirm = it }, "Confirm", secret = true, revealed = reveal, imeAction = ImeAction.Done)
-        if (mismatch) { VSpace(8.dp); MonoLabel("Doesn't match", color = VoidColors.Danger) }
+        VoidField(confirm, { confirm = it }, "Confirm", secret = true, revealed = reveal, imeAction = ImeAction.Done, error = if (mismatch) "Doesn't match" else null)
         VSpace(36.dp)
         if (error != null) { MonoLabel(error, color = VoidColors.Danger); VSpace(12.dp) }
-        PrimaryButton("Create vault  →", Modifier.fillMaxWidth(), enabled = ok) {
+        PrimaryButton("Create vault", Modifier.fillMaxWidth(), enabled = ok, icon = VoidIcons.Lock) {
             onSubmit(pw.toCharArray())
         }
         VSpace(12.dp)
         MonoLabel(
-            if (pw.isNotEmpty() && pw.length < 10) "Minimum 10 characters" else "Requires strength ≥ strong",
+            if (pw.isNotEmpty() && pw.length < 10) "Minimum 10 characters" else "Needs a strength of strong or better",
             color = VoidColors.TextMuted,
         )
         VSpace(24.dp)
@@ -242,7 +243,7 @@ private fun EnableBiometric(vm: VaultManager, onFinish: () -> Unit) {
         )
         error?.let { VSpace(12.dp); MonoLabel(it, color = VoidColors.Danger) }
         VSpace(32.dp)
-        PrimaryButton("Enable fingerprint", Modifier.fillMaxWidth(), enabled = available) {
+        PrimaryButton("Enable fingerprint", Modifier.fillMaxWidth(), enabled = available, icon = VoidIcons.Fingerprint) {
             val act = activity ?: return@PrimaryButton
             runCatching { vm.biometricEnrollCipher() }.onSuccess { cipher ->
                 Biometric.prompt(

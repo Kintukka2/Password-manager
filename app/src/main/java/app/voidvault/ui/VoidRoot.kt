@@ -15,6 +15,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -41,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.voidvault.ui.components.Hairline
 import app.voidvault.ui.components.LocalToaster
@@ -76,7 +79,7 @@ sealed interface Route {
     data class HealthList(val kind: HealthKind) : Route
 }
 
-private val tabs = listOf(Route.Vault to "Vault", Route.Generator to "Gen", Route.Health to "Health", Route.Settings to "Sys")
+private val tabs = listOf(Route.Vault to "Vault", Route.Generator to "Generate", Route.Health to "Health", Route.Settings to "Settings")
 
 class Navigator {
     val stack = mutableStateListOf<Route>(Route.Vault)
@@ -197,18 +200,22 @@ private fun BottomBar(nav: Navigator) {
                         Modifier
                             .weight(1f)
                             .fillMaxSize()
-                            .clickable(remember { MutableInteractionSource() }, null) { haptics.tick(); nav.tab(route) }
+                            .selectable(selected = on, interactionSource = remember { MutableInteractionSource() }, indication = null, role = androidx.compose.ui.semantics.Role.Tab) { haptics.tick(); nav.tab(route) }
                             .padding(top = 14.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
                             "0${i + 1}", style = VoidType.Label,
-                            color = if (on) VoidColors.Accent else VoidColors.TextMuted,
+                            color = if (on) VoidColors.Accent else VoidColors.TextFaint,
+                            modifier = Modifier.clearAndSetSemantics { },
                         )
-                        Text(
-                            label.uppercase(), style = VoidType.LabelLarge,
-                            color = if (on) VoidColors.TextPrimary else VoidColors.TextTertiary,
-                            modifier = Modifier.padding(top = 4.dp),
+                        val labelColor by androidx.compose.animation.animateColorAsState(if (on) VoidColors.TextPrimary else VoidColors.TextTertiary, tween(Motion.QUICK), label = "tab")
+                        androidx.compose.foundation.text.BasicText(
+                            label.uppercase(),
+                            style = VoidType.LabelLarge.copy(color = labelColor),
+                            maxLines = 1,
+                            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = VoidType.LabelLarge.fontSize, stepSize = 0.5.sp),
+                            modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp),
                         )
                     }
                 }

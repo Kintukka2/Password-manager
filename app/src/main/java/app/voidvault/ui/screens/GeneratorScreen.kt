@@ -55,6 +55,9 @@ import app.voidvault.ui.components.ScrambleText
 import app.voidvault.ui.components.TerminalPanel
 import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.DisplayText
+import app.voidvault.ui.components.VoidIcons
+import androidx.compose.foundation.layout.size
 import app.voidvault.ui.components.rememberHaptics
 import app.voidvault.ui.theme.Space
 import app.voidvault.ui.theme.VoidColors
@@ -85,6 +88,8 @@ fun GeneratorScreen(vm: VaultManager) {
     var capitalize by rememberSaveable { mutableStateOf(true) }
     var withNumber by rememberSaveable { mutableStateOf(true) }
     var nonce by remember { mutableIntStateOf(0) }
+    var copied by remember { mutableStateOf(false) }
+    LaunchedEffect(copied) { if (copied) { kotlinx.coroutines.delay(1400); copied = false } }
 
     val opts = GenOptions(length, upper, lower, digits, symbols, ambiguous)
     val popts = PassphraseOptions(wordCount, separator, capitalize, withNumber)
@@ -140,7 +145,7 @@ fun GeneratorScreen(vm: VaultManager) {
             MonoLabel("SecureRandom", color = VoidColors.TextTertiary)
         }
         VSpace(40.dp)
-        Text("Generate", style = VoidType.DisplayXL, color = VoidColors.TextPrimary, modifier = Modifier.enter(0))
+        DisplayText("Generate", VoidType.DisplayXL, modifier = Modifier.enter(0))
         VSpace(24.dp)
 
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.enter(1)) {
@@ -176,8 +181,8 @@ fun GeneratorScreen(vm: VaultManager) {
         }
         VSpace(14.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlineButton("Regenerate ↻", Modifier.weight(1f)) { nonce++ }
-            PrimaryButton("Copy", Modifier.weight(1f)) { copy() }
+            OutlineButton("Regenerate", Modifier.weight(1f), icon = VoidIcons.Refresh) { nonce++; haptics.tick() }
+            PrimaryButton(if (copied) "Copied" else "Copy", Modifier.weight(1f), icon = if (copied) VoidIcons.Check else VoidIcons.Copy) { copy(); copied = true }
         }
 
         VSpace(36.dp)
@@ -213,7 +218,7 @@ fun GeneratorScreen(vm: VaultManager) {
                         Chip("sep '${if (s == " ") "␣" else s}'", separator == s) { separator = s }
                     }
                 }
-                Mode.PIN -> MonoLabel("Digits only. Fine for devices, never for accounts.", color = VoidColors.TextMuted)
+                Mode.PIN -> Text("Digits only. Fine for devices, never for accounts.", style = VoidType.BodySmall, color = VoidColors.TextTertiary)
             }
         }
 
@@ -225,13 +230,13 @@ fun GeneratorScreen(vm: VaultManager) {
             VSpace(8.dp)
             Session.generated.forEachIndexed { i, g ->
                 Row(
-                    Modifier.fillMaxWidth().clickable { context.voidApp.clipboard.copy("Generated", g, clearAfterSeconds = vm.settings.current.clipboardClearSeconds); toaster.show("Copied"); haptics.heavy() }
-                        .padding(vertical = 10.dp),
+                    Modifier.fillMaxWidth().clickable(onClickLabel = "Copy") { context.voidApp.clipboard.copy("Generated", g, clearAfterSeconds = vm.settings.current.clipboardClearSeconds); toaster.show("Copied"); haptics.heavy() }
+                        .heightIn(min = 48.dp).padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     MonoLabel((i + 1).toString().padStart(2, '0'), color = VoidColors.TextMuted, modifier = Modifier.width(34.dp))
                     Text(g.take(4) + "•".repeat((g.length - 4).coerceIn(0, 24)), style = VoidType.MonoBody, color = VoidColors.TextSecondary, maxLines = 1, modifier = Modifier.weight(1f))
-                    MonoLabel("⧉", color = VoidColors.TextTertiary)
+                    androidx.compose.material3.Icon(VoidIcons.Copy, "Copy", tint = VoidColors.TextTertiary, modifier = Modifier.size(16.dp))
                 }
                 Hairline()
             }

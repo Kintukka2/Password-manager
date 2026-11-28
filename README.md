@@ -61,7 +61,7 @@ keyPassword=…
 
 1. Copy `app-release.apk` to the phone and open it. Allow "Install unknown apps" for whichever app you opened it from.
 2. Open Void and create your master password.
-3. **Settings → Sys → Set Void as autofill service**. In Chrome, also enable *Settings → Autofill services → Autofill using another service*.
+3. **Void → Settings → Set Void as autofill service**. In Chrome, also enable *Settings → Autofill services → Autofill using another service*.
 
 ## Project layout
 

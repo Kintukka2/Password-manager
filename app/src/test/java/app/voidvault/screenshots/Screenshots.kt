@@ -111,4 +111,23 @@ class Screenshots {
     @Test fun s10_edit() { seed(); shot("10_edit") { VoidRoot(app.vault, listOf(Route.Vault, Route.Edit(null, ItemType.LOGIN))) } }
 
     @Test fun s11_empty() { seed(empty = true); shot("11_empty") { VoidRoot(app.vault) } }
+
+    // ---- stress: small phone + 130% system font
+
+    @Config(qualifiers = "w360dp-h760dp-night-xxhdpi")
+    @Test fun s12_small_large_font_vault() { RuntimeEnvironment.setFontScale(1.3f); seed(); shot("12_small_bigfont_vault") { VoidRoot(app.vault) } }
+
+    @Config(qualifiers = "w360dp-h760dp-night-xxhdpi")
+    @Test fun s13_small_large_font_detail() {
+        RuntimeEnvironment.setFontScale(1.3f); seed()
+        shot("13_small_bigfont_detail") { VoidRoot(app.vault, listOf(Route.Vault, Route.Detail(firstId("GitHub")))) }
+    }
+
+    @Config(qualifiers = "w360dp-h760dp-night-xxhdpi")
+    @Test fun s14_small_large_font_lock() { RuntimeEnvironment.setFontScale(1.3f); seed(); app.vault.lock(); shot("14_small_bigfont_lock", 3200) { VoidRoot(app.vault) } }
+
+    @Test fun s15_new_sheet() {
+        seed()
+        shot("15_generator_words") { VoidRoot(app.vault, listOf(Route.Generator)) }
+    }
 }

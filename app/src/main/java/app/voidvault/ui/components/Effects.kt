@@ -48,7 +48,11 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.dp
+import app.voidvault.ui.theme.LocalReducedMotion
 import app.voidvault.ui.theme.Motion
 import app.voidvault.ui.theme.VoidColors
 import app.voidvault.ui.theme.VoidType
@@ -86,8 +90,10 @@ fun ScrambleText(
     var frame by remember { mutableIntStateOf(0) }
     val n = text.length.coerceAtLeast(1)
     val total = 300 + n * 25
+    val reduced = LocalReducedMotion.current
 
     LaunchedEffect(revealed, text) {
+        if (reduced) { progress.snapTo(if (revealed) 1f else 0f); return@LaunchedEffect }
         launch {
             progress.animateTo(if (revealed) 1f else 0f, tween(if (revealed) total else total / 2, easing = LinearEasing))
         }
@@ -208,8 +214,10 @@ val shadersSupported: Boolean = android.os.Build.FINGERPRINT != "robolectric"
 fun DitherOrb(modifier: Modifier = Modifier, cell: Dp = 3.dp, ink: Color = VoidColors.TextPrimary, spin: Float = 0f) {
     if (!shadersSupported) { DitherOrbCpu(modifier, cell, ink, spin); return }
     val shader = remember { RuntimeShader(DITHER_SRC) }
-    var time by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
+    var time by remember { mutableFloatStateOf(1.6f) }
+    val reduced = LocalReducedMotion.current
+    LaunchedEffect(reduced) {
+        if (reduced) return@LaunchedEffect
         val start = withFrameNanos { it }
         while (true) withFrameNanos { time = (it - start) / 1e9f }
     }
@@ -245,7 +253,9 @@ half4 main(float2 frag) {
 fun Modifier.grain(amount: Float = 0.045f): Modifier = if (!shadersSupported) this else composed {
     val shader = remember { RuntimeShader(GRAIN_SRC) }
     var time by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
+    val reduced = LocalReducedMotion.current
+    LaunchedEffect(reduced) {
+        if (reduced) return@LaunchedEffect
         val start = withFrameNanos { it }
         while (true) withFrameNanos { time = (it - start) / 1e9f }
     }
@@ -272,8 +282,10 @@ fun LetterReveal(
     delayMs: Int = 0,
     key: Any = text,
 ) {
-    val anims = remember(key) { text.map { Animatable(0f) } }
+    val reduced = LocalReducedMotion.current
+    val anims = remember(key) { text.map { Animatable(if (reduced) 1f else 0f) } }
     LaunchedEffect(key) {
+        if (reduced) return@LaunchedEffect
         delay(delayMs.toLong())
         anims.forEachIndexed { i, a ->
             launch {
@@ -283,7 +295,7 @@ fun LetterReveal(
         }
     }
     val risePx = with(LocalDensity.current) { 40.dp.toPx() }
-    Row(modifier) {
+    Row(modifier.wordSemantics(text)) {
         text.forEachIndexed { i, ch ->
             val v = anims[i].value
             Text(
@@ -301,8 +313,10 @@ fun LetterReveal(
 
 /** Fade + 14dp rise on first composition, staggered by [index] (Temporal entrance). */
 fun Modifier.enter(index: Int = 0, baseDelay: Int = 0): Modifier = composed {
-    val a = remember { Animatable(0f) }
+    val reduced = LocalReducedMotion.current
+    val a = remember { Animatable(if (reduced) 1f else 0f) }
     LaunchedEffect(Unit) {
+        if (reduced) return@LaunchedEffect
         delay((baseDelay + min(index, 7) * Motion.STAGGER).toLong())
         a.animateTo(1f, tween(Motion.REVEAL, easing = Motion.EaseOutQuint))
     }
@@ -438,4 +452,11 @@ private fun DitherOrbCpu(modifier: Modifier, cell: Dp, ink: Color, spin: Float) 
             }
         }
     }
+}
+
+
+/** Letter-by-letter rows read as one word (and one heading) to screen readers. */
+private fun Modifier.wordSemantics(text: String): Modifier = clearAndSetSemantics {
+    contentDescription = text
+    heading()
 }

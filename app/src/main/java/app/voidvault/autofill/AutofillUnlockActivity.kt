@@ -1,5 +1,7 @@
 package app.voidvault.autofill
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
@@ -346,12 +348,12 @@ class AutofillUnlockActivity : FragmentActivity() {
             color = if (error != null) VoidColors.Danger else VoidColors.TextMuted,
         )
         VSpace(16.dp)
-        PrimaryButton(if (busy) "Unlocking…" else "Unlock  →", Modifier.fillMaxWidth(), enabled = password.isNotEmpty() && !busy) {
-            unlockWithPassword()
-        }
-        if (bioAvailable) {
-            Row(Modifier.padding(top = 8.dp)) {
-                ArrowLink("Fingerprint", glyph = "◉", underline = false) { promptBiometric() }
+        Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            PrimaryButton(if (busy) "Unlocking" else "Unlock", Modifier.weight(1f), enabled = password.isNotEmpty(), busy = busy, icon = if (busy) null else app.voidvault.ui.components.VoidIcons.ArrowRight) {
+                unlockWithPassword()
+            }
+            if (bioAvailable) {
+                OutlineButton("", Modifier.width(52.dp).semantics { contentDescription = "Unlock with fingerprint" }, icon = app.voidvault.ui.components.VoidIcons.Fingerprint) { promptBiometric() }
             }
         }
         LaunchedEffect(bioAvailable, focusPassword) {
@@ -469,14 +471,14 @@ class AutofillUnlockActivity : FragmentActivity() {
         VSpace(24.dp)
         when (confirmKind) {
             Confirm.LINK_APP -> {
-                PrimaryButton(if (busy) "Linking…" else "Link & fill  →", Modifier.fillMaxWidth(), enabled = !busy) { linkAndFill(item) }
+                PrimaryButton("Link & fill", Modifier.fillMaxWidth(), busy = busy, icon = app.voidvault.ui.components.VoidIcons.Check) { linkAndFill(item) }
                 VSpace(8.dp)
                 OutlineButton("Fill once", Modifier.fillMaxWidth(), enabled = !busy) { fill(item) }
             }
-            Confirm.INSECURE -> PrimaryButton("Fill anyway  →", Modifier.fillMaxWidth(), enabled = !busy) { fill(item) }
+            Confirm.INSECURE -> PrimaryButton("Fill anyway", Modifier.fillMaxWidth(), busy = busy, icon = app.voidvault.ui.components.VoidIcons.Alert) { fill(item) }
         }
         Row(Modifier.padding(top = 8.dp)) {
-            ArrowLink("Cancel", glyph = "×", underline = false) { confirmItem = null; error = null; phase = Phase.LIST }
+            ArrowLink("Cancel", icon = app.voidvault.ui.components.VoidIcons.Close, underline = false) { confirmItem = null; error = null; phase = Phase.LIST }
         }
     }
 

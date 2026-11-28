@@ -60,6 +60,11 @@ class Settings(context: Context) {
             }.apply()
         }
 
+    /** One-time UI hints (non-secret). */
+    var longPressHintSeen: Boolean
+        get() = sp.getBoolean("hintLongPress", false)
+        set(v) { sp.edit().putBoolean("hintLongPress", v).apply() }
+
     var lastRevision: Long
         get() = sp.getLong("rev", 0)
         set(v) { sp.edit().putLong("rev", v).apply() }

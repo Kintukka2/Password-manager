@@ -54,6 +54,17 @@ import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.VoidField
 import app.voidvault.ui.components.VoidSheet
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.DisplayText
+import app.voidvault.ui.components.VoidIcons
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import app.voidvault.ui.components.guard
 import app.voidvault.ui.components.rememberHaptics
 import app.voidvault.ui.theme.Space
@@ -138,12 +149,12 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Space.Gutter)) {
         Row(Modifier.fillMaxWidth().padding(top = 16.dp)) {
-            MonoLabel("Void / system", color = VoidColors.TextPrimary)
+            MonoLabel("Void / settings", color = VoidColors.TextPrimary)
             Spacer(Modifier.weight(1f))
             MonoLabel("v${BuildConfig.VERSION_NAME}", color = VoidColors.TextTertiary)
         }
         VSpace(40.dp)
-        Text("System", style = VoidType.DisplayXL, color = VoidColors.TextPrimary, modifier = Modifier.enter(0))
+        DisplayText("Settings", VoidType.DisplayXL, modifier = Modifier.enter(0))
         VSpace(28.dp)
 
         Section("Security")
@@ -217,15 +228,15 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
         }
         if (vm.restoredFromBackup) {
             VSpace(12.dp)
-            MonoLabel("⚠ opened the last-known-good copy · latest edit may be missing", color = VoidColors.Warn)
+            Notice(VoidIcons.Alert, "Opened the last-known-good copy · latest edit may be missing", VoidColors.Warn)
         }
         if (vm.rollbackDetected) {
             VSpace(12.dp)
-            MonoLabel("⚠ vault file is older than the last saved revision", color = VoidColors.Danger)
+            Notice(VoidIcons.Alert, "Vault file is older than the last saved revision", VoidColors.Danger)
         }
 
         Section("Danger")
-        OutlineButton("Wipe vault", Modifier.fillMaxWidth(), color = VoidColors.Danger) { wipe = true }
+        OutlineButton("Wipe vault", Modifier.fillMaxWidth(), color = VoidColors.Danger, icon = VoidIcons.Trash) { wipe = true }
         VSpace(24.dp)
         MonoLabel("Void ${BuildConfig.VERSION_NAME} · fonts: Halden (fontzz), JetBrains Mono · OFL 1.1", color = VoidColors.TextMuted)
         VSpace(48.dp)
@@ -295,11 +306,34 @@ private fun Section(title: String) {
 }
 
 @Composable
-private fun RowShell(title: String, sub: String, onClick: () -> Unit, titleColor: androidx.compose.ui.graphics.Color = VoidColors.TextPrimary, trailing: @Composable () -> Unit) {
+private fun Notice(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, color: androidx.compose.ui.graphics.Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.Icon(icon, null, tint = color, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = VoidType.BodySmall, color = color)
+    }
+}
+
+@Composable
+private fun RowShell(
+    title: String,
+    sub: String,
+    onClick: () -> Unit,
+    titleColor: androidx.compose.ui.graphics.Color = VoidColors.TextPrimary,
+    rowModifier: Modifier? = null,
+    trailing: @Composable () -> Unit,
+) {
     val haptics = rememberHaptics()
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pressed by src.collectIsPressedAsState()
+    val bg by androidx.compose.animation.animateColorAsState(if (pressed) VoidColors.BgRaised else androidx.compose.ui.graphics.Color.Transparent, androidx.compose.animation.core.tween(120), label = "row")
     Column {
         Row(
-            Modifier.fillMaxWidth().clickable { haptics.tap(); onClick() }.padding(vertical = 16.dp),
+            Modifier.fillMaxWidth()
+                .background(bg)
+                .then(rowModifier ?: Modifier.clickable(src, null, role = androidx.compose.ui.semantics.Role.Button) { haptics.tap(); onClick() })
+                .heightIn(min = 64.dp)
+                .padding(vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
@@ -316,21 +350,31 @@ private fun RowShell(title: String, sub: String, onClick: () -> Unit, titleColor
 @Composable
 private fun ToggleRow(title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     val haptics = rememberHaptics()
-    RowShell(title, sub, onClick = { haptics.toggle(!checked); onChange(!checked) }) { Toggle(checked) }
+    RowShell(
+        title, sub, onClick = {},
+        rowModifier = Modifier.toggleable(value = checked, role = androidx.compose.ui.semantics.Role.Switch) { haptics.toggle(it); onChange(it) },
+    ) { Toggle(checked) }
 }
 
 @Composable
 private fun CycleRow(title: String, sub: String, options: List<Pair<Int, String>>, value: Int, onChange: (Int) -> Unit) {
     val idx = options.indexOfFirst { it.first == value }.coerceAtLeast(0)
     RowShell(title, sub, onClick = { onChange(options[(idx + 1) % options.size].first) }) {
-        Text("${options[idx].second.uppercase()}  ↻", style = VoidType.Label, color = VoidColors.TextSecondary)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics(mergeDescendants = true) { stateDescription = options[idx].second }) {
+            AnimatedContent(options[idx].second, transitionSpec = {
+                (androidx.compose.animation.slideInVertically { it / 2 } + androidx.compose.animation.fadeIn()) togetherWith
+                    (androidx.compose.animation.slideOutVertically { -it / 2 } + androidx.compose.animation.fadeOut())
+            }, label = "cycle") { v -> Text(v.uppercase(), style = VoidType.Label, color = VoidColors.TextSecondary) }
+            Spacer(Modifier.width(8.dp))
+            androidx.compose.material3.Icon(VoidIcons.Refresh, null, tint = VoidColors.TextTertiary, modifier = Modifier.size(14.dp))
+        }
     }
 }
 
 @Composable
 private fun LinkRow(title: String, sub: String, danger: Boolean = false, accent: Boolean = false, onClick: () -> Unit) {
     RowShell(title, sub, onClick, titleColor = when { danger -> VoidColors.Danger; accent -> VoidColors.Accent; else -> VoidColors.TextPrimary }) {
-        Text("→", style = VoidType.LabelLarge, color = VoidColors.TextTertiary)
+        androidx.compose.material3.Icon(VoidIcons.ChevronRight, null, tint = VoidColors.TextTertiary, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -347,7 +391,7 @@ private fun BackupPasswordSheet(onDismiss: () -> Unit, onSubmit: (CharArray, (St
         VoidField(pw, { pw = it; error = null }, "Password", secret = true, imeAction = ImeAction.Done)
         error?.let { VSpace(8.dp); MonoLabel(it, color = VoidColors.Danger) }
         VSpace(24.dp)
-        PrimaryButton(if (busy) "Decrypting…" else "Restore  →", Modifier.fillMaxWidth(), enabled = pw.isNotEmpty() && !busy) {
+        PrimaryButton(if (busy) "Decrypting" else "Restore", Modifier.fillMaxWidth(), enabled = pw.isNotEmpty(), busy = busy, icon = VoidIcons.Download) {
             busy = true
             onSubmit(pw.toCharArray()) { error = it; busy = false }
         }
@@ -378,7 +422,7 @@ private fun ChangePasswordSheet(vm: VaultManager, onDismiss: () -> Unit) {
                 style = VoidType.BodySmall, color = VoidColors.TextTertiary,
             )
             error?.let { MonoLabel(it, color = VoidColors.Danger) }
-            PrimaryButton(if (busy) "Re-sealing…" else "Change password  →", Modifier.fillMaxWidth(), enabled = ok && !busy) {
+            PrimaryButton(if (busy) "Re-sealing" else "Change password", Modifier.fillMaxWidth(), enabled = ok, busy = busy, icon = VoidIcons.Key) {
                 busy = true
                 scope.launch {
                     val a = current.toCharArray(); val b = next.toCharArray()
@@ -410,7 +454,7 @@ private fun WipeSheet(onDismiss: () -> Unit, onWipe: () -> Unit) {
         VSpace(24.dp)
         VoidField(typed, { typed = it }, "Type WIPE to confirm", mono = true, imeAction = ImeAction.Done)
         VSpace(24.dp)
-        OutlineButton("Wipe everything", Modifier.fillMaxWidth(), enabled = typed.trim() == "WIPE", color = VoidColors.Danger, onClick = onWipe)
+        OutlineButton("Wipe everything", Modifier.fillMaxWidth(), enabled = typed.trim() == "WIPE", color = VoidColors.Danger, icon = VoidIcons.Trash, onClick = onWipe)
     }
 }
 

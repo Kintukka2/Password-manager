@@ -39,6 +39,9 @@ import app.voidvault.ui.Navigator
 import app.voidvault.ui.Route
 import app.voidvault.ui.Session
 import app.voidvault.ui.components.ArrowLink
+import app.voidvault.ui.components.OutlineButton
+import app.voidvault.ui.components.VoidIcons
+import androidx.compose.foundation.layout.heightIn
 import app.voidvault.ui.components.Hairline
 import app.voidvault.ui.components.LocalToaster
 import app.voidvault.ui.components.MonoLabel
@@ -46,6 +49,7 @@ import app.voidvault.ui.components.RingTimer
 import app.voidvault.ui.components.TopBar
 import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.DisplayText
 import app.voidvault.ui.components.rememberHaptics
 import app.voidvault.ui.theme.Motion
 import app.voidvault.ui.theme.Space
@@ -126,7 +130,7 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
             MonoLabel("${report?.totalLogins ?: 0} logins audited", color = VoidColors.TextTertiary)
         }
         VSpace(40.dp)
-        Text("Health", style = VoidType.DisplayXL, color = VoidColors.TextPrimary, modifier = Modifier.enter(0))
+        DisplayText("Health", VoidType.DisplayXL, modifier = Modifier.enter(0))
         VSpace(24.dp)
 
         // Score: oversized numeral inside a 96-dot ring
@@ -171,27 +175,23 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = n > 0) { haptics.tap(); nav.push(Route.HealthList(kind)) }
-                    .padding(vertical = 18.dp)
+                    .clickable(enabled = n > 0, onClickLabel = "Show ${kind.label.lowercase()} items") { haptics.tap(); nav.push(Route.HealthList(kind)) }
+                    .heightIn(min = 64.dp)
+                    .padding(vertical = 12.dp)
                     .enter(2 + i),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                MonoLabel("0${i + 1}", color = VoidColors.TextMuted, modifier = Modifier.width(34.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(kind.label, style = VoidType.BodyLarge, color = VoidColors.TextPrimary)
-                    Text(kind.blurb, style = VoidType.BodySmall, color = VoidColors.TextTertiary)
+                Text(kind.label, style = VoidType.BodyLarge, color = if (n > 0 || unknown) VoidColors.TextPrimary else VoidColors.TextTertiary, modifier = Modifier.weight(1f))
+                val bad = kind == HealthKind.BREACHED || kind == HealthKind.REUSED
+                when {
+                    unknown -> MonoLabel("Not scanned", color = VoidColors.TextMuted)
+                    n == 0 -> androidx.compose.material3.Icon(VoidIcons.Check, "None", tint = VoidColors.Accent, modifier = Modifier.size(18.dp))
+                    else -> {
+                        Text(n.toString().padStart(2, '0'), style = VoidType.SecretXL.copy(fontSize = 28.sp), color = if (bad) VoidColors.Danger else VoidColors.TextPrimary)
+                        Spacer(Modifier.width(8.dp))
+                        androidx.compose.material3.Icon(VoidIcons.ChevronRight, null, tint = VoidColors.TextTertiary, modifier = Modifier.size(18.dp))
+                    }
                 }
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    if (unknown) "—" else n.toString().padStart(2, '0'),
-                    style = VoidType.SecretXL.copy(fontSize = 28.sp),
-                    color = when {
-                        unknown -> VoidColors.TextMuted
-                        n == 0 -> VoidColors.TextMuted
-                        kind == HealthKind.BREACHED || kind == HealthKind.REUSED -> VoidColors.Danger
-                        else -> VoidColors.TextPrimary
-                    },
-                )
             }
         }
         Hairline()
@@ -211,7 +211,8 @@ fun HealthScreen(vm: VaultManager, nav: Navigator) {
             VSpace(8.dp)
             MonoLabel("Scanning · ${(progress * 100).toInt()}%", color = VoidColors.Accent)
         } else {
-            ArrowLink(if (Session.lastScanAt == 0L) "Run breach scan" else "Scan again · last ${relativeTime(Session.lastScanAt)}") { scan() }
+            OutlineButton(if (Session.lastScanAt == 0L) "Run breach scan" else "Scan again", Modifier.fillMaxWidth(), icon = VoidIcons.ShieldCheck) { scan() }
+            if (Session.lastScanAt != 0L) { VSpace(10.dp); MonoLabel("Last scan ${relativeTime(Session.lastScanAt)}", color = VoidColors.TextMuted) }
         }
         VSpace(48.dp)
     }
@@ -256,8 +257,7 @@ fun HealthListScreen(vm: VaultManager, nav: Navigator, kind: HealthKind) {
                             style = VoidType.MonoBody, color = VoidColors.TextTertiary,
                         )
                     }
-                    Text("FIX →", style = VoidType.Label, color = VoidColors.TextSecondary,
-                        modifier = Modifier.clickable { nav.push(Route.Edit(item.id, ItemType.LOGIN)) }.padding(8.dp))
+                    ArrowLink("Fix", underline = false, color = VoidColors.TextSecondary, modifier = Modifier.padding(start = 8.dp)) { nav.push(Route.Edit(item.id, ItemType.LOGIN)) }
                 }
             }
             Hairline()
