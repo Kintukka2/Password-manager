@@ -1,0 +1,2951 @@
+{
+ "source": "apps.apple.com product pages (serialized-server-data JSON)",
+ "apps": [
+  {
+   "trackId": 6473799789,
+   "name": "Passwords",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 1491481,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Other Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Usage Data"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Apple Inc.",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English",
+    "Copyright": "Copyright © 2026 Apple Inc. All rights reserved."
+   },
+   "ratings_snippet": [
+    "18",
+    "6473799789",
+    "6473799789"
+   ]
+  },
+  {
+   "trackId": 287170072,
+   "name": "Keeper Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 279692,
+   "in_app_purchases": [
+    {
+     "name": "Keeper Unlimited",
+     "price": "$42.99"
+    },
+    {
+     "name": "10GB Secure File Storage",
+     "price": "$13.99"
+    },
+    {
+     "name": "50% OFF Password Manager",
+     "price": "$42.99"
+    },
+    {
+     "name": "Unlimited Password Manager",
+     "price": "$42.99"
+    },
+    {
+     "name": "BreachWatch",
+     "price": "$26.99"
+    },
+    {
+     "name": "Unlimited Plus",
+     "price": "$42.99"
+    },
+    {
+     "name": "Keeper Family Plan",
+     "price": "$91.99"
+    },
+    {
+     "name": "50GB Secure File Storage",
+     "price": "$54.99"
+    },
+    {
+     "name": "Family Password Manager",
+     "price": "$91.99"
+    },
+    {
+     "name": "BreachWatch Family",
+     "price": "$53.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Callpod Inc.",
+    "Size": "216.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 19 more",
+    "Copyright": "© 2026 Keeper Security, Inc."
+   },
+   "ratings_snippet": [
+    "18",
+    "287170072",
+    "287170072"
+   ]
+  },
+  {
+   "trackId": 517914548,
+   "name": "Dashlane Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 183508,
+   "in_app_purchases": [
+    {
+     "name": "Dashlane Premium - 1 Year",
+     "price": "$64.99"
+    },
+    {
+     "name": "Dashlane Premium (Legacy)",
+     "price": "$6.99"
+    },
+    {
+     "name": "Dashlane Premium (Legacy)",
+     "price": "$6.99"
+    },
+    {
+     "name": "Dashlane Premium (Legacy)",
+     "price": "$6.99"
+    },
+    {
+     "name": "Dashlane Premium Family",
+     "price": "$97.90"
+    },
+    {
+     "name": "Dashlane Premium Family Legacy",
+     "price": "$9.79"
+    },
+    {
+     "name": "Dashlane Premium (Legacy)",
+     "price": "$59.99"
+    },
+    {
+     "name": "Dashlane Premium (Legacy)",
+     "price": "$59.99"
+    },
+    {
+     "name": "Dashlane Premium (Legacy)",
+     "price": "$129.99"
+    },
+    {
+     "name": "Dashlane Premium Family Legacy",
+     "price": "$194.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Browsing History",
+      "Identifiers",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Dashlane",
+    "Size": "233.2 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English and 10 more",
+    "Copyright": "© 2026 Dashlane, Inc."
+   },
+   "ratings_snippet": [
+    "18",
+    "517914548",
+    "517914548"
+   ]
+  },
+  {
+   "trackId": 324613447,
+   "name": "LastPass Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 81408,
+   "in_app_purchases": [
+    {
+     "name": "LastPass Premium",
+     "price": "$35.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Location",
+      "Contact Info",
+      "User Content",
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "LastPass US LP",
+    "Size": "201.3 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 7 more",
+    "Copyright": "Copyright © 2008-2025 by LastPass US LP, All rights reserved."
+   },
+   "ratings_snippet": [
+    "18",
+    "324613447",
+    "324613447"
+   ]
+  },
+  {
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 74440,
+   "in_app_purchases": [
+    {
+     "name": "1Password Individual Monthly",
+     "price": "$4.99"
+    },
+    {
+     "name": "1Password Individual Annual",
+     "price": "$47.99"
+    },
+    {
+     "name": "1Password Family Monthly",
+     "price": "$7.99"
+    },
+    {
+     "name": "1Password Family Annual",
+     "price": "$71.99"
+    },
+    {
+     "name": "1Password Teams Monthly",
+     "price": "$24.95"
+    },
+    {
+     "name": "1Password Teams Annual",
+     "price": "$299.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Location",
+      "Contact Info",
+      "User Content",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": {
+    "rank": 67,
+    "chart": "Productivity",
+    "raw": "#67"
+   },
+   "info": {
+    "Seller": "AgileBits Inc.",
+    "Size": "423.7 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English and 11 more",
+    "Copyright": "Copyright © 1Password 2005-2026"
+   },
+   "ratings_snippet": [
+    "18",
+    "1511601750",
+    "1511601750"
+   ]
+  },
+  {
+   "trackId": 1137397744,
+   "name": "Bitwarden Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 73942,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Contact Info",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": {
+    "rank": 124,
+    "chart": "Productivity",
+    "raw": "#124"
+   },
+   "info": {
+    "Seller": "Bitwarden Inc",
+    "Size": "129 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 60 more",
+    "Copyright": "© Bitwarden, Inc."
+   },
+   "ratings_snippet": [
+    "18",
+    "1137397744",
+    "1137397744"
+   ]
+  },
+  {
+   "trackId": 504750161,
+   "name": "Norton Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 69594,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Location",
+      "Browsing History",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Gen Digital Inc.",
+    "Size": "160 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 15.1 or later.",
+    "Languages": "English and 16 more",
+    "Copyright": "© 2025 Norton, Inc. All rights reserved"
+   },
+   "ratings_snippet": [
+    "18",
+    "504750161",
+    "504750161"
+   ]
+  },
+  {
+   "trackId": 1063795594,
+   "name": "mSecure: Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 69537,
+   "in_app_purchases": [
+    {
+     "name": "Premium Monthly",
+     "price": "$2.99"
+    },
+    {
+     "name": "Premium Yearly",
+     "price": "$29.99"
+    },
+    {
+     "name": "Essentials Monthly",
+     "price": "$1.99"
+    },
+    {
+     "name": "Premium Yearly Upgrade",
+     "price": "$14.99"
+    },
+    {
+     "name": "Essentials Yearly",
+     "price": "$19.99"
+    },
+    {
+     "name": "Premium Monthly Upgrade",
+     "price": "$1.49"
+    },
+    {
+     "name": "Family Monthly",
+     "price": "$5.99"
+    },
+    {
+     "name": "Family Yearly",
+     "price": "$59.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "mSeven Software, LLC",
+    "Size": "131.8 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.6 or later.",
+    "Languages": "English and 4 more",
+    "Copyright": "© 2008-2026 mSeven Software LLC"
+   },
+   "ratings_snippet": [
+    "18",
+    "1063795594",
+    "1063795594"
+   ]
+  },
+  {
+   "trackId": 331787573,
+   "name": "RoboForm Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 64917,
+   "in_app_purchases": [
+    {
+     "name": "Premium (1 year)",
+     "price": "$29.99"
+    },
+    {
+     "name": "Family (1 year)",
+     "price": "$47.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Siber Systems",
+    "Size": "170.3 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 33 more",
+    "Copyright": "© 2009-2026 Siber Systems, Inc."
+   },
+   "ratings_snippet": [
+    "18",
+    "331787573",
+    "331787573"
+   ]
+  },
+  {
+   "trackId": 568903335,
+   "name": "1Password 7 • Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 56524,
+   "in_app_purchases": [
+    {
+     "name": "Monthly Subscription",
+     "price": "$4.99"
+    },
+    {
+     "name": "Annual Subscription",
+     "price": "$47.99"
+    },
+    {
+     "name": "Families Monthly Subscription",
+     "price": "$7.99"
+    },
+    {
+     "name": "Families Annual Subscription",
+     "price": "$71.99"
+    },
+    {
+     "name": "Monthly",
+     "price": "$24.95"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Location",
+      "Contact Info",
+      "User Content",
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "AgileBits Inc.",
+    "Size": "173.8 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 20 more",
+    "Copyright": "Copyright © 1Password 2005-2026"
+   },
+   "ratings_snippet": [
+    "18",
+    "568903335",
+    "568903335"
+   ]
+  },
+  {
+   "trackId": 359102857,
+   "name": "SecureSafe Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 53671,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Usage Data"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "DSwiss Ltd.",
+    "Size": "334 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 13.0 or later.",
+    "Languages": "English and 3 more",
+    "Copyright": "© 2024 SecureSafe"
+   },
+   "ratings_snippet": [
+    "18",
+    "359102857",
+    "359102857"
+   ]
+  },
+  {
+   "trackId": 1033728716,
+   "name": "パスワード管理 - 面倒なパスワードを一括管理",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 44748,
+   "in_app_purchases": [
+    {
+     "name": "1 Month Premium",
+     "price": "$5.99"
+    },
+    {
+     "name": "1  Year Premium",
+     "price": "$49.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Location",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Masaki Sato",
+    "Size": "20.7 MB",
+    "Category": "Business",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "Japanese",
+    "Copyright": "© Masaki Sato"
+   },
+   "ratings_snippet": [
+    "2",
+    "1033728716"
+   ]
+  },
+  {
+   "trackId": 938502760,
+   "name": "PassManager: Family Handover",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 39531,
+   "in_app_purchases": [
+    {
+     "name": "プラチナユーザー",
+     "price": "$1.49"
+    },
+    {
+     "name": "プレミアムユーザー",
+     "price": "$5.99"
+    },
+    {
+     "name": "カテゴリー制限解除",
+     "price": "$5.99"
+    },
+    {
+     "name": "プレミアムユーザー",
+     "price": "$7.99"
+    },
+    {
+     "name": "プラチナユーザー年間",
+     "price": "$11.99"
+    },
+    {
+     "name": "機能追加のセット販売",
+     "price": "$5.99"
+    },
+    {
+     "name": "プラチナユーザー年額",
+     "price": "$11.99"
+    },
+    {
+     "name": "プラチナユーザー",
+     "price": "$0.99"
+    },
+    {
+     "name": "バリューユーザー",
+     "price": "$6.99"
+    },
+    {
+     "name": "アイコンの自由選択",
+     "price": "$1.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Usage Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "User Content",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "TSUKUTTEMITA, K.K.",
+    "Size": "36.1 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English",
+    "Copyright": "© YOSUKE NAKAYAMA"
+   },
+   "ratings_snippet": [
+    "6",
+    "938502760",
+    "938502760"
+   ]
+  },
+  {
+   "trackId": 1464513090,
+   "name": "Password Manager - Safe Lock",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 26387,
+   "in_app_purchases": [
+    {
+     "name": "Password Manager Premium Pass",
+     "price": "$7.99"
+    },
+    {
+     "name": "Weekly Premium Pass",
+     "price": "$8.99"
+    },
+    {
+     "name": "Password Manager Premium Pass",
+     "price": "$9.99"
+    },
+    {
+     "name": "Password Manager Premium Pass",
+     "price": "$49.99"
+    },
+    {
+     "name": "Annual Premium Pass",
+     "price": "$39.99"
+    },
+    {
+     "name": "Annual Premium Pass",
+     "price": "$29.99"
+    },
+    {
+     "name": "Annual Premium Pass",
+     "price": "$29.99"
+    },
+    {
+     "name": "Monthly Premium Pass",
+     "price": "$9.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "AppRover",
+    "Size": "43 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 12.0 or later.",
+    "Languages": "English and 13 more",
+    "Copyright": "© AppRover 2022"
+   },
+   "ratings_snippet": [
+    "18",
+    "1464513090",
+    "1464513090"
+   ]
+  },
+  {
+   "trackId": 1486322860,
+   "name": "NordPass: Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 23947,
+   "in_app_purchases": [
+    {
+     "name": "1-Month Plan",
+     "price": "$4.99"
+    },
+    {
+     "name": "1-Month Plan",
+     "price": "$4.99"
+    },
+    {
+     "name": "1-Month Plan",
+     "price": "$4.99"
+    },
+    {
+     "name": "Special Offer",
+     "price": "$34.99"
+    },
+    {
+     "name": "Special Offer",
+     "price": "$34.99"
+    },
+    {
+     "name": "12-Month Plan",
+     "price": "$34.99"
+    },
+    {
+     "name": "12-Month Plan",
+     "price": "$35.99"
+    },
+    {
+     "name": "Special Offer ",
+     "price": "$31.99"
+    },
+    {
+     "name": "Special Offer",
+     "price": "$31.99"
+    },
+    {
+     "name": "Special Offer",
+     "price": "$35.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Nordvpn S.A.",
+    "Size": "107.7 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English and 9 more",
+    "Copyright": "© Nord Security"
+   },
+   "ratings_snippet": [
+    "18",
+    "1486322860",
+    "1486322860"
+   ]
+  },
+  {
+   "trackId": 998953281,
+   "name": "Password Manager'",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 22226,
+   "in_app_purchases": [
+    {
+     "name": "Pro Version for Lifetime",
+     "price": "$5.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "广栋 莫",
+    "Size": "19.6 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 2 more",
+    "Copyright": "© 2025 iPassword"
+   },
+   "ratings_snippet": [
+    "18",
+    "998953281",
+    "998953281"
+   ]
+  },
+  {
+   "trackId": 6443490629,
+   "name": "Proton Pass - Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 17152,
+   "in_app_purchases": [
+    {
+     "name": "Pass Plus (12 months)",
+     "price": "$35.90"
+    },
+    {
+     "name": "Proton Unlimited 12 months",
+     "price": "$119.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Proton AG",
+    "Size": "279.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 29 more",
+    "Copyright": "© Proton AG"
+   },
+   "ratings_snippet": [
+    "19",
+    "6443490629",
+    "6443490629"
+   ]
+  },
+  {
+   "trackId": 895062927,
+   "name": "Password Manager: Safe",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 9725,
+   "in_app_purchases": [
+    {
+     "name": "Individual Pro",
+     "price": "$7.99"
+    },
+    {
+     "name": "Individual annual subscription",
+     "price": "$29.99"
+    },
+    {
+     "name": "Individual monthly subscript.",
+     "price": "$4.99"
+    },
+    {
+     "name": "Individual monthly upgrade",
+     "price": "$0.99"
+    },
+    {
+     "name": "Individual annual subscription",
+     "price": "$23.99"
+    },
+    {
+     "name": "Upgrade anual individual",
+     "price": "$1.99"
+    },
+    {
+     "name": "Individual lifetime upgrade",
+     "price": "$49.99"
+    },
+    {
+     "name": "Individual monthly subscript.",
+     "price": "$5.99"
+    },
+    {
+     "name": "Individual annual subscription",
+     "price": "$29.99"
+    },
+    {
+     "name": "Individual annual subscription",
+     "price": "$23.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Purchases",
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "SAFEINCLOUD SAS",
+    "Size": "81.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.5 or later.",
+    "Languages": "English and 30 more",
+    "Copyright": "© 2012 SAFEINCLOUD S.A.S."
+   },
+   "ratings_snippet": [
+    "18",
+    "895062927",
+    "895062927"
+   ]
+  },
+  {
+   "trackId": 1330354828,
+   "name": "Password Manager - Easy Pass2",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 9084,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "KAIHATSUISHIN CO., LTD.",
+    "Size": "9.9 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.6 or later.",
+    "Languages": "English and Japanese",
+    "Copyright": "© 2018 Kaihatsuishin Co.,Ltd."
+   },
+   "ratings_snippet": [
+    "4",
+    "1330354828",
+    "1330354828"
+   ]
+  },
+  {
+   "trackId": 897283731,
+   "name": "Strongbox - Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 8546,
+   "in_app_purchases": [
+    {
+     "name": "Strongbox Pro (Yearly)",
+     "price": "$24.99"
+    },
+    {
+     "name": "Strongbox Pro (Monthly)",
+     "price": "$2.99"
+    },
+    {
+     "name": "Strongbox Pro (Lifetime)",
+     "price": "$99.99"
+    },
+    {
+     "name": "Strongbox Pro (Yearly)",
+     "price": "$19.99"
+    },
+    {
+     "name": "Strongbox Pro (Yearly)",
+     "price": "$19.99"
+    },
+    {
+     "name": "Strongbox Pro (Monthly)",
+     "price": "$2.99"
+    },
+    {
+     "name": "Strongbox Pro (Yearly)",
+     "price": "$24.99"
+    },
+    {
+     "name": "Little Tip",
+     "price": "$4.99"
+    },
+    {
+     "name": "Strongbox Pro (Yearly)",
+     "price": "$24.99"
+    },
+    {
+     "name": "Medium Tip",
+     "price": "$19.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Purchases"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Phoebe Code Limited",
+    "Size": "152 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 17 more",
+    "Copyright": "© 2025 Phoebe Code Limited"
+   },
+   "ratings_snippet": [
+    "18",
+    "897283731",
+    "897283731"
+   ]
+  },
+  {
+   "trackId": 568266312,
+   "name": "Password Manager-",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 7956,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "广栋 莫",
+    "Size": "19.7 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 2 more",
+    "Copyright": "© 2025 iPassword"
+   },
+   "ratings_snippet": [
+    "18",
+    "568266312",
+    "568266312"
+   ]
+  },
+  {
+   "trackId": 938922963,
+   "name": "pwSafe 2 - Password Safe",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 7927,
+   "in_app_purchases": [
+    {
+     "name": "Dropbox Sync Support",
+     "price": "$2.99"
+    },
+    {
+     "name": "1 Year",
+     "price": "$8.99"
+    },
+    {
+     "name": "3 Months",
+     "price": "$2.99"
+    },
+    {
+     "name": "6 Months",
+     "price": "$4.99"
+    },
+    {
+     "name": "Small Donation",
+     "price": "$4.99"
+    },
+    {
+     "name": "Medium Donation",
+     "price": "$9.99"
+    },
+    {
+     "name": "Large Donation",
+     "price": "$19.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Purchases",
+      "Contact Info",
+      "User Content",
+      "Identifiers"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": {
+    "rank": 88,
+    "chart": "Utilities",
+    "raw": "#88"
+   },
+   "info": {
+    "Seller": "Huvisoft B.V.",
+    "Size": "38 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 5 more",
+    "Copyright": "© 2026 Huvisoft B.V."
+   },
+   "ratings_snippet": [
+    "18",
+    "938922963",
+    "938922963"
+   ]
+  },
+  {
+   "trackId": 952813813,
+   "name": "oneSafe+ password manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 6766,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": {
+    "rank": 58,
+    "chart": "Productivity",
+    "raw": "#58"
+   },
+   "info": {
+    "Seller": "Lunabee Pte. Ltd.",
+    "Size": "181.2 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.4 or later.",
+    "Languages": "English and 10 more",
+    "Copyright": "© Lunabee Pte Ltd"
+   },
+   "ratings_snippet": [
+    "18",
+    "952813813",
+    "952813813"
+   ]
+  },
+  {
+   "trackId": 839529762,
+   "name": "Safe +  Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 6737,
+   "in_app_purchases": [
+    {
+     "name": "Complete Bundle",
+     "price": "$2.99"
+    },
+    {
+     "name": "Video Safe",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v9 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v10 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v8 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v11 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v12 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v13 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v14 Feature Upgrade",
+     "price": "$1.99"
+    },
+    {
+     "name": "Safe + v27 Feature Upgrade",
+     "price": "$1.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": {
+    "rank": 181,
+    "chart": "Productivity",
+    "raw": "#181"
+   },
+   "info": {
+    "Seller": "EDV & MEDIEN Gesellschaft fuer Datenverarbeitung mbH",
+    "Size": "66.6 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.7 or later.",
+    "Languages": "English and 19 more",
+    "Copyright": "© 2026 phnsft ®"
+   },
+   "ratings_snippet": [
+    "18",
+    "839529762",
+    "839529762"
+   ]
+  },
+  {
+   "trackId": 793980139,
+   "name": "Password Manager: Passible",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 6652,
+   "in_app_purchases": [
+    {
+     "name": "Passible Premium",
+     "price": "$3.99"
+    },
+    {
+     "name": "Passible Premium Upgrade",
+     "price": "$29.99"
+    },
+    {
+     "name": "Passbile Premium Upgrade",
+     "price": "$4.99"
+    },
+    {
+     "name": "Passible Premium Upgrade",
+     "price": "$39.99"
+    },
+    {
+     "name": "Passible Premium",
+     "price": "$29.99"
+    },
+    {
+     "name": "Passible Premium Upgrade",
+     "price": "$19.99"
+    },
+    {
+     "name": "Passible Premium",
+     "price": "$19.99"
+    },
+    {
+     "name": "Passible Premium Upgrade",
+     "price": "$39.99"
+    },
+    {
+     "name": "Passible Premium",
+     "price": "$59.99"
+    },
+    {
+     "name": "Passible Premium",
+     "price": "$29.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_PROVIDED": {
+     "title": "No Details Provided",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "FITNESS22 LTD",
+    "Size": "60.8 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 10.0 or later.",
+    "Languages": "English and 31 more",
+    "Copyright": "© Fitness22 LTD"
+   },
+   "ratings_snippet": [
+    "18",
+    "793980139",
+    "793980139"
+   ]
+  },
+  {
+   "trackId": 666853180,
+   "name": "Kaspersky Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "gb",
+   "global_userRatingCount_9sf": 6444,
+   "in_app_purchases": [
+    {
+     "name": "1-year Premium",
+     "price": "£21.00"
+    },
+    {
+     "name": "1-month Premium",
+     "price": "£5.99"
+    },
+    {
+     "name": "1-year Premium Renewal",
+     "price": "£6.99"
+    },
+    {
+     "name": "1-year Premium",
+     "price": "£14.99"
+    },
+    {
+     "name": "1-year Premium Renewal",
+     "price": "£9.99"
+    },
+    {
+     "name": "1-year Premium",
+     "price": "£9.99"
+    },
+    {
+     "name": "1-year Premium Renewal",
+     "price": "£9.99"
+    },
+    {
+     "name": "1-year Premium",
+     "price": "£9.99"
+    },
+    {
+     "name": "1-year Premium Renewal",
+     "price": "£9.99"
+    },
+    {
+     "name": "1-year Premium",
+     "price": "£11.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Identifiers",
+      "Usage Data",
+      "Other Data"
+     ],
+     "purposes": []
+    },
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Purchases",
+      "Contact Info",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics",
+      "Other Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "User Content",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Size": "164.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English and 29 more",
+    "Copyright": "© AO Kaspersky Lab"
+   },
+   "ratings_snippet": [
+    "18",
+    "666853180",
+    "666853180"
+   ]
+  },
+  {
+   "trackId": 785120026,
+   "name": "SafeInCloud 1",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 6022,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": {
+    "rank": 127,
+    "chart": "Productivity",
+    "raw": "#127"
+   },
+   "info": {
+    "Seller": "SAFEINCLOUD SAS",
+    "Size": "64.2 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 14.0 or later.",
+    "Languages": "English and 32 more",
+    "Copyright": "© 2012 SAFEINCLOUD S.A.S."
+   },
+   "ratings_snippet": [
+    "18",
+    "785120026",
+    "785120026"
+   ]
+  },
+  {
+   "trackId": 455566716,
+   "name": "Enpass Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5866,
+   "in_app_purchases": [
+    {
+     "name": "Premium Subscription- 1 Year",
+     "price": "$23.99"
+    },
+    {
+     "name": "Onetime purchase- Premium",
+     "price": "$79.99"
+    },
+    {
+     "name": "Premium Subscription- 6 Months",
+     "price": "$15.99"
+    },
+    {
+     "name": "Premium Subscription- 1 Year",
+     "price": "$23.99"
+    },
+    {
+     "name": "Onetime purchase- Premium",
+     "price": "$59.99"
+    },
+    {
+     "name": "Premium Subscription- 1 Year",
+     "price": "$23.99"
+    },
+    {
+     "name": "Premium Subscription- 1 Year",
+     "price": "$23.99"
+    },
+    {
+     "name": "Onetime purchase- Premium",
+     "price": "$49.99"
+    },
+    {
+     "name": "Onetime purchase- Premium",
+     "price": "$47.99"
+    },
+    {
+     "name": "Premium 3-Year Plan",
+     "price": "$33.49"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Enpass Technologies Private Limited",
+    "Size": "116.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.0 or later.",
+    "Languages": "English and 32 more",
+    "Copyright": "© Enpass Technologies Inc"
+   },
+   "ratings_snippet": [
+    "18",
+    "455566716",
+    "455566716"
+   ]
+  },
+  {
+   "trackId": 1079505348,
+   "name": "Password Safe Manager & Vault",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5865,
+   "in_app_purchases": [
+    {
+     "name": "Pro - Lifetime (Family share)",
+     "price": "$49.99"
+    },
+    {
+     "name": "Pro - 1 year - Family",
+     "price": "$17.99"
+    },
+    {
+     "name": "Pro - 6 months - Family",
+     "price": "$7.99"
+    },
+    {
+     "name": "Pro - 6 months - Single user",
+     "price": "$6.99"
+    },
+    {
+     "name": "Pro - Lifetime (Single user)",
+     "price": "$44.99"
+    },
+    {
+     "name": "Pro - 1 year - Single user",
+     "price": "$14.99"
+    },
+    {
+     "name": "Pro - 1 month - Family",
+     "price": "$2.99"
+    },
+    {
+     "name": "Pro - 1 month - Individual",
+     "price": "$1.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Robert Ehrhardt",
+    "Size": "203.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.0 or later.",
+    "Languages": "English and 40 more",
+    "Copyright": "© Robert Ehrhardt"
+   },
+   "ratings_snippet": [
+    "18",
+    "1079505348",
+    "1079505348"
+   ]
+  },
+  {
+   "trackId": 716514347,
+   "name": "iPassworder Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5729,
+   "in_app_purchases": [
+    {
+     "name": "Unlimited Storage",
+     "price": "$19.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Dmytro Vynokurov",
+    "Size": "2.5 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.0 or later.",
+    "Languages": "English and 19 more",
+    "Copyright": "© Dmytro Vynokurov"
+   },
+   "ratings_snippet": [
+    "18",
+    "716514347",
+    "716514347"
+   ]
+  },
+  {
+   "trackId": 1453677602,
+   "name": "Caho's Cute Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5646,
+   "in_app_purchases": [
+    {
+     "name": "Full Version (Permanent)",
+     "price": "$7.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Search History",
+      "Browsing History",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Search History",
+      "Browsing History",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Sola, K.K.",
+    "Size": "73.8 MB",
+    "Category": "Lifestyle",
+    "Compatibility": "Requires iOS 26.0 or later.",
+    "Languages": "English and Japanese",
+    "Copyright": "© 2022 Sola K.K."
+   },
+   "ratings_snippet": [
+    "18",
+    "1453677602",
+    "1453677602"
+   ]
+  },
+  {
+   "trackId": 1214628418,
+   "name": "My Passwords Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5624,
+   "in_app_purchases": [
+    {
+     "name": "Pro Version",
+     "price": "$9.99"
+    },
+    {
+     "name": "Pro Family",
+     "price": "$17.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Nikos Grammatikopoulos",
+    "Size": "74.6 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 12.0 or later.",
+    "Copyright": "© 2015-2023 Nikolaos Grammatikopoulos"
+   },
+   "ratings_snippet": [
+    "18",
+    "1214628418",
+    "1214628418"
+   ]
+  },
+  {
+   "trackId": 486403498,
+   "name": "My Eyes Only Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5570,
+   "in_app_purchases": [
+    {
+     "name": "Yearly Subscription",
+     "price": "$44.99"
+    },
+    {
+     "name": "Monthly Subscription",
+     "price": "$4.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Software Ops LLC",
+    "Size": "163 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 17.6 or later.",
+    "Languages": "English and Spanish",
+    "Copyright": "© Software Ops LLC"
+   },
+   "ratings_snippet": [
+    "18",
+    "486403498",
+    "486403498"
+   ]
+  },
+  {
+   "trackId": 1203247013,
+   "name": "aWallet Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5502,
+   "in_app_purchases": [
+    {
+     "name": "All aWallet Pro features forever including cloud sync",
+     "price": "$12.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Petr Synek",
+    "Size": "36.7 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.0 or later.",
+    "Languages": "English and 9 more",
+    "Copyright": "© 2012 Synpet"
+   },
+   "ratings_snippet": [
+    "18",
+    "1203247013",
+    "1203247013"
+   ]
+  },
+  {
+   "trackId": 1435127111,
+   "name": "KeePassium (KeePass passwords)",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 5442,
+   "in_app_purchases": [
+    {
+     "name": "Premium",
+     "price": "$1.99"
+    },
+    {
+     "name": "Premium",
+     "price": "$19.99"
+    },
+    {
+     "name": "Donation",
+     "price": "$3.00"
+    },
+    {
+     "name": "Donation",
+     "price": "$5.00"
+    },
+    {
+     "name": "Donation",
+     "price": "$10.00"
+    },
+    {
+     "name": "Version 2.5 Premium (iOS+Mac)",
+     "price": "$29.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "KeePassium Labs",
+    "Size": "27.1 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 19 more",
+    "Copyright": "© 2025 KeePassium Labs"
+   },
+   "ratings_snippet": [
+    "18",
+    "1435127111",
+    "1435127111"
+   ]
+  },
+  {
+   "trackId": 1120055983,
+   "name": "Avira Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 3824,
+   "in_app_purchases": [
+    {
+     "name": "Password Manager Pro - Monthly",
+     "price": "$2.99"
+    },
+    {
+     "name": "Password Manager Pro - Yearly",
+     "price": "$31.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Location",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Avira Holding GmbH & Co. KG",
+    "Size": "113.3 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 12.0 or later.",
+    "Languages": "English and 13 more",
+    "Copyright": "© Avira Holding GmbH"
+   },
+   "ratings_snippet": [
+    "19",
+    "1120055983",
+    "1120055983"
+   ]
+  },
+  {
+   "trackId": 439243516,
+   "name": "Sticky Password Manager & Safe",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 3664,
+   "in_app_purchases": [
+    {
+     "name": "Lifetime+ (1 user, 2 years)",
+     "price": "$24.00"
+    },
+    {
+     "name": "Premium (1 user, lifetime)",
+     "price": "$79.99"
+    },
+    {
+     "name": "Premium (1 user, 1 year)",
+     "price": "$29.99"
+    },
+    {
+     "name": "Lifetime+ (1 user, 1 year)",
+     "price": "$12.00"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Contact Info",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Lamantine Software a.s.",
+    "Size": "36.1 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 12 more",
+    "Copyright": "© 2001 – 2026 Lamantine Software. All rights reserved."
+   },
+   "ratings_snippet": [
+    "18",
+    "439243516",
+    "439243516"
+   ]
+  },
+  {
+   "trackId": 316817719,
+   "name": "Codebook Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 3345,
+   "in_app_purchases": [
+    {
+     "name": "Codebook Cloud Personal",
+     "price": "$60.00"
+    },
+    {
+     "name": "Codebook Cloud Personal",
+     "price": "$7.00"
+    },
+    {
+     "name": "Codebook Cloud Personal",
+     "price": "$7.00"
+    },
+    {
+     "name": "Codebook Cloud Personal",
+     "price": "$60.00"
+    },
+    {
+     "name": "Codebook Cloud Family",
+     "price": "$13.99"
+    },
+    {
+     "name": "Codebook Cloud Family",
+     "price": "$119.99"
+    },
+    {
+     "name": "Codebook Cloud Family",
+     "price": "$13.99"
+    },
+    {
+     "name": "Codebook Cloud Family",
+     "price": "$119.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Zetetic LLC",
+    "Size": "95.3 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 13.0 or later.",
+    "Languages": "English and 6 more",
+    "Copyright": "© 2026 Zetetic, LLC"
+   },
+   "ratings_snippet": [
+    "18",
+    "316817719",
+    "316817719"
+   ]
+  },
+  {
+   "trackId": 932579221,
+   "name": "True Key™ by McAfee",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 3322,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "User Content",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Location",
+      "Browsing History",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "16+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "McAfee, LLC.",
+    "Size": "74.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 23 more",
+    "Copyright": "© 2024 McAfee, LLC"
+   },
+   "ratings_snippet": [
+    "18",
+    "932579221",
+    "932579221"
+   ]
+  },
+  {
+   "trackId": 634857858,
+   "name": "Zoho Vault - Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 1872,
+   "in_app_purchases": [
+    {
+     "name": "Standard - Monthly",
+     "price": "$4.99"
+    },
+    {
+     "name": "Standard - Yearly",
+     "price": "$53.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Location",
+      "Contact Info",
+      "Contacts",
+      "User Content",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics",
+      "Other Data"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Zoho Corporation",
+    "Size": "43 MB",
+    "Category": "Business",
+    "Compatibility": "Requires iOS 16.6 or later.",
+    "Languages": "English and 9 more",
+    "Copyright": "© 2025 Zoho Corporation Pvt. Ltd."
+   },
+   "ratings_snippet": [
+    "18",
+    "634857858",
+    "634857858"
+   ]
+  },
+  {
+   "trackId": 1569629432,
+   "name": "Passbolt - password manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 982,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Passbolt",
+    "Size": "56.5 MB",
+    "Category": "Business",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 16 more",
+    "Copyright": "© Copyright (c) 2025 Passbolt SA"
+   },
+   "ratings_snippet": [
+    "18",
+    "1569629432",
+    "1569629432"
+   ]
+  },
+  {
+   "trackId": 6689517658,
+   "name": "Bitdefender SecurePass",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 889,
+   "in_app_purchases": [
+    {
+     "name": "Bitdefender SecurePass Yearly",
+     "price": "$29.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Financial Info",
+      "Contact Info",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Bitdefender SRL",
+    "Size": "152 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English",
+    "Copyright": "© 1997-2026 Bitdefender. All Rights Reserved."
+   },
+   "ratings_snippet": [
+    "18",
+    "6689517658",
+    "6689517658"
+   ]
+  },
+  {
+   "trackId": 1481853033,
+   "name": "Strongbox Pro",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 821,
+   "in_app_purchases": [
+    {
+     "name": "Little Tip",
+     "price": "$4.99"
+    },
+    {
+     "name": "Annual Tip",
+     "price": "$19.99"
+    },
+    {
+     "name": "Medium Tip",
+     "price": "$19.99"
+    },
+    {
+     "name": "Monthly Tip",
+     "price": "$2.99"
+    },
+    {
+     "name": "Small Tip",
+     "price": "$9.99"
+    },
+    {
+     "name": "Huge Tip",
+     "price": "$199.99"
+    },
+    {
+     "name": "Large Tip",
+     "price": "$99.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Phoebe Code Limited",
+    "Size": "142.8 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 17 more",
+    "Copyright": "© 2024 Phoebe Code Limited"
+   },
+   "ratings_snippet": [
+    "19",
+    "1481853033",
+    "1481853033"
+   ]
+  },
+  {
+   "trackId": 1607974524,
+   "name": "pCloud Pass - Password manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 533,
+   "in_app_purchases": [
+    {
+     "name": "Premium annual",
+     "price": "$28.99"
+    },
+    {
+     "name": "Premium monthly",
+     "price": "$2.99"
+    },
+    {
+     "name": "Premium Lifetime",
+     "price": "$149.99"
+    },
+    {
+     "name": "Premium annual",
+     "price": "$28.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Purchases",
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "User Content",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "PCLOUD LTD",
+    "Size": "52.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.6 or later.",
+    "Languages": "English and 11 more",
+    "Copyright": "© pCloud LTD"
+   },
+   "ratings_snippet": [
+    "18",
+    "1607974524",
+    "1607974524"
+   ]
+  },
+  {
+   "trackId": 1591056366,
+   "name": "Secrets - Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 487,
+   "in_app_purchases": [
+    {
+     "name": "Editing + Sharing",
+     "price": "$79.99"
+    },
+    {
+     "name": "Monthly",
+     "price": "$2.99"
+    },
+    {
+     "name": "Upgrade",
+     "price": "$49.99"
+    },
+    {
+     "name": "Yearly",
+     "price": "$29.99"
+    },
+    {
+     "name": "Editing",
+     "price": "$59.99"
+    },
+    {
+     "name": "Sharing Trial",
+     "price": "$0.00"
+    },
+    {
+     "name": "Editing (Promo)",
+     "price": "$44.99"
+    },
+    {
+     "name": "Sharing (Promo)",
+     "price": "$29.99"
+    },
+    {
+     "name": "Sharing",
+     "price": "$39.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Purchases",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Outer Corner, Unipessoal LDA",
+    "Size": "78.8 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 6 more",
+    "Copyright": "Copyright © 2016-2026 Outer Corner. All rights reserved."
+   },
+   "ratings_snippet": [
+    "18",
+    "1591056366",
+    "1591056366"
+   ]
+  },
+  {
+   "trackId": 1481781647,
+   "name": "KeePassium Pro (KeePass)",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 314,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "KeePassium Labs",
+    "Size": "27 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 17.0 or later.",
+    "Languages": "English and 19 more",
+    "Copyright": "© 2025 KeePassium Labs"
+   },
+   "ratings_snippet": [
+    "18",
+    "1481781647",
+    "1481781647"
+   ]
+  },
+  {
+   "trackId": 1636833006,
+   "name": "DigWallet : ID and Card Keeper",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 239,
+   "in_app_purchases": [
+    {
+     "name": "DigWallet One Month",
+     "price": "$5.99"
+    },
+    {
+     "name": "DigWallet One Year",
+     "price": "$44.99"
+    },
+    {
+     "name": "DigWallet : ID and Card Keeper",
+     "price": "$5.99"
+    },
+    {
+     "name": "DigWallet Six Month",
+     "price": "$24.99"
+    }
+   ],
+   "privacy": {
+    "DATA_USED_TO_TRACK_YOU": {
+     "title": "Data Used to Track You",
+     "categories": [
+      "Identifiers",
+      "Usage Data"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Bhavik Savaliya",
+    "Size": "97.1 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 12.0 or later.",
+    "Languages": "English and 17 more",
+    "Copyright": "© escrow infotech"
+   },
+   "ratings_snippet": [
+    "18",
+    "1636833006",
+    "1636833006"
+   ]
+  },
+  {
+   "trackId": 6738665730,
+   "name": "Avast Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 209,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Location",
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "AVAST Software s.r.o",
+    "Size": "253.9 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.1 or later.",
+    "Languages": "English and 21 more",
+    "Copyright": "Copyright © 1997 – 2024 Gen Digital Inc. All rights reserved."
+   },
+   "ratings_snippet": [
+    "18",
+    "6738665730",
+    "6738665730"
+   ]
+  },
+  {
+   "trackId": 6748346556,
+   "name": "ExpressKeys: Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 162,
+   "in_app_purchases": [
+    {
+     "name": "12-Month Subscription",
+     "price": "$17.99"
+    },
+    {
+     "name": "1-Month Subscription",
+     "price": "$1.99"
+    },
+    {
+     "name": " 1-Month Subscription",
+     "price": "$11.99"
+    },
+    {
+     "name": "12-Month Subscription",
+     "price": "$79.99"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info",
+      "Identifiers"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Expressco Services, LLC",
+    "Size": "165.6 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English and 17 more",
+    "Copyright": "© ExpressVPN"
+   },
+   "ratings_snippet": [
+    "8",
+    "6748346556",
+    "6748346556"
+   ]
+  },
+  {
+   "trackId": 6468971246,
+   "name": "MEGA Pass Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 79,
+   "in_app_purchases": [
+    {
+     "name": "MEGA Pass monthly subscription",
+     "price": "$3.49"
+    },
+    {
+     "name": "MEGA Pass Yearly Subscription",
+     "price": "$25.00"
+    },
+    {
+     "name": "MEGA Pass monthly subscription",
+     "price": "$3.49"
+    },
+    {
+     "name": "MEGA Pass yearly subscription",
+     "price": "$25.00"
+    }
+   ],
+   "privacy": {
+    "DATA_LINKED_TO_YOU": {
+     "title": "Data Linked to You",
+     "categories": [
+      "Contact Info"
+     ],
+     "purposes": []
+    },
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Location",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "MEGA PRIVACY (NZ) LTD",
+    "Size": "175.4 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 16.0 or later.",
+    "Languages": "English and 18 more",
+    "Copyright": "© Mega Limited"
+   },
+   "ratings_snippet": [
+    "4",
+    "6468971246",
+    "6468971246"
+   ]
+  },
+  {
+   "trackId": 1581589638,
+   "name": "Strongbox Zero",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 50,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Phoebe Code Limited",
+    "Size": "100.8 MB",
+    "Category": "Productivity",
+    "Compatibility": "Requires iOS 15.0 or later.",
+    "Languages": "English and 17 more",
+    "Copyright": "© 2024 Phoebe Code Limited"
+   },
+   "ratings_snippet": [
+    "19",
+    "1581589638",
+    "1581589638"
+   ]
+  },
+  {
+   "trackId": 1241648222,
+   "name": "Vault - Hide all your secrets",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 49,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_PROVIDED": {
+     "title": "No Details Provided",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "SERAPHIC INFOSOLUTIONS PRIVATE LIMITED",
+    "Size": "21.5 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 14.0 or later.",
+    "Languages": "English",
+    "Copyright": "© Seraphic Infosolution Pvt. Ltd."
+   },
+   "ratings_snippet": [
+    "8",
+    "1241648222",
+    "1241648222"
+   ]
+  },
+  {
+   "trackId": 794993247,
+   "name": "DotPass Passwords",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 41,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Lars Gafvert",
+    "Size": "2.4 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 13.0 or later.",
+    "Languages": "English",
+    "Copyright": "© 2025 Lost Minds"
+   },
+   "ratings_snippet": [
+    "18",
+    "794993247",
+    "794993247"
+   ]
+  },
+  {
+   "trackId": 6633411457,
+   "name": "KeyPass - PassKeys & Passwords",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 29,
+   "in_app_purchases": [
+    {
+     "name": "Monthly Unlimited Plan",
+     "price": "$6.99"
+    },
+    {
+     "name": "Lifetime Subscription ",
+     "price": "$189.00"
+    },
+    {
+     "name": "Yearly Unlimited Plan",
+     "price": "$69.99"
+    }
+   ],
+   "privacy": {
+    "DATA_NOT_LINKED_TO_YOU": {
+     "title": "Data Not Linked to You",
+     "categories": [
+      "Identifiers",
+      "Usage Data",
+      "Diagnostics"
+     ],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Martian Technologies LLC",
+    "Size": "29.2 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 16.0 or later.",
+    "Languages": "English",
+    "Copyright": "© KeyPass"
+   },
+   "ratings_snippet": [
+    "4",
+    "6633411457",
+    "6633411457"
+   ]
+  },
+  {
+   "trackId": 397333272,
+   "name": "PIN VAULT - Secure Passwords",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 24,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "NIK International Pty Ltd",
+    "Size": "13.8 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 13.0 or later.",
+    "Languages": "English",
+    "Copyright": "© 2017-2026 NIK International"
+   },
+   "ratings_snippet": [
+    "18",
+    "397333272",
+    "397333272"
+   ]
+  },
+  {
+   "trackId": 1388315272,
+   "name": "Keepery: Password Manager",
+   "platform": "iOS/iPadOS",
+   "storefront": "us",
+   "global_userRatingCount_9sf": 23,
+   "in_app_purchases": [],
+   "privacy": {
+    "DATA_NOT_COLLECTED": {
+     "title": "Data Not Collected",
+     "categories": [],
+     "purposes": []
+    }
+   },
+   "age_rating": "4+",
+   "chart_rank": null,
+   "info": {
+    "Seller": "Jorge Sanchis",
+    "Size": "8.4 MB",
+    "Category": "Utilities",
+    "Compatibility": "Requires iOS 18.0 or later.",
+    "Languages": "English and Spanish",
+    "Copyright": "© 2026 Jorge Sanchis"
+   },
+   "ratings_snippet": [
+    "12",
+    "1388315272",
+    "1388315272"
+   ]
+  }
+ ]
+}

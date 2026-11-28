@@ -426,7 +426,7 @@
    "trackId": 493205060,
    "name": "ワンタイムパスワード",
    "artist": "NTT DATA GROUP CORPORATION",
-   "category": "password_manager"
+   "category": "authenticator"
   },
   {
    "feed": "it_jp_free_6002",
@@ -499,6 +499,15 @@
    "name": "認証アプリ ワンタイムパスワードアプリ 2段階認証",
    "artist": "Appshub Bilgi Teknolojileri Limited Sirketi",
    "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_gross_6007",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 54,
+   "trackId": 6467200946,
+   "name": "パスワード管理 & 個人情報流出対策：ID プロテクション",
+   "artist": "Trend Micro Incorporated",
+   "category": "password_manager"
   },
   {
    "feed": "it_jp_gross_6007",
