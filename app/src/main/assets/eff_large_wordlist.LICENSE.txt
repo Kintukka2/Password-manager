@@ -1,0 +1,10 @@
+eff_large_wordlist.txt
+======================
+Source: Electronic Frontier Foundation, "EFF's Long Wordlist" (2016)
+https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt
+https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases
+
+Licensed under the Creative Commons Attribution 3.0 United States License
+(CC BY 3.0 US): https://creativecommons.org/licenses/by/3.0/us/
+
+Modification: the five-digit dice indices were removed; one word per line.
