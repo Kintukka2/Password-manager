@@ -5,6 +5,8 @@
 A local-only password manager for Android (built for a Pixel), designed in black and white.
 No account, no cloud, no tracking. The vault never leaves the phone.
 
+<p align="center"><img src="docs/lock.gif" width="300" alt="Unlock animation"> &nbsp; <img src="docs/generator.gif" width="300" alt="Generator scramble"></p>
+
 | | | | |
 |---|---|---|---|
 | ![Lock](docs/screenshots/02_lock.png) | ![Vault](docs/screenshots/03_vault.png) | ![Detail](docs/screenshots/04_detail.png) | ![Generator](docs/screenshots/06_generator.png) |

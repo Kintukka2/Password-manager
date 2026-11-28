@@ -40,30 +40,34 @@ object AutofillActions {
     }
 
     /**
-     * After a login was handed to the framework from the activity: record use, link the app when the
-     * user picked the item by hand, and put the TOTP code on the clipboard if the form had no OTP field.
+     * After a login was handed to the framework from the activity: record use and put the TOTP code
+     * on the clipboard (cleared after the user's configured timeout) if the form had no OTP field.
      */
-    fun onFilled(context: Context, item: VaultItem, targets: FillTargets, requester: Requester, linkApp: Boolean) {
+    fun onFilled(context: Context, item: VaultItem, targets: FillTargets) {
         val app = context.voidApp
         if (targets.otps.isEmpty()) {
-            Datasets.totpCode(item)?.let { app.clipboard.copy("2FA", it) }
+            Datasets.totpCode(item)?.let { code ->
+                runCatching { app.clipboard.copy("2FA", code, clearAfterSeconds = app.vault.settings.current.clipboardClearSeconds) }
+            }
         }
         scope.launch {
             val vault = app.vault
-            if (!vault.isUnlocked) return@launch
-            if (linkApp) {
-                val linked = SaveLogic.withLinks(item, requester)
-                if (linked != item) vault.upsert(linked)
-            }
-            vault.touch(item.id)
+            if (vault.isUnlocked) vault.touch(item.id)
         }
+    }
+
+    /** Links the requesting app to [item] after explicit confirmation. Returns the stored item. */
+    suspend fun link(context: Context, item: VaultItem, requester: Requester): VaultItem {
+        val linked = SaveLogic.linkTo(item, requester)
+        if (linked != item) context.voidApp.vault.upsert(linked)
+        return linked
     }
 
     /** Saves a captured login into the unlocked vault. */
     suspend fun save(context: Context, login: CapturedLogin): SavePlan {
         val vault = context.voidApp.vault
         val items = vault.vault?.items ?: error("Vault locked")
-        val plan = SaveLogic.plan(items, login)
+        val plan = SaveLogic.plan(items, login, PackageSigners(context))
         when (plan) {
             is SavePlan.Create -> vault.upsert(plan.item)
             is SavePlan.Update -> vault.upsert(plan.item)

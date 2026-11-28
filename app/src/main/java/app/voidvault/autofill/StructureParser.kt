@@ -17,7 +17,7 @@ data class ParsedScreen(
 object StructureParser {
     private const val MAX_NODES = 2000
 
-    fun parse(structure: AssistStructure): ParsedScreen {
+    fun parse(structure: AssistStructure, signers: PackageSigners): ParsedScreen {
         val out = ArrayList<FieldNode<AutofillId>>()
         for (i in 0 until structure.windowNodeCount) {
             val root = structure.getWindowNodeAt(i)?.rootViewNode ?: continue
@@ -25,7 +25,10 @@ object StructureParser {
         }
         val groups = FieldClassifier.assemble(out)
         val pkg = structure.activityComponent?.packageName
-        return ParsedScreen(out, groups, Requester.of(groups.webDomain, groups.webScheme, pkg))
+        val requester = Requester.of(groups.webDomain, groups.webScheme, pkg, signers)
+        // Pin app links to the signer only for real apps (browsers are never linked).
+        val withSigner = requester.appPackage?.let { requester.copy(appSigner = signers.currentDigest(it)) } ?: requester
+        return ParsedScreen(out, groups, withSigner)
     }
 
     private fun walk(node: ViewNode, domain: String?, scheme: String?, out: MutableList<FieldNode<AutofillId>>, depth: Int) {

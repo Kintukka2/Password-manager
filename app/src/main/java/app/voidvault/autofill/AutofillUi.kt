@@ -48,7 +48,8 @@ data class FillTargets(
 /** Intent contract between [VoidAutofillService] and [AutofillUnlockActivity]. */
 object AutofillContract {
     const val MODE_PICK = "pick"          // unlock if needed, then choose any login
-    const val MODE_FILL_ITEM = "fill"     // fill one known item (unlocking if needed)
+    const val MODE_FILL_ITEM = "fill"     // fill one trusted match (unlocking if needed)
+    const val MODE_CONFIRM = "confirm"    // fill one match only after explicit confirmation (look-alike app, http page)
     const val MODE_SAVE = "save"          // unlock if needed, then save a captured login
 
     private const val EXTRA_MODE = "void.autofill.mode"

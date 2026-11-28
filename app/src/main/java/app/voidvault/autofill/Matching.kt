@@ -5,15 +5,28 @@ import app.voidvault.vault.ItemType
 import app.voidvault.vault.VaultItem
 import java.util.Locale
 
+/** Answers "is [pkg] installed and signed by the certificate with this SHA-256?". */
+fun interface SignerVerifier {
+    fun matches(pkg: String, sha256Hex: String): Boolean
+
+    companion object {
+        /** Verifies nothing: no browser is trusted and digest-pinned links never match. */
+        val NONE = SignerVerifier { _, _ -> false }
+    }
+}
+
 /** Who is asking for credentials. */
 data class Requester(
-    /** Site the form belongs to, only set when it comes from a trusted browser. */
+    /** Site the form belongs to, only set when it comes from a signature-verified browser. */
     val webDomain: String? = null,
     val webScheme: String? = null,
     /** Package of the app showing the form (the browser itself for web forms). */
     val packageName: String? = null,
+    /** SHA-256 (hex) of the requesting app's current signing certificate, when known. */
+    val appSigner: String? = null,
 ) {
-    val isBrowser: Boolean get() = packageName != null && Browsers.isBrowser(packageName)
+    /** Browser by name, verified or not. Browsers are never linked to logins. */
+    val isBrowser: Boolean get() = packageName != null && Browsers.isBrowserName(packageName)
     val isWeb: Boolean get() = webDomain != null
 
     /** App package to match or link logins to; never a browser. */
@@ -21,19 +34,21 @@ data class Requester(
 
     companion object {
         /**
-         * Web domains are only trusted from browsers: any other app hosting a WebView can load a real
-         * site and read what gets filled into it, so those requests are matched by package instead.
+         * Web domains are only trusted from browsers whose signing certificate matches a pinned
+         * digest: any other app (or a sideloaded fake "com.android.chrome") can host a WebView on a
+         * real site and read what gets filled into it, so such requests are matched by package.
          */
-        fun of(webDomain: String?, webScheme: String?, packageName: String?): Requester {
+        fun of(webDomain: String?, webScheme: String?, packageName: String?, verifier: SignerVerifier, appSigner: String? = null): Requester {
             val scheme = webScheme?.lowercase(Locale.ROOT)
             val usableDomain = webDomain?.trim()?.lowercase(Locale.ROOT)?.removePrefix("www.")
-                ?.takeIf { it.isNotEmpty() && it.contains('.') }
+                ?.takeIf { it.isNotEmpty() }
                 ?.takeIf { scheme == null || scheme == "https" || scheme == "http" }
-            val trusted = packageName != null && Browsers.isBrowser(packageName)
+            val trusted = packageName != null && Browsers.isTrusted(packageName, verifier)
             return Requester(
                 webDomain = if (trusted) usableDomain else null,
                 webScheme = if (trusted && usableDomain != null) scheme else null,
                 packageName = packageName,
+                appSigner = appSigner?.let(Hex::normalize),
             )
         }
     }
@@ -41,28 +56,100 @@ data class Requester(
 
 enum class MatchKind(val score: Int) { APP_LINK(3), DOMAIN(2), HEURISTIC(1) }
 
-data class Match(val item: VaultItem, val kind: MatchKind, val exactHost: Boolean = false)
+data class Match(
+    val item: VaultItem,
+    val kind: MatchKind,
+    val exactHost: Boolean = false,
+    /** Page is plain http but the stored URLs are https. */
+    val insecure: Boolean = false,
+) {
+    /** Must not be filled with one tap: the user confirms in the unlock activity first. */
+    val needsConfirmation: Boolean get() = kind == MatchKind.HEURISTIC || insecure
+}
+
+/** A package linked to a login, optionally pinned to its signing certificate ("pkg@sha256hex"). */
+data class AppLink(val pkg: String, val sha256: String? = null) {
+    fun encode(): String = if (sha256 != null) "$pkg@$sha256" else pkg
+
+    companion object {
+        private const val ANDROID_APP_SCHEME = "androidapp://"
+
+        fun parse(raw: String): AppLink? {
+            var s = raw.trim()
+            if (s.startsWith(ANDROID_APP_SCHEME, ignoreCase = true)) s = s.substring(ANDROID_APP_SCHEME.length).trim('/')
+            if (s.isEmpty()) return null
+            val at = s.indexOf('@')
+            if (at < 0) return AppLink(s.lowercase(Locale.ROOT))
+            val pkg = s.substring(0, at).trim().lowercase(Locale.ROOT)
+            if (pkg.isEmpty()) return null
+            // A malformed digest is kept as-is so it fails closed (never verifies) instead of becoming unpinned.
+            val digest = s.substring(at + 1).trim()
+            return AppLink(pkg, Hex.normalize(digest) ?: digest.ifEmpty { "invalid" })
+        }
+
+        fun isAppUrl(url: String) = url.trim().startsWith(ANDROID_APP_SCHEME, ignoreCase = true)
+    }
+}
+
+object Hex {
+    /** Lower-case 64-char hex from "AB:CD…" or "abcd…", or null if it is not a SHA-256. */
+    fun normalize(s: String): String? {
+        val h = s.replace(":", "").trim().lowercase(Locale.ROOT)
+        return h.takeIf { it.length == 64 && it.all { c -> c in '0'..'9' || c in 'a'..'f' } }
+    }
+
+    fun decode(hex: String): ByteArray = ByteArray(hex.length / 2) { i -> hex.substring(i * 2, i * 2 + 2).toInt(16).toByte() }
+
+    fun encode(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
+}
 
 object Browsers {
-    private val packages = setOf(
-        "com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary",
-        "org.chromium.chrome", "com.google.android.apps.chrome",
-        "org.mozilla.firefox", "org.mozilla.firefox_beta", "org.mozilla.fenix", "org.mozilla.fennec_aurora",
-        "org.mozilla.focus", "org.mozilla.klar", "org.mozilla.reference.browser", "org.torproject.torbrowser",
-        "io.github.forkmaintainers.iceraven", "us.spotco.fennec_dos", "org.gnu.icecat",
-        "com.brave.browser", "com.brave.browser_beta", "com.brave.browser_nightly",
-        "com.microsoft.emmx", "com.microsoft.emmx.beta", "com.microsoft.emmx.dev",
-        "com.opera.browser", "com.opera.browser.beta", "com.opera.mini.native", "com.opera.gx",
-        "com.sec.android.app.sbrowser", "com.sec.android.app.sbrowser.beta",
-        "com.duckduckgo.mobile.android", "com.vivaldi.browser", "com.vivaldi.browser.snapshot",
-        "com.kiwibrowser.browser", "com.ecosia.android", "app.vanadium.browser", "org.bromite.bromite",
-        "org.cromite.cromite", "com.yandex.browser", "com.yandex.browser.beta", "com.UCMobile.intl",
-        "com.mi.globalbrowser", "com.huawei.browser", "com.qwant.liberty", "mark.via.gp",
-        "com.naver.whale", "com.cloudmosa.puffinFree", "com.stoutner.privacybrowser.standard",
-        "app.cromite", "net.waterfox.android.release",
+    /**
+     * Signing-certificate SHA-256 digests, from Google's Credential Manager privileged browser list
+     * (https://www.gstatic.com/gpm-passkeys-privileged-apps/apps.json, fetched 2026-11-28).
+     */
+    private val pinned: Map<String, List<String>> = mapOf(
+        "com.android.chrome" to listOf("f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83", "1975b2f17177bc89a5dff31f9e64a6cae281a53dc1d1d59b1d147fe1c82afa00"),
+        "com.chrome.beta" to listOf("da633d34b69e63ae2103b49d53ce052fc5f7f3c53aab94fdc2a208bdfd14249c", "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"),
+        "com.chrome.dev" to listOf("9044ee5fee4bbc5e21dd44665431c4eb1f1f71a32716a0bc927bcbb39233cabf", "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"),
+        "com.chrome.canary" to listOf("2019dfa1fb23efbf70c5bcd1443c5beab04f3f2ff4366e9ac1e3457639a24cfc"),
+        "org.mozilla.firefox" to listOf("a78b62a5165b4494b2fead9e76a280d22d937fee6251aece599446b2ea319b04"),
+        "org.mozilla.firefox_beta" to listOf("a78b62a5165b4494b2fead9e76a280d22d937fee6251aece599446b2ea319b04"),
+        "org.mozilla.fenix" to listOf("5004779088e7f988d5bc5cc5f8798febf4f8cd084a1b2a46efd4c8ee4aeaf211"),
+        "org.mozilla.focus" to listOf("6203a473be36d64ee37f87fa500edbc79eab930610ab9b9fa4ca7d5c1f1b4ffc"),
+        "org.mozilla.klar" to listOf("6203a473be36d64ee37f87fa500edbc79eab930610ab9b9fa4ca7d5c1f1b4ffc"),
+        "com.brave.browser" to listOf("9c2db70513515fdbfbbc585b3edf3d7123d4dc67c94ffd306361c1d79bbf18ac"),
+        "com.brave.browser_beta" to listOf("9c2db70513515fdbfbbc585b3edf3d7123d4dc67c94ffd306361c1d79bbf18ac"),
+        "com.brave.browser_nightly" to listOf("9c2db70513515fdbfbbc585b3edf3d7123d4dc67c94ffd306361c1d79bbf18ac"),
+        "com.microsoft.emmx" to listOf("01e1999710a82c2749b4d50c445dc85d670b6136089d0a766a73827c82a1eac9"),
+        "com.microsoft.emmx.beta" to listOf("01e1999710a82c2749b4d50c445dc85d670b6136089d0a766a73827c82a1eac9"),
+        "com.microsoft.emmx.dev" to listOf("01e1999710a82c2749b4d50c445dc85d670b6136089d0a766a73827c82a1eac9"),
+        "com.microsoft.emmx.canary" to listOf("01e1999710a82c2749b4d50c445dc85d670b6136089d0a766a73827c82a1eac9"),
+        "com.duckduckgo.mobile.android" to listOf("bb7bb31c573c46a1da7fc5c528a6acf432108456feec50810c7f33694eb3d2d4"),
+        "com.sec.android.app.sbrowser" to listOf("34df0e7a9f1cf1892e45c056b4973cd81ccf148a4050d11aea4ac5a65f900a42", "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"),
+        "com.sec.android.app.sbrowser.beta" to listOf("34df0e7a9f1cf1892e45c056b4973cd81ccf148a4050d11aea4ac5a65f900a42", "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"),
+        "com.vivaldi.browser" to listOf("e8a78544655ba8c09817f732768f5689b1662ec4b2bc5a0bc0ec138d33ca3d1e"),
+        "com.vivaldi.browser.snapshot" to listOf("e8a78544655ba8c09817f732768f5689b1662ec4b2bc5a0bc0ec138d33ca3d1e"),
+        "com.opera.browser" to listOf("5d6afbf87f652af04647ada0df634cf22370900b164b09d50bd23aa2cb5285b8"),
+        "com.opera.browser.beta" to listOf("5d6afbf87f652af04647ada0df634cf22370900b164b09d50bd23aa2cb5285b8"),
+        "com.opera.mini.native" to listOf("57acbc525f1b2ebd19196cd6f014397cc910fd18841e0ae850febc3e1e593ff2"),
+        "app.vanadium.browser" to listOf("c6adb8b83c6d4c17d292afde56fd488a51d316ff8f2c11c5410223bff8a7dbb3"),
     )
 
-    fun isBrowser(pkg: String): Boolean = pkg in packages
+    /** Other browsers: never linked as apps, but their web domains are not trusted. */
+    private val unpinnedNames = setOf(
+        "org.chromium.chrome", "com.google.android.apps.chrome", "org.mozilla.fennec_aurora",
+        "org.mozilla.reference.browser", "org.torproject.torbrowser", "io.github.forkmaintainers.iceraven",
+        "us.spotco.fennec_dos", "org.gnu.icecat", "com.opera.gx", "com.kiwibrowser.browser", "com.ecosia.android",
+        "org.bromite.bromite", "org.cromite.cromite", "app.cromite", "com.yandex.browser", "com.yandex.browser.beta",
+        "com.ucmobile.intl", "com.mi.globalbrowser", "com.huawei.browser", "com.qwant.liberty", "mark.via.gp",
+        "com.naver.whale", "com.cloudmosa.puffinfree", "com.stoutner.privacybrowser.standard", "net.waterfox.android.release",
+    )
+
+    fun isTrusted(pkg: String, verifier: SignerVerifier): Boolean =
+        pinned[pkg]?.any { verifier.matches(pkg, it) } == true
+
+    fun isBrowserName(pkg: String): Boolean = pkg in pinned || pkg.lowercase(Locale.ROOT) in unpinnedNames
 }
 
 object PackageLabels {
@@ -88,29 +175,36 @@ object PackageLabels {
 }
 
 object LoginMatcher {
-    private const val ANDROID_APP_SCHEME = "androidapp://"
 
     /** Packages an item is linked to, including Bitwarden-style androidapp:// URLs. */
-    fun linkedApps(item: VaultItem): Set<String> =
-        (item.androidApps + item.urls.filter { it.startsWith(ANDROID_APP_SCHEME, ignoreCase = true) }
-            .map { it.substring(ANDROID_APP_SCHEME.length).trim('/') })
-            .map { it.trim().lowercase(Locale.ROOT) }
-            .filter { it.isNotEmpty() }
-            .toSet()
+    fun linkedApps(item: VaultItem): List<AppLink> =
+        (item.androidApps + item.urls.filter(AppLink::isAppUrl)).mapNotNull(AppLink::parse)
 
-    private fun webUrls(item: VaultItem) = item.urls.filterNot { it.startsWith(ANDROID_APP_SCHEME, ignoreCase = true) }
+    /**
+     * True if [item] is linked to [pkg] and, where the link pins a signer, the installed app is
+     * signed by it. Legacy links without a digest still match by package name.
+     */
+    fun isVerifiedLink(item: VaultItem, pkg: String, verifier: SignerVerifier): Boolean {
+        val p = pkg.lowercase(Locale.ROOT)
+        return linkedApps(item).any { it.pkg == p && (it.sha256 == null || verifier.matches(pkg, it.sha256)) }
+    }
 
-    fun matchOf(item: VaultItem, req: Requester): Match? {
+    private fun webUrls(item: VaultItem) = item.urls.filterNot(AppLink::isAppUrl)
+
+    fun matchOf(item: VaultItem, req: Requester, verifier: SignerVerifier): Match? {
         if (item.type != ItemType.LOGIN) return null
         val domain = req.webDomain
         if (domain != null) {
-            val urls = webUrls(item)
-            if (urls.none { Domains.matches(it, domain) }) return null
+            val urls = webUrls(item).filter { Domains.matches(it, domain) }
+            if (urls.isEmpty()) return null
             val exact = urls.any { Domains.host(it) == domain }
-            return Match(item, MatchKind.DOMAIN, exact)
+            val insecure = req.webScheme == "http" && urls.all { it.trim().startsWith("https://", ignoreCase = true) }
+            return Match(item, MatchKind.DOMAIN, exact, insecure)
         }
-        val pkg = req.appPackage?.lowercase(Locale.ROOT) ?: return null
-        if (pkg in linkedApps(item)) return Match(item, MatchKind.APP_LINK, true)
+        val pkg = req.appPackage ?: return null
+        if (isVerifiedLink(item, pkg, verifier)) return Match(item, MatchKind.APP_LINK, true)
+        // Linked to this package but pinned to another signer: a different app wearing its name.
+        if (linkedApps(item).any { it.pkg == pkg.lowercase(Locale.ROOT) }) return null
         val labels = PackageLabels.meaningful(pkg).toSet()
         if (labels.isEmpty()) return null
         val hit = webUrls(item).any { url -> PackageLabels.siteLabel(url)?.let { it in labels } == true }
@@ -118,9 +212,10 @@ object LoginMatcher {
     }
 
     /** Ranked matches: app link > domain > heuristic; exact host first; then most recently used. */
-    fun rank(items: List<VaultItem>, req: Requester): List<Match> =
-        items.mapNotNull { matchOf(it, req) }.sortedWith(
+    fun rank(items: List<VaultItem>, req: Requester, verifier: SignerVerifier): List<Match> =
+        items.mapNotNull { matchOf(it, req, verifier) }.sortedWith(
             compareByDescending<Match> { it.kind.score }
+                .thenBy { it.insecure }
                 .thenByDescending { it.exactHost }
                 .thenByDescending { it.item.lastUsedAt }
                 .thenBy { it.item.title.lowercase(Locale.ROOT) },

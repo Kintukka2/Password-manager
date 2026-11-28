@@ -248,8 +248,25 @@ object FieldClassifier {
     }
 
     /** Groups an ordered (traversal order) list of nodes into login fields. */
-    fun <T> assemble(nodes: List<FieldNode<T>>): FieldGroups<T> {
-        val kinds = nodes.map { classify(it) }
+    fun <T> assemble(all: List<FieldNode<T>>): FieldGroups<T> {
+        val allKinds = all.map { classify(it) }
+
+        // Anchor: the focused login field, else the first password, username or OTP field.
+        fun firstOf(vararg k: FieldKind) = allKinds.indexOfFirst { it in k }.takeIf { it >= 0 }
+        val anchorIdx = all.indices.firstOrNull { all[it].focused && allKinds[it] != FieldKind.NONE }
+            ?: firstOf(FieldKind.PASSWORD, FieldKind.NEW_PASSWORD)
+            ?: firstOf(FieldKind.USERNAME)
+            ?: firstOf(FieldKind.OTP)
+            ?: return FieldGroups()
+        val anchor = all[anchorIdx]
+
+        // Only fields from the anchor's frame: a login form must never pull in a field from another
+        // origin (an ad or tracker iframe would otherwise receive the username or password).
+        val domain = anchor.webDomain?.lowercase(Locale.ROOT)
+        val keep = all.indices.filter { all[it].webDomain?.lowercase(Locale.ROOT) == domain }
+        val nodes = keep.map { all[it] }
+        val kinds = keep.map { allKinds[it] }
+
         val passwords = nodes.filterIndexed { i, _ -> kinds[i] == FieldKind.PASSWORD }.map { it.id }
         val newPasswords = nodes.filterIndexed { i, _ -> kinds[i] == FieldKind.NEW_PASSWORD }.map { it.id }
         val otps = nodes.filterIndexed { i, _ -> kinds[i] == FieldKind.OTP }.map { it.id }
@@ -263,18 +280,13 @@ object FieldClassifier {
             else -> null
         }
 
-        val anchor = usernameIndex?.let { nodes[it] }
-            ?: firstPwd.takeIf { it >= 0 }?.let { nodes[it] }
-            ?: kinds.indexOfFirst { it == FieldKind.OTP }.takeIf { it >= 0 }?.let { nodes[it] }
-        val domainNode = anchor?.takeIf { it.webDomain != null } ?: nodes.firstOrNull { it.webDomain != null }
-
         return FieldGroups(
             username = usernameIndex?.let { nodes[it].id },
             passwords = passwords,
             newPasswords = newPasswords,
             otps = otps,
-            webDomain = domainNode?.webDomain,
-            webScheme = domainNode?.webScheme,
+            webDomain = anchor.webDomain,
+            webScheme = anchor.webScheme,
         )
     }
 

@@ -53,10 +53,12 @@ class VoidAutofillService : AutofillService() {
         if (pkg == packageName) return null
 
         val vault = voidApp.vault
+        vault.enforceTimeout()
         val state = vault.state.value
         if (state is VaultState.Empty) return null
 
-        val screen = StructureParser.parse(structure)
+        val signers = PackageSigners(this)
+        val screen = StructureParser.parse(structure, signers)
         val groups = screen.groups
         if (groups.isEmpty || cancelled.get()) return null
 
@@ -78,15 +80,22 @@ class VoidAutofillService : AutofillService() {
                 }
                 is VaultState.Unlocked -> {
                     val otpOnly = !groups.hasLogin
-                    val matches = LoginMatcher.rank(state.vault.items, requester)
+                    val matches = LoginMatcher.rank(state.vault.items, requester, signers)
                         .filter { if (otpOnly) it.item.totp.isNotBlank() else true }
                         .take(MAX_MATCHES)
                     for (m in matches) {
                         val item = m.item
                         val title = item.title.ifBlank { label }
                         val subtitle = item.username.ifBlank { if (otpOnly) "2FA CODE" else "••••••••" }
-                        val pres = ui.build(title, subtitle, "Void login for $title", inline = ui.inlineAvailable(reserve = 1))
-                        val dataset = if (item.totp.isNotBlank()) {
+                        val pres = ui.build(
+                            title, if (m.needsConfirmation) "CONFIRM · $subtitle" else subtitle,
+                            "Void login for $title", inline = ui.inlineAvailable(reserve = 1),
+                        )
+                        val dataset = if (m.needsConfirmation) {
+                            // Look-alike app or http page: never hand over values without asking.
+                            val intent = AutofillContract.intent(this, AutofillContract.MODE_CONFIRM, targets, requester, itemId = item.id)
+                            Datasets.authenticated(targets.all, pres, AutofillContract.sender(this, intent), id = item.id)
+                        } else if (item.totp.isNotBlank()) {
                             // Routed through the activity so the code is fresh and can go to the clipboard.
                             val ids = Datasets.values(item, targets).map { it.first }.ifEmpty { targets.all }
                             val intent = AutofillContract.intent(this, AutofillContract.MODE_FILL_ITEM, targets, requester, itemId = item.id)
@@ -131,8 +140,9 @@ class VoidAutofillService : AutofillService() {
 
     override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
         try {
-            val login = capture(request)
             val vault = voidApp.vault
+            vault.enforceTimeout()
+            val login = capture(request)
             if (login == null || vault.state.value is VaultState.Empty) {
                 callback.onSuccess()
                 return
@@ -170,10 +180,11 @@ class VoidAutofillService : AutofillService() {
         var username: String? = null
         var password: String? = null
         var requester: Requester? = null
+        val signers = PackageSigners(this)
         for (ctx in request.fillContexts) { // oldest first
             val pkg = ctx.structure.activityComponent?.packageName
             if (pkg == null || pkg == packageName) continue
-            val screen = StructureParser.parse(ctx.structure)
+            val screen = StructureParser.parse(ctx.structure, signers)
             val (u, p) = FieldClassifier.extractCredentials(screen.nodes, screen.groups)
             if (u != null) username = u
             if (p != null) { password = p; requester = screen.requester }

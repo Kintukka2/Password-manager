@@ -44,6 +44,7 @@ import app.voidvault.ui.Biometric
 import app.voidvault.ui.components.ArrowLink
 import app.voidvault.ui.components.Hairline
 import app.voidvault.ui.components.MonoLabel
+import app.voidvault.ui.components.OutlineButton
 import app.voidvault.ui.components.PrimaryButton
 import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.VoidField
@@ -67,11 +68,17 @@ import kotlinx.coroutines.launch
  */
 class AutofillUnlockActivity : FragmentActivity() {
 
-    private enum class Phase { UNLOCK, LIST, DONE }
+    private enum class Phase { UNLOCK, LIST, CONFIRM, DONE }
+    private enum class Confirm { LINK_APP, INSECURE }
 
     private lateinit var request: AutofillContract.Request
+    private lateinit var requester: Requester
     private lateinit var vault: VaultManager
+    private lateinit var signers: PackageSigners
     private lateinit var label: String
+
+    private var confirmItem by mutableStateOf<VaultItem?>(null)
+    private var confirmKind by mutableStateOf(Confirm.LINK_APP)
 
     private var phase by mutableStateOf(Phase.UNLOCK)
     private var password by mutableStateOf("")
@@ -91,9 +98,13 @@ class AutofillUnlockActivity : FragmentActivity() {
 
         val req = AutofillContract.read(intent)
         vault = voidApp.vault
+        runCatching { vault.enforceTimeout() }
         if (req == null || vault.state.value is VaultState.Empty) { finish(); return }
         request = req
-        label = AutofillActions.requesterLabel(this, req.requester)
+        signers = PackageSigners(this)
+        // Re-read the signer now rather than trusting a value captured earlier.
+        requester = req.requester.let { r -> r.appPackage?.let { r.copy(appSigner = signers.currentDigest(it)) } ?: r }
+        label = AutofillActions.requesterLabel(this, requester)
 
         if (vault.isUnlocked) {
             onUnlocked()
@@ -161,26 +172,68 @@ class AutofillUnlockActivity : FragmentActivity() {
     }
 
     private fun onUnlocked() {
-        when (request.mode) {
-            AutofillContract.MODE_FILL_ITEM -> {
-                val item = vault.vault?.items?.firstOrNull { it.id == request.itemId }
-                if (item != null) fill(item, picked = false) else phase = Phase.LIST
+        try {
+            when (request.mode) {
+                AutofillContract.MODE_FILL_ITEM, AutofillContract.MODE_CONFIRM -> {
+                    val item = vault.vault?.items?.firstOrNull { it.id == request.itemId }
+                    if (item != null) choose(item, fromPicker = false) else phase = Phase.LIST
+                }
+                AutofillContract.MODE_SAVE -> save()
+                else -> phase = Phase.LIST
             }
-            AutofillContract.MODE_SAVE -> save()
+        } catch (e: Exception) {
+            error = "SOMETHING WENT WRONG"
+            phase = Phase.UNLOCK
+        }
+    }
+
+    /**
+     * Decides how a login may be filled. Only a verified app link or a same-site https match fills
+     * straight away; a look-alike app, a manual pick inside an app, or an http page asks first.
+     */
+    private fun choose(item: VaultItem, fromPicker: Boolean) {
+        val match = LoginMatcher.matchOf(item, requester, signers)
+        when {
+            match != null && !match.needsConfirmation -> fill(item)
+            match?.insecure == true -> confirm(item, Confirm.INSECURE)
+            requester.appPackage != null -> confirm(item, Confirm.LINK_APP)
+            requester.webScheme == "http" && fromPicker -> confirm(item, Confirm.INSECURE)
+            fromPicker -> fill(item)
             else -> phase = Phase.LIST
+        }
+    }
+
+    private fun confirm(item: VaultItem, kind: Confirm) {
+        confirmItem = item
+        confirmKind = kind
+        error = null
+        phase = Phase.CONFIRM
+    }
+
+    private fun linkAndFill(item: VaultItem) {
+        if (busy) return
+        busy = true
+        lifecycleScope.launch {
+            try {
+                fill(AutofillActions.link(applicationContext, item, requester))
+            } catch (e: Exception) {
+                error = "COULD NOT LINK · TRY AGAIN"
+            } finally {
+                busy = false
+            }
         }
     }
 
     // ---------------------------------------------------------------- results
 
-    private fun fill(item: VaultItem, picked: Boolean) {
+    private fun fill(item: VaultItem) {
         val dataset = runCatching { Datasets.filled(item, request.targets, null) }.getOrNull()
         if (dataset == null) {
             Toast.makeText(this, "NOTHING TO FILL", Toast.LENGTH_SHORT).show()
             return
         }
         setResult(RESULT_OK, Intent().putExtra(AutofillManager.EXTRA_AUTHENTICATION_RESULT, dataset))
-        AutofillActions.onFilled(applicationContext, item, request.targets, request.requester, linkApp = picked)
+        runCatching { AutofillActions.onFilled(applicationContext, item, request.targets) }
         finish()
     }
 
@@ -201,6 +254,7 @@ class AutofillUnlockActivity : FragmentActivity() {
             busy = false
             if (plan == null) {
                 error = "COULD NOT SAVE"
+                phase = Phase.UNLOCK
                 return@launch
             }
             PendingSaves.remove(request.saveToken)
@@ -221,6 +275,14 @@ class AutofillUnlockActivity : FragmentActivity() {
     @Composable
     private fun Sheet() {
         val noRipple = remember { MutableInteractionSource() }
+        val state by vault.state.collectAsState()
+        LaunchedEffect(state) {
+            // Locked underneath us (timeout, screen off): drop decrypted lists and ask again.
+            if (state !is VaultState.Unlocked && (phase == Phase.LIST || phase == Phase.CONFIRM)) {
+                confirmItem = null
+                phase = Phase.UNLOCK
+            }
+        }
         Box(
             Modifier
                 .fillMaxSize()
@@ -246,6 +308,7 @@ class AutofillUnlockActivity : FragmentActivity() {
                     when (phase) {
                         Phase.UNLOCK -> UnlockPane()
                         Phase.LIST -> PickPane()
+                        Phase.CONFIRM -> ConfirmPane()
                         Phase.DONE -> DonePane()
                     }
                 }
@@ -301,7 +364,7 @@ class AutofillUnlockActivity : FragmentActivity() {
         val state by vault.state.collectAsState()
         val items = (state as? VaultState.Unlocked)?.vault?.items.orEmpty()
         var query by remember { mutableStateOf("") }
-        val matches = remember(items) { LoginMatcher.rank(items, request.requester).map { it.item } }
+        val matches = remember(items) { LoginMatcher.rank(items, requester, signers).map { it.item } }
         val results = remember(items, query) {
             val all = LoginMatcher.search(items, query)
             if (query.isBlank()) all.filterNot { a -> matches.any { it.id == a.id } } else all
@@ -320,14 +383,14 @@ class AutofillUnlockActivity : FragmentActivity() {
             if (query.isBlank() && matches.isNotEmpty()) {
                 item { SectionLabel("Matches · ${matches.size.toString().padStart(2, '0')}") }
                 itemsIndexed(matches, key = { _, it -> "m" + it.id }) { i, item ->
-                    LoginRow(i + 1, item) { haptics.confirm(); fill(item, picked = true) }
+                    LoginRow(i + 1, item) { haptics.confirm(); choose(item, fromPicker = true) }
                 }
             }
             if (results.isNotEmpty()) {
                 item { SectionLabel(if (query.isBlank()) "All logins" else "Results · ${results.size.toString().padStart(2, '0')}") }
                 val offset = if (query.isBlank()) matches.size else 0
                 itemsIndexed(results, key = { _, it -> "a" + it.id }) { i, item ->
-                    LoginRow(offset + i + 1, item) { haptics.confirm(); fill(item, picked = true) }
+                    LoginRow(offset + i + 1, item) { haptics.confirm(); choose(item, fromPicker = true) }
                 }
             }
             if (matches.isEmpty() && results.isEmpty()) {
@@ -373,6 +436,47 @@ class AutofillUnlockActivity : FragmentActivity() {
                 MonoLabel("→", color = VoidColors.TextSecondary, modifier = Modifier.padding(start = 12.dp))
             }
             Hairline()
+        }
+    }
+
+    @Composable
+    private fun ConfirmPane() {
+        val item = confirmItem ?: return
+        val title = item.title.ifBlank { item.primaryHost ?: "this login" }
+        when (confirmKind) {
+            Confirm.LINK_APP -> {
+                Text("Link $label to $title?", style = VoidType.Headline, color = VoidColors.TextPrimary)
+                VSpace(16.dp)
+                MonoLabel(requester.packageName ?: "", color = VoidColors.TextSecondary)
+                VSpace(6.dp)
+                MonoLabel("Signer SHA-256 · ${signers.short(requester.appSigner)}", color = if (requester.appSigner == null) VoidColors.Warn else VoidColors.TextTertiary)
+                VSpace(12.dp)
+                Text(
+                    "Only link apps you trust. Void will fill this login in this app from now on.",
+                    style = VoidType.BodySmall, color = VoidColors.TextTertiary,
+                )
+            }
+            Confirm.INSECURE -> {
+                Text("$label is not using HTTPS.", style = VoidType.Headline, color = VoidColors.TextPrimary)
+                VSpace(12.dp)
+                Text(
+                    "Fill $title on an unencrypted page? Anyone on the network could read it.",
+                    style = VoidType.BodySmall, color = VoidColors.TextTertiary,
+                )
+            }
+        }
+        error?.let { VSpace(12.dp); MonoLabel(it, color = VoidColors.Danger) }
+        VSpace(24.dp)
+        when (confirmKind) {
+            Confirm.LINK_APP -> {
+                PrimaryButton(if (busy) "Linking…" else "Link & fill  →", Modifier.fillMaxWidth(), enabled = !busy) { linkAndFill(item) }
+                VSpace(8.dp)
+                OutlineButton("Fill once", Modifier.fillMaxWidth(), enabled = !busy) { fill(item) }
+            }
+            Confirm.INSECURE -> PrimaryButton("Fill anyway  →", Modifier.fillMaxWidth(), enabled = !busy) { fill(item) }
+        }
+        Row(Modifier.padding(top = 8.dp)) {
+            ArrowLink("Cancel", glyph = "×", underline = false) { confirmItem = null; error = null; phase = Phase.LIST }
         }
     }
 

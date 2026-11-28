@@ -141,6 +141,33 @@ class FieldClassifierTest {
         assertEquals("https", g.webScheme)
     }
 
+    @Test fun ignoresFieldsFromOtherFrames() {
+        val g = FieldClassifier.assemble(
+            listOf(
+                n(1) { copy(inputType = textEmail, webDomain = "tracker.example") },
+                n(2) { copy(inputType = plainText, idEntry = "field_a", webDomain = "tracker.example") },
+                n(3) { copy(inputType = textPassword, webDomain = "bank.com") },
+                n(4) { copy(inputType = textPassword, webDomain = "evil.example") },
+            ),
+        )
+        assertNull(g.username)
+        assertEquals(listOf(3), g.passwords)
+        assertEquals("bank.com", g.webDomain)
+    }
+
+    @Test fun focusedFieldPicksTheFrame() {
+        val g = FieldClassifier.assemble(
+            listOf(
+                n(1) { copy(inputType = textPassword, webDomain = "a.com") },
+                n(2) { copy(inputType = textEmail, webDomain = "b.com", focused = true) },
+                n(3) { copy(inputType = textPassword, webDomain = "b.com") },
+            ),
+        )
+        assertEquals(2, g.username)
+        assertEquals(listOf(3), g.passwords)
+        assertEquals("b.com", g.webDomain)
+    }
+
     @Test fun emptyScreen() {
         val g = FieldClassifier.assemble(listOf(n(1) { copy(inputType = plainText, idEntry = "comment") }))
         assertTrue(g.isEmpty)
