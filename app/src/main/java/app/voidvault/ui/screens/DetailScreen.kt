@@ -52,7 +52,6 @@ import app.voidvault.generator.Strength
 import app.voidvault.totp.Totp
 import app.voidvault.ui.Navigator
 import app.voidvault.ui.Route
-import app.voidvault.ui.Session
 import app.voidvault.ui.components.ConfirmSheet
 import app.voidvault.ui.components.CopyAction
 import app.voidvault.ui.components.DashedBadge
@@ -217,7 +216,7 @@ private fun LoginBody(item: VaultItem, copy: Copier, context: android.content.Co
     val haptics = rememberHaptics()
     var revealed by remember(item.id) { mutableStateOf(false) }
     val strength = remember(item.password) { if (item.password.isEmpty()) null else Strength.estimate(item.password, listOf(item.username, item.title)) }
-    val breaches = Session.breachCounts[item.id]
+    val breaches = item.breachCount
 
     if (item.username.isNotEmpty()) {
         Field("Username", Modifier.enter(2), actions = { CopyAction("Username") { copy("Username", item.username, false) } }) {
