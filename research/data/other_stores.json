@@ -159,6 +159,18 @@
    "size": "1018KiB"
   },
   {
+   "id": "cpaibbcbodhimfnjnakiidgbpiehfgci",
+   "url": "https://chromewebstore.google.com/detail/cpaibbcbodhimfnjnakiidgbpiehfgci",
+   "name": "True Key™ by McAfee",
+   "rating": 4.54,
+   "rating_count": 15793,
+   "users": 600000,
+   "developer": "McAfee, LLC",
+   "version": "5.0.0.288",
+   "last_updated": "2025-05-27",
+   "size": "13.87MiB"
+  },
+  {
    "id": "pnlccmojcmeohlpggmfnbbiapkmbliob",
    "url": "https://chromewebstore.google.com/detail/pnlccmojcmeohlpggmfnbbiapkmbliob",
    "name": "RoboForm Password Manager",
@@ -181,18 +193,6 @@
    "version": "5.18.1",
    "last_updated": "2026-11-19",
    "size": "6.0MiB"
-  },
-  {
-   "id": "noondiphcddnnabmjcihcjfbhfklnnep",
-   "url": "https://chromewebstore.google.com/detail/noondiphcddnnabmjcihcjfbhfklnnep",
-   "name": "Password Alert",
-   "rating": 3.99,
-   "rating_count": 888,
-   "users": 400000,
-   "developer": "google.com",
-   "version": "1.38.4",
-   "last_updated": "2025-03-05",
-   "size": "598KiB"
   },
   {
    "id": "blgcbajigpdfohpgcmbbfnphcgifjopc",
@@ -243,6 +243,18 @@
    "size": "17.78MiB"
   },
   {
+   "id": "fjbgpaheigpmkbdkdfghmkbnkpeofmhh",
+   "url": "https://chromewebstore.google.com/detail/fjbgpaheigpmkbdkdfghmkbnkpeofmhh",
+   "name": "Aura",
+   "rating": 4.67,
+   "rating_count": 223,
+   "users": 100000,
+   "developer": "https://www.aura.com/",
+   "version": "3.13.0",
+   "last_updated": "2026-10-20",
+   "size": "6.63MiB"
+  },
+  {
    "id": "kmcfomidfpdkfieipokbalgegidffkal",
    "url": "https://chromewebstore.google.com/detail/kmcfomidfpdkfieipokbalgegidffkal",
    "name": "Enpass Password Manager",
@@ -253,6 +265,18 @@
    "version": "6.11.18",
    "last_updated": "2026-09-13",
    "size": "21.56MiB"
+  },
+  {
+   "id": "gcmahhkjkpigcpfpmdjnbiakmbdegfeh",
+   "url": "https://chromewebstore.google.com/detail/gcmahhkjkpigcpfpmdjnbiakmbdegfeh",
+   "name": "Bitdefender SecurePass",
+   "rating": 4.63,
+   "rating_count": 678,
+   "users": 100000,
+   "developer": "bitdefenderaddons",
+   "version": "2.2.1",
+   "last_updated": "2026-11-18",
+   "size": "10.28MiB"
   },
   {
    "id": "bnfdmghkeppfadphbnkjcicejfepnbfe",
@@ -613,18 +637,6 @@
    "version": "1.0.4",
    "last_updated": "2024-04-25",
    "size": "243KiB"
-  },
-  {
-   "id": "oapdndjfcfdeimbeemphceonhagcnlml",
-   "url": "https://chromewebstore.google.com/detail/oapdndjfcfdeimbeemphceonhagcnlml",
-   "name": "Disable Passkeys",
-   "rating": 4.53,
-   "rating_count": 36,
-   "users": 4000,
-   "developer": "theconfax",
-   "version": "3.0.2",
-   "last_updated": "2026-11-21",
-   "size": "175KiB"
   },
   {
    "id": "hifbblnjfcimjnlhibannjoclibgedmd",
@@ -1009,6 +1021,18 @@
    "version": "0.1.9",
    "last_updated": "2026-08-06",
    "size": "61.65KiB"
+  },
+  {
+   "id": "ogbhihbhpnpnaoijjnlgijhjnkagoklp",
+   "url": "https://chromewebstore.google.com/detail/ogbhihbhpnpnaoijjnlgijhjnkagoklp",
+   "name": "SecurePass",
+   "users": 56,
+   "rating": null,
+   "rating_count": null,
+   "developer": "Ziad A-K",
+   "version": "1.0.0",
+   "last_updated": "2023-08-09",
+   "size": "46.21KiB"
   },
   {
    "id": "mafedpebfdpojojcgdmgkljcboehlegf",
@@ -1445,6 +1469,18 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/1password-x-password-manager/"
   },
   {
+   "slug": "proton-pass",
+   "name": "Proton Pass",
+   "developer": "Proton",
+   "users": 202877,
+   "weekly_downloads": 10420,
+   "rating": 4.78,
+   "rating_count": 3767,
+   "last_updated": "2026-11-18",
+   "version": "1.44.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/proton-pass/"
+  },
+  {
    "slug": "icloud-passwords",
    "name": "iCloud Passwords",
    "developer": "Apple Inc.",
@@ -1587,18 +1623,6 @@
    "last_updated": "2026-11-24",
    "version": "8.10.2.1352",
    "url": "https://addons.mozilla.org/en-US/firefox/addon/sticky-password-extension/"
-  },
-  {
-   "slug": "showhide-passwords",
-   "name": "Show/hide passwords",
-   "developer": "Didier Lafleur",
-   "users": 8010,
-   "weekly_downloads": 40,
-   "rating": 4.14,
-   "rating_count": 213,
-   "last_updated": "2024-04-25",
-   "version": "0.5resigned1",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/showhide-passwords/"
   },
   {
    "slug": "aura-password-manager",
@@ -1745,18 +1769,6 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/lockself-password-manager/"
   },
   {
-   "slug": "see-my-passwords",
-   "name": "Show my Password",
-   "developer": "Francesco De Stefano",
-   "users": 2106,
-   "weekly_downloads": 11,
-   "rating": 4.02,
-   "rating_count": 42,
-   "last_updated": "2026-10-28",
-   "version": "2.1.2",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/see-my-passwords/"
-  },
-  {
    "slug": "c2-password",
    "name": "C2 Password",
    "developer": "Synology Inc.",
@@ -1805,6 +1817,30 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/passwordstate-password-manager/"
   },
   {
+   "slug": "passportal",
+   "name": "N-able Passportal",
+   "developer": "Passportal",
+   "users": 1474,
+   "weekly_downloads": 25,
+   "rating": 2.2,
+   "rating_count": 15,
+   "last_updated": "2026-08-19",
+   "version": "3.50.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/passportal/"
+  },
+  {
+   "slug": "passff",
+   "name": "PassFF",
+   "developer": "Johan Venant, Nathan Wallace, Thomas",
+   "users": 1437,
+   "weekly_downloads": 14,
+   "rating": 4.51,
+   "rating_count": 53,
+   "last_updated": "2026-11-22",
+   "version": "1.26",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/passff/"
+  },
+  {
    "slug": "securesafe-password-manager",
    "name": "SecureSafe Password Manager",
    "developer": "DSwiss AG",
@@ -1827,6 +1863,18 @@
    "last_updated": "2026-11-20",
    "version": "1.6.0.8861",
    "url": "https://addons.mozilla.org/en-US/firefox/addon/delinea-credential-manager/"
+  },
+  {
+   "slug": "browserpass-ce",
+   "name": "Browserpass",
+   "developer": "Max Baz, Erayd",
+   "users": 1168,
+   "weekly_downloads": 15,
+   "rating": 4.72,
+   "rating_count": 47,
+   "last_updated": "2026-10-17",
+   "version": "3.13.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/browserpass-ce/"
   },
   {
    "slug": "add-url-to-window-title",
@@ -1865,6 +1913,18 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/passwordmanagerpro/"
   },
   {
+   "slug": "upsignon",
+   "name": "UpSignOn by Septeo",
+   "developer": "SEPTEO IT SOLUTIONS",
+   "users": 889,
+   "weekly_downloads": 17,
+   "rating": 4.5,
+   "rating_count": 2,
+   "last_updated": "2026-11-24",
+   "version": "1.12.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/upsignon/"
+  },
+  {
    "slug": "steganospasswordmanager",
    "name": "Steganos Password Manager",
    "developer": "Steganos Software GmbH",
@@ -1889,6 +1949,18 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/trelica/"
   },
   {
+   "slug": "lesspass",
+   "name": "lesspass",
+   "developer": "Guillaume Vincent",
+   "users": 761,
+   "weekly_downloads": 10,
+   "rating": 4.59,
+   "rating_count": 82,
+   "last_updated": "2025-04-07",
+   "version": "11.0.10",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/lesspass/"
+  },
+  {
    "slug": "spm",
    "name": "Steganos Password Manager",
    "developer": "Steganos Software GmbH",
@@ -1901,6 +1973,30 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/spm/"
   },
   {
+   "slug": "cozy-personal-cloud",
+   "name": "Twake Pass",
+   "developer": "Twake Workplace",
+   "users": 710,
+   "weekly_downloads": 5,
+   "rating": 4.73,
+   "rating_count": 22,
+   "last_updated": "2025-11-06",
+   "version": "2.8.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/cozy-personal-cloud/"
+  },
+  {
+   "slug": "skuid-ng-idaas",
+   "name": "TrustLogin - IDaaS (Identity as a Service)",
+   "developer": "TrustLogin",
+   "users": 658,
+   "weekly_downloads": 18,
+   "rating": 5.0,
+   "rating_count": 4,
+   "last_updated": "2026-10-30",
+   "version": "4.0.1",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/skuid-ng-idaas/"
+  },
+  {
    "slug": "mega-password-manager",
    "name": "MEGA Pass: Secure password manager",
    "developer": "MEGA",
@@ -1911,6 +2007,18 @@
    "last_updated": "2026-11-02",
    "version": "1.0.8.2",
    "url": "https://addons.mozilla.org/en-US/firefox/addon/mega-password-manager/"
+  },
+  {
+   "slug": "hudu-extension",
+   "name": "Hudu Extension",
+   "developer": "Hudu",
+   "users": 646,
+   "weekly_downloads": 21,
+   "rating": 5.0,
+   "rating_count": 3,
+   "last_updated": "2026-11-18",
+   "version": "3.1.4",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/hudu-extension/"
   },
   {
    "slug": "jumpcloud-password-manager",
@@ -1937,16 +2045,16 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/yoti-password-manager/"
   },
   {
-   "slug": "masterpassword-firefox",
-   "name": "masterpassword for Firefox",
-   "developer": "T.Tyridal",
-   "users": 509,
-   "weekly_downloads": 14,
-   "rating": 4.15,
-   "rating_count": 26,
-   "last_updated": "2023-10-12",
-   "version": "3.0.0",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/masterpassword-firefox/"
+   "slug": "cross-identity",
+   "name": "Cross Identity",
+   "developer": "Cross Identity",
+   "users": 567,
+   "weekly_downloads": 66,
+   "rating": 0.0,
+   "rating_count": 0,
+   "last_updated": "2023-04-25",
+   "version": "1.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/cross-identity/"
   },
   {
    "slug": "pw-manager-id50",
@@ -1961,6 +2069,42 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/pw-manager-id50/"
   },
   {
+   "slug": "uniqkey",
+   "name": "Uniqkey",
+   "developer": "Uniqkey A/S",
+   "users": 486,
+   "weekly_downloads": 22,
+   "rating": 0.0,
+   "rating_count": 0,
+   "last_updated": "2026-11-18",
+   "version": "3.3.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/uniqkey/"
+  },
+  {
+   "slug": "securden",
+   "name": "Securden",
+   "developer": "Securden, Inc.",
+   "users": 388,
+   "weekly_downloads": 3,
+   "rating": 4.0,
+   "rating_count": 1,
+   "last_updated": "2026-10-30",
+   "version": "3.4.8.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/securden/"
+  },
+  {
+   "slug": "passman",
+   "name": "Passman",
+   "developer": "Passman",
+   "users": 386,
+   "weekly_downloads": 4,
+   "rating": 3.97,
+   "rating_count": 35,
+   "last_updated": "2026-08-07",
+   "version": "3.2.0",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/passman/"
+  },
+  {
    "slug": "password-boss",
    "name": "Password Boss",
    "developer": "CyberFOX Password Manager",
@@ -1973,16 +2117,40 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/password-boss/"
   },
   {
-   "slug": "locksy",
-   "name": "Locksy - Tab Locker & Password Protection",
-   "developer": "Vansh Sethi",
-   "users": 376,
-   "weekly_downloads": 94,
-   "rating": 4.4,
-   "rating_count": 5,
-   "last_updated": "2026-11-10",
-   "version": "3.7.0",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/locksy/"
+   "slug": "keeweb-connect",
+   "name": "KeeWeb Connect",
+   "developer": "HarlemSquirrel",
+   "users": 317,
+   "weekly_downloads": 4,
+   "rating": 5.0,
+   "rating_count": 4,
+   "last_updated": "2024-05-21",
+   "version": "0.3.7.15",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/keeweb-connect/"
+  },
+  {
+   "slug": "gopass-bridge",
+   "name": "Gopass Bridge",
+   "developer": "Martin Hoefling, Patrick H.",
+   "users": 306,
+   "weekly_downloads": 3,
+   "rating": 4.64,
+   "rating_count": 11,
+   "last_updated": "2025-11-28",
+   "version": "2.1.1",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/gopass-bridge/"
+  },
+  {
+   "slug": "securesafe-pass-extension",
+   "name": "SecureSafe Pass Extension",
+   "developer": "DSwiss AG",
+   "users": 245,
+   "weekly_downloads": 16,
+   "rating": 1.0,
+   "rating_count": 1,
+   "last_updated": "2026-11-24",
+   "version": "1.2.1",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/securesafe-pass-extension/"
   },
   {
    "slug": "linux-passkey-manager",
@@ -1997,6 +2165,18 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/linux-passkey-manager/"
   },
   {
+   "slug": "keydepot",
+   "name": "KeyDepot",
+   "developer": "Ascora GmbH - Abelssoft",
+   "users": 224,
+   "weekly_downloads": 5,
+   "rating": 3.5,
+   "rating_count": 12,
+   "last_updated": "2023-12-04",
+   "version": "1.309",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/keydepot/"
+  },
+  {
    "slug": "password-manager-authenticator",
    "name": "SAASPASS Password Manager & Authenticator 2FA SSO",
    "developer": "SAASPASS",
@@ -2007,18 +2187,6 @@
    "last_updated": "2023-10-10",
    "version": "4.1.1",
    "url": "https://addons.mozilla.org/en-US/firefox/addon/password-manager-authenticator/"
-  },
-  {
-   "slug": "pleasant-passwords-auto-filler",
-   "name": "Pleasant Password Server Auto-Filler",
-   "developer": "PPASS Software Inc.",
-   "users": 212,
-   "weekly_downloads": 20,
-   "rating": 0.0,
-   "rating_count": 0,
-   "last_updated": "2026-11-12",
-   "version": "2.3.0",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/pleasant-passwords-auto-filler/"
   },
   {
    "slug": "dualsafe-password-manager",
@@ -2045,18 +2213,6 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/team-password-manager-official/"
   },
   {
-   "slug": "firefox-passwordmaker-pro",
-   "name": "PasswordMaker Pro",
-   "developer": "Heavensrevenge, Peter",
-   "users": 204,
-   "weekly_downloads": 0,
-   "rating": 3.88,
-   "rating_count": 16,
-   "last_updated": "2025-04-06",
-   "version": "1.0.4",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/firefox-passwordmaker-pro/"
-  },
-  {
    "slug": "hudu-password-manager",
    "name": "Hudu Password Manager",
    "developer": "Hudu",
@@ -2081,16 +2237,40 @@
    "url": "https://addons.mozilla.org/en-US/firefox/addon/passwordboss-webapp/"
   },
   {
-   "slug": "roboform-override",
-   "name": "RoboForm-Override",
-   "developer": "galatei",
-   "users": 154,
-   "weekly_downloads": 2,
-   "rating": 3.67,
-   "rating_count": 12,
-   "last_updated": "2020-06-21",
-   "version": "1.2",
-   "url": "https://addons.mozilla.org/en-US/firefox/addon/roboform-override/"
+   "slug": "proxybonanza-manager",
+   "name": "Proxybonanza Proxy Manager",
+   "developer": "Proxybonanza.com",
+   "users": 171,
+   "weekly_downloads": 3,
+   "rating": 4.29,
+   "rating_count": 14,
+   "last_updated": "2026-08-03",
+   "version": "4.8",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/proxybonanza-manager/"
+  },
+  {
+   "slug": "rpass",
+   "name": "RPass",
+   "developer": "Rippling",
+   "users": 157,
+   "weekly_downloads": 5,
+   "rating": 1.0,
+   "rating_count": 1,
+   "last_updated": "2026-11-25",
+   "version": "5.2.8",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/rpass/"
+  },
+  {
+   "slug": "primepass-extension",
+   "name": "PrimePass extension",
+   "developer": "Art",
+   "users": 144,
+   "weekly_downloads": 0,
+   "rating": 0.0,
+   "rating_count": 0,
+   "last_updated": "2026-06-05",
+   "version": "1.1.5",
+   "url": "https://addons.mozilla.org/en-US/firefox/addon/primepass-extension/"
   },
   {
    "slug": "panda-dome-password-manager",
@@ -3295,18 +3475,6 @@
    "url": "https://microsoftedge.microsoft.com/addons/detail/lafddlnhekpnhgomcbgfmjbjihciibfe"
   },
   {
-   "crxId": "ihjgahhlcgghjogjccjkmjhghmdmaaak",
-   "name": "Custom Keyboard Shortcuts – Remap Browser Keys",
-   "developer": "Lakeside Digital",
-   "users": 10,
-   "rating": 0.0,
-   "rating_count": 0,
-   "version": "1.0.0",
-   "last_updated": "2026-10-26",
-   "featured": false,
-   "url": "https://microsoftedge.microsoft.com/addons/detail/ihjgahhlcgghjogjccjkmjhghmdmaaak"
-  },
-  {
    "crxId": "allnabeaepohnbdhjgakomchdpcjnnjk",
    "name": "PicKey.ai - Visual Password Manager",
    "developer": "Neural Heaven Inc",
@@ -3473,18 +3641,6 @@
    "last_updated": "2026-03-07",
    "featured": false,
    "url": "https://microsoftedge.microsoft.com/addons/detail/jmlodpcioaddlmgikfpjalohpacinjfn"
-  },
-  {
-   "crxId": "miliggmgfgichpagjmekidgggobopfnf",
-   "name": "Password Strength Analyzer",
-   "developer": "Loner69",
-   "users": 1,
-   "rating": 0.0,
-   "rating_count": 0,
-   "version": "1.0.0",
-   "last_updated": "2026-07-05",
-   "featured": false,
-   "url": "https://microsoftedge.microsoft.com/addons/detail/miliggmgfgichpagjmekidgggobopfnf"
   },
   {
    "crxId": "ifjblbhdafdhmocjbljdkkljhokcchbp",
@@ -3679,18 +3835,6 @@
    "url": "https://microsoftedge.microsoft.com/addons/detail/hnkmnepllbklefkldioihknjgdpcngfk"
   },
   {
-   "crxId": "bffindcfgalcaeaojkcaaooljaejegfh",
-   "name": "Password Field Inspector",
-   "developer": "Kreout",
-   "users": 0,
-   "rating": 0.0,
-   "rating_count": 0,
-   "version": "2.3.0",
-   "last_updated": "2026-10-24",
-   "featured": false,
-   "url": "https://microsoftedge.microsoft.com/addons/detail/bffindcfgalcaeaojkcaaooljaejegfh"
-  },
-  {
    "crxId": "kpaaefgmknbajfleicjknhigojhomlik",
    "name": "Kryon Pass",
    "developer": "FUSION EDGE LLP",
@@ -3703,7 +3847,96 @@
    "url": "https://microsoftedge.microsoft.com/addons/detail/kpaaefgmknbajfleicjknhigojhomlik"
   }
  ],
- "opera_addons": [],
+ "opera_addons": [
+  {
+   "slug": "bitwarden-free-password-manager",
+   "name": "Bitwarden Password Manager",
+   "developer": "BITWARDEN",
+   "downloads": 1071609,
+   "rating": 4.7,
+   "rating_count": 1075,
+   "version": "2026.11.0",
+   "last_updated": "2026-11-20",
+   "url": "https://addons.opera.com/en/extensions/details/bitwarden-free-password-manager/"
+  },
+  {
+   "slug": "lastpass",
+   "name": "LastPass",
+   "developer": null,
+   "downloads": 182246,
+   "rating": 4.3,
+   "rating_count": 309,
+   "version": "4.154.2",
+   "last_updated": "June 29, 2026",
+   "url": "https://addons.opera.com/en/extensions/details/lastpass/"
+  },
+  {
+   "slug": "passwordbox-free-password-vault",
+   "name": "PasswordBox - Free Password Vault",
+   "developer": null,
+   "downloads": 113954,
+   "rating": 4.0,
+   "rating_count": 36,
+   "version": "1.30.2.3192",
+   "last_updated": "2014-05-28",
+   "url": "https://addons.opera.com/en/extensions/details/passwordbox-free-password-vault/"
+  },
+  {
+   "slug": "keepasshelper",
+   "name": "KeePassHelper Password Manager",
+   "developer": null,
+   "downloads": 69190,
+   "rating": 4.0,
+   "rating_count": 14,
+   "version": "0.4.8",
+   "last_updated": "2020-08-20",
+   "url": "https://addons.opera.com/en/extensions/details/keepasshelper/"
+  },
+  {
+   "slug": "local-pass-store",
+   "name": "Local pass store",
+   "developer": null,
+   "downloads": 29247,
+   "rating": 4.2,
+   "rating_count": 21,
+   "version": "1.5",
+   "last_updated": "Sept. 30, 2013",
+   "url": "https://addons.opera.com/en/extensions/details/local-pass-store/"
+  },
+  {
+   "slug": "password-boss-free-password-manager",
+   "name": "Password Boss: Free Password Manager",
+   "developer": null,
+   "downloads": 10607,
+   "rating": 3.8,
+   "rating_count": 7,
+   "version": "3.1.3434",
+   "last_updated": "2018-02-05",
+   "url": "https://addons.opera.com/en/extensions/details/password-boss-free-password-manager/"
+  },
+  {
+   "slug": "easy-passwords",
+   "name": "PfP: Pain-free Passwords (legacy)",
+   "developer": null,
+   "downloads": 7921,
+   "rating": 4.1,
+   "rating_count": 4,
+   "version": "2.2.6",
+   "last_updated": "2023-05-05",
+   "url": "https://addons.opera.com/en/extensions/details/easy-passwords/"
+  },
+  {
+   "slug": "pfp-pain-free-passwords",
+   "name": "PfP: Pain-free Passwords",
+   "developer": null,
+   "downloads": 414,
+   "rating": 4.1,
+   "rating_count": 1,
+   "version": "3.1.0",
+   "last_updated": "2023-05-05",
+   "url": "https://addons.opera.com/en/extensions/details/pfp-pain-free-passwords/"
+  }
+ ],
  "microsoft_store": [
   {
    "productId": "9nlxl1b6j7lw",
