@@ -1,0 +1,88 @@
+vendor,plan,segment,price_monthly_billing_usd,price_per_month_billed_annually_usd,price_annual_total_usd,users_included,min_users,lifetime_usd,free_trial,notes,verification,source_url,checked_date
+1Password,Free,personal,,,,,,,,No free tier for the vault (14-day trial only),official,https://1password.com/pricing/password-manager,2026-11-27
+1Password,Individual,personal,4.99,3.99,47.88,1,,,14 days,Raised from $2.99/mo ($35.88) on 2026-03-27; holiday promo $2.99/mo first year for new customers,official,https://1password.com/pricing/password-manager,2026-11-27
+1Password,Families,personal,7.99,5.99,71.88,5,,,14 days,Raised from $4.99/mo ($59.88) on 2026-03-27; holiday promo $4.49/mo first year,official,https://1password.com/pricing/password-manager,2026-11-27
+1Password,Teams Starter Pack,business,,24.95 (flat),299.40,10,10,,14 days,Flat price for 10 users; up to 10 more seats at $2.49/user/mo; previously $19.95/mo (prior knowledge),official,https://1password.com/business-pricing,2026-11-27
+1Password,Business,business,,8.99,107.88,per user,1,,14 days,Previously $7.99/user/mo (prior knowledge; change date unverified),official,https://1password.com/business-pricing,2026-11-27
+1Password,Enterprise Password Manager / Unified Access,business,,quote,,per user,,,extended trial/POC,Quote only,official,https://1password.com/pricing,2026-11-27
+Bitwarden,Free,personal,0,0,0,1,,,,Unlimited passwords and devices; sharing with 1 other user; passkeys,official,https://bitwarden.com/pricing/,2026-11-27
+Bitwarden,Premium,personal,,1.65,19.80,1,,,,Raised from $10/yr in Jan 2026 (enhanced Premium); 5 GB storage,official,https://bitwarden.com/pricing/,2026-11-27
+Bitwarden,Families,personal,,3.99,47.88,6,,,yes (length not stated),Raised from $40/yr in Jan 2026,official,https://bitwarden.com/pricing/,2026-11-27
+Bitwarden,Teams,business,,4.00,48.00,per user,,,yes (length not stated),SCIM; directory sync; event logs,official,https://bitwarden.com/pricing/,2026-11-27
+Bitwarden,Enterprise,business,,6.00,72.00,per user,,,yes (length not stated),SSO; self-hosting; policies; free Families for users,official,https://bitwarden.com/pricing/,2026-11-27
+LastPass,Free,personal,0,0,0,1,,,,Limited to one device type (mobile OR computer),official,https://www.lastpass.com/pricing,2026-11-27
+LastPass,Premium,personal,,3.00,36.00,1,,,30 days,50% off first year for new users until 2026-11-30 (official); list price from third parties,third-party,https://www.security.org/password-manager/lastpass/,2026-11-27
+LastPass,Families,personal,,4.00,48.00,6,,,30 days,50% promo for new users until 2026-11-30,third-party,https://www.security.org/password-manager/lastpass/,2026-11-27
+LastPass,Plus (Premium + VPN),personal,,unverified,,1,,,,Official page shows "$42/month (50% off)" which looks like a template error; includes LastPass VPN (Windows only),official (price unreliable),https://www.lastpass.com/pricing,2026-11-27
+LastPass,Teams,business,,4.25,51.00,up to 50,,,14 days,Raised from $4.00 in 2025 (tracker),third-party,https://pricingsaas.com/companies/lastpass/diffs/2026W38,2026-11-27
+LastPass,Business,business,,7.00,84.00,per user,,,14 days,SSO limited to 3 apps,third-party,https://pricingsaas.com/companies/lastpass/diffs/2026W38,2026-11-27
+LastPass,Business Max,business,,11.00,132.00,per user,,,14 days,Raised from $9.00 in late Aug 2026 (tracker),third-party,https://costbench.com/changelog/lastpass-business-price-increase-2026-08/,2026-11-27
+Dashlane,Free,personal,,,,,,,,Discontinued 2025-09-16,official,https://www.dashlane.com/blog/dashlane-free-ending,2026-11-27
+Dashlane,Premium,personal,,4.99-5.42,59.88-64.99,1,,,,Annual only; prices raised mid-Feb 2026 (official FAQ) but new figures not shown on official page; security.org Apr 2026 says $4.99; Cybernews BF 2026 implies $5.42 regular; includes VPN (Hotspot Shield),third-party/unverified,https://www.security.org/password-manager/dashlane/,2026-11-27
+Dashlane,Friends & Family,personal,,7.49-8.13,89.88-97.49,10,,,,Annual only; same caveat as Premium; invited members get no VPN,third-party/unverified,https://www.security.org/password-manager/dashlane/,2026-11-27
+Dashlane,Omnix Credential Protection,business,,4.00,48.00,per user,,,demo,Credential-risk detection product (no full vault),official (FAQ text),https://www.dashlane.com/pricing,2026-11-27
+Dashlane,Omnix Password Management,business,,8.00,96.00,per user,,,14 days,SSO + SCIM included,official (FAQ text),https://www.dashlane.com/pricing,2026-11-27
+Dashlane,Omnix Enterprise,business,,quote,,per user,,,,Volume pricing,official,https://www.dashlane.com/pricing,2026-11-27
+Keeper,Free,personal,0,0,0,1,,,,1 mobile device and 10 records,third-party,https://www.security.org/password-manager/keeper/,2026-11-27
+Keeper,Personal (Unlimited),personal,,3.58,42.99,1,,,30 days,Up from $39.99/yr (tracker ~Apr 2026); price not rendered on official page,third-party,https://www.costbench.com/software/password-management/keeper/,2026-11-27
+Keeper,Family,personal,,7.67,91.99,5,,,30 days,Up from $84.99/yr; includes 10 GB storage,third-party,https://www.costbench.com/software/password-management/keeper/,2026-11-27
+Keeper,BreachWatch add-on,personal,,,26.99,1,,,,Dark web monitoring add-on,third-party,https://www.security.org/password-manager/keeper/,2026-11-27
+Keeper,Business Starter,business,,2.00,24.00,5-10,5,,yes,For 5-10 users,third-party,https://www.security.org/password-manager/keeper/,2026-11-27
+Keeper,Business,business,,3.75-4.00,45-48,per user,,,yes,Sources conflict,third-party/unverified,https://www.security.org/password-manager/keeper/,2026-11-27
+Keeper,Enterprise,business,,5.00-6.00 or quote,,per user,,,yes,Official page says Request a Quote,third-party/unverified,https://www.keepersecurity.com/buy,2026-11-27
+NordPass,Free,personal,0,0,0,1,,,,One active device session at a time; no breach scan/masking,third-party,https://www.security.org/password-manager/nordpass/,2026-11-27
+NordPass,Premium,personal,,1.89 (1-yr) / 1.59 (2-yr),22.68 (1-yr),1,,,30 days,Introductory prices; renewal prices unverified; no monthly plan,third-party,https://www.security.org/password-manager/nordpass/,2026-11-27
+NordPass,Family,personal,,3.69 (1-yr) / 2.79 (2-yr),44.28 (1-yr),6,,,30 days,Introductory,third-party,https://www.security.org/password-manager/nordpass/,2026-11-27
+NordPass,Teams,business,,1.99 (1-yr) / 1.79 (2-yr),,10,10,,yes,10-user pack,third-party,https://www.security.org/password-manager/nordpass/,2026-11-27
+NordPass,Business,business,,3.99 (1-yr) / 3.59 (2-yr),,5-250,5,,yes,,third-party,https://www.security.org/password-manager/nordpass/,2026-11-27
+NordPass,Enterprise,business,,5.99 (1-yr) / 5.39 (2-yr),,unlimited,5,,no,,third-party,https://www.security.org/password-manager/nordpass/,2026-11-27
+RoboForm,Free,personal,0,0,0,1,,,,Unlimited passwords on a single device,official,https://www.roboform.com/features,2026-11-27
+RoboForm,Premium,personal,,2.49,29.88,1,,,30-day money-back,Renewal $29.88/yr; first-year promo price not rendered; Black Friday 60% off reported,official,https://www.roboform.com/features,2026-11-27
+RoboForm,Family,personal,,3.98,47.75,5,,,30-day money-back,Renewal $47.75/yr,official,https://www.roboform.com/features,2026-11-27
+RoboForm,Business,business,,quote/volume,,per user,,,,Third parties cite ~$33.95/user/yr (low confidence),unverified,https://www.costbench.com/software/password-management/roboform/,2026-11-27
+Enpass,Free,personal,0,0,0,1,,,,Up to 25 items in 1 vault,official,https://www.enpass.io/pricing/,2026-11-27
+Enpass,Premium (annual),personal,,1.99,23.88,1,,,,Data stays in user's own cloud,official,https://www.enpass.io/pricing/,2026-11-27
+Enpass,Premium (3-year),personal,,,49.99 per 3 yrs,1,,,,Pay 2 years get 1 free,official,https://www.enpass.io/pricing/,2026-11-27
+Enpass,Premium (Lifetime),personal,,,,1,,99.99,,One-time,official,https://www.enpass.io/pricing/,2026-11-27
+Enpass,Family,personal,,3.99,47.88,6,,,,,official,https://www.enpass.io/pricing/,2026-11-27
+Proton Pass,Free,personal,0,0,0,1,,,,Unlimited logins/notes/cards and devices; 10 hide-my-email aliases; passkeys,official,https://proton.me/pass/pricing,2026-11-27
+Proton Pass,Pass Plus,personal,4.99,2.99,35.88,1,,,30-day money-back,Promo $23.88 first year then $35.88,official,https://proton.me/pass/pricing,2026-11-27
+Proton Pass,Pass Family,personal,6.99,4.99,59.88,6,,,30-day money-back,Promo $33.48 first year then $59.88,official,https://proton.me/pass/pricing,2026-11-27
+Proton Pass,Proton Unlimited (bundle),personal,12.99,9.99,119.88,1,,,30-day money-back,Pass+Mail+VPN+Drive+Calendar; promo $77.88 first year,official,https://proton.me/pass/pricing,2026-11-27
+Proton Pass,Pass Essentials,business,,1.99,23.88,per user,3,,14 days,,official,https://proton.me/business/pass/pricing?currency=USD,2026-11-27
+Proton Pass,Pass Professional,business,,4.99,59.88,per user,3,,14 days,SSO/SCIM; SIEM; CLI; SSH agent,official,https://proton.me/business/pass/pricing?currency=USD,2026-11-27
+Proton Pass,VPN and Pass Professional,business,,10.99,131.88,per user,3,,14 days,,official,https://proton.me/business/pass/pricing?currency=USD,2026-11-27
+Apple Passwords,Passwords app,personal,0,0,0,unlimited,,,,Free with Apple devices; Hide My Email needs iCloud+,official (product knowledge),https://support.apple.com/guide/passwords/welcome/mac,2026-11-27
+Google Password Manager,Google Password Manager,personal,0,0,0,unlimited,,,,Free with Google account,product knowledge,https://passwords.google.com,2026-11-27
+Samsung Pass,Samsung Pass (in Samsung Wallet),personal,0,0,0,1,,,,Galaxy devices only,official,https://www.samsung.com/uk/apps/samsung-pass,2026-11-27
+Microsoft,Edge Password Manager,personal,0,0,0,unlimited,,,,Authenticator password autofill retired Aug 2025; passwords moved to Edge,official,https://support.microsoft.com/en-US/authenticator/changes-to-microsoft-authenticator-autofill,2026-11-27
+Zoho Vault,Free (Personal),personal,0,0,0,1,,,,Unlimited passwords/passkeys/devices; 2 MB attachments; no sharing,official,https://www.zoho.com/vault/pricing.html,2026-11-27
+Zoho Vault,Standard,business,1.00,0.90,10.80,per user,,,15 days (Enterprise trial),Prices hidden on official page since ~Aug 2026,third-party,https://www.techrepublic.com/article/zoho-vault-review/,2026-11-27
+Zoho Vault,Professional,business,5.00,4.50,54.00,per user,5,,15 days,,third-party,https://www.techrepublic.com/article/zoho-vault-review/,2026-11-27
+Zoho Vault,Enterprise,business,8.00,7.20,86.40,per user,5,,15 days,SSO; AD; Okta,third-party,https://www.techrepublic.com/article/zoho-vault-review/,2026-11-27
+Sticky Password,Free,personal,0,0,0,1,,,30-day Premium trial,No sync/backup/sharing (reviews),third-party,https://cybernews.com/password-managers/sticky-password-review/,2026-11-27
+Sticky Password,Premium (annual),personal,,~2.50,~29.99,1,,,,Sources say $29.95-$29.99/yr (unverified),unverified,https://cybernews.com/password-managers/sticky-password-review/,2026-11-27
+Sticky Password,Premium Lifetime,personal,,,,1,,199.99 list (79.99 sale),,Official site per search snippet; resellers ~$25-30,third-party (official snippet),https://www.stickypassword.com/pricing,2026-11-27
+Norton,Norton Password Manager,personal,0,0,0,1,,,,Free; Norton reserves right to cap free entries,third-party,https://www.security.org/password-manager/norton/,2026-11-27
+Kaspersky,Kaspersky Password Manager,personal,,,,,,,,Sales banned in US since 2024-07-20; removed from Google Play; US price N/A,news,https://techradar.com/pro/google-officially-kicks-kaspersky-antivirus-software-app-off-the-play-store,2026-11-27
+Bitdefender,SecurePass,personal,2.99,1.67,19.99,1,,,,Formerly Bitdefender Password Manager,third-party,https://www.security.org/password-manager/bitdefender/,2026-11-27
+Avira,Password Manager Free,personal,0,0,0,1,,,,,third-party,https://www.avira.com/en/password-manager,2026-11-27
+Avira,Password Manager Pro,personal,2.99,2.67,31.99,1,,,30-day money-back,App Store listing via search; breach alerts and password evaluator,third-party,https://apps.apple.com/app/id1120055983,2026-11-27
+McAfee,True Key,personal,,,,,,,,Standalone subscription discontinued; only via McAfee Total Protection/LiveSafe bundles; Windows app retired,third-party (forums),https://forums.mcafee.com/t5/True-Key/True-Key-Premium-can-t-renew-it-anymore/m-p/705246,2026-11-27
+KeePassXC,KeePassXC,personal,0,0,0,unlimited,,,,Free open source (GPL),product knowledge,https://keepassxc.org,2026-11-27
+Strongbox,Pro,personal,2.99,2.08,24.99,6 (family sharing),,124.99,3-month free trial on yearly,Family Sharing up to 6,official,https://strongboxsafe.com/pricing/,2026-11-27
+KeePassium,Free,personal,0,0,0,1,,,,EUR pricing,official,https://keepassium.com/pricing/,2026-11-27
+KeePassium,Premium,personal,,EUR 1.67,EUR 19.99,1,,,,Rent-to-own,official,https://keepassium.com/pricing/,2026-11-27
+KeePassium,Pro (lifetime),personal,,,,1,,EUR 79.99,,,official,https://keepassium.com/pricing/,2026-11-27
+SafeInCloud (Safe),Individual / Family,personal,unverified,unverified,unverified,1 or 6,,yes (price in app),14 days,Family = 6 members at +30%; subscription or lifetime; prices only in-app; App Store US reportedly $49.99 lifetime (unverified),official (structure) / unverified (price),https://www.safe-in-cloud.com/en/,2026-11-27
+mSecure,Essentials,personal,1.99,1.67,~19.99,1,,,30 days,Free for owners of v5 Pro licence; no new lifetime licences since v6,official,https://www.msecure.com/pricing-breakdown/,2026-11-27
+mSecure,Premium,personal,2.99,2.49,29.99,1,,,30 days,,official + App Store,https://www.msecure.com/pricing-breakdown/,2026-11-27
+mSecure,Family,personal,5.99,~5.00,59.99,5,,,30 days,App Store listing,third-party (App Store),https://apps.apple.com/us/app/-/id1063795594,2026-11-27
+Passbolt,Community Edition,business,0,0,0,unlimited,,,,Self-hosted AGPL,official,https://www.passbolt.com/pricing,2026-11-27
+Passbolt,Pro Edition,business,,4.90,58.80,per user,10,,yes,SSO; LDAP; volume discounts >100 users,official,https://www.passbolt.com/pricing,2026-11-27
+Passbolt,Enterprise Edition,business,,quote,,,,,,,official,https://www.passbolt.com/pricing,2026-11-27
+Psono,Community Edition,business,0,0,0,unlimited,,,,Self-hosted open source,third-party,https://www.g2.com/products/psono-password-manager/pricing,2026-11-27
+Psono,Business/Enterprise/SaaS,business,,~EUR 2.50-3.50,,per user,25 (per 2026 listings),,,Conflicting sources,unverified,https://www.g2.com/products/psono-password-manager/pricing,2026-11-27
+Total Password,Total Password,personal,,1.99 intro / 9.99 renewal,23.88 intro / 119.88 renewal,1,,,,Steep renewal jump,third-party,https://security.org/password-manager/total-password,2026-11-27
+Aura,Password manager (bundled),personal,,from ~1.99 intro (bundle),,1+,,,,Not sold standalone; in all Aura plans,third-party,https://www.security.org/password-manager/aura,2026-11-27
+Heimdal,Password manager / PAM (business),business,,quote,,,,,,Quote-based unified security platform; no public PM price,unverified,https://heimdalsecurity.com/enterprise/request-pricing,2026-11-27
