@@ -1,0 +1,666 @@
+{
+ "feeds": {
+  "it_de_free_6002": {
+   "title": "iTunes Store: Charts (gratis) aus Utilities",
+   "updated": "2026-11-27T16:01:16-07:00",
+   "entries": 100
+  },
+  "it_de_free_6007": {
+   "title": "iTunes Store: Charts (gratis) aus Productivity",
+   "updated": "2026-11-27T16:01:11-07:00",
+   "entries": 98
+  },
+  "it_de_gross_6002": {
+   "title": "iTunes Store: Charts (Umsatz)",
+   "updated": "2026-11-27T16:01:19-07:00",
+   "entries": 100
+  },
+  "it_de_gross_6007": {
+   "title": "iTunes Store: Charts (Umsatz)",
+   "updated": "2026-11-27T16:01:14-07:00",
+   "entries": 100
+  },
+  "it_gb_free_6002": {
+   "title": "iTunes Store: Top Free Applications in Utilities",
+   "updated": "2026-11-27T16:01:06-07:00",
+   "entries": 100
+  },
+  "it_gb_free_6007": {
+   "title": "iTunes Store: Top Free Applications in Productivity",
+   "updated": "2026-11-27T16:01:02-07:00",
+   "entries": 98
+  },
+  "it_gb_gross_6002": {
+   "title": "iTunes Store: Top Grossing Apps",
+   "updated": "2026-11-27T16:01:09-07:00",
+   "entries": 100
+  },
+  "it_gb_gross_6007": {
+   "title": "iTunes Store: Top Grossing Apps",
+   "updated": "2026-11-27T16:01:04-07:00",
+   "entries": 100
+  },
+  "it_jp_free_6002": {
+   "title": "iTunes Store: Utilities トップ無料アプリ",
+   "updated": "2026-11-27T16:01:27-07:00",
+   "entries": 100
+  },
+  "it_jp_free_6007": {
+   "title": "iTunes Store: Productivity トップ無料アプリ",
+   "updated": "2026-11-27T16:01:21-07:00",
+   "entries": 97
+  },
+  "it_jp_gross_6002": {
+   "title": "iTunes Store: トップセールス",
+   "updated": "2026-11-27T16:01:29-07:00",
+   "entries": 100
+  },
+  "it_jp_gross_6007": {
+   "title": "iTunes Store: トップセールス",
+   "updated": "2026-11-27T16:01:24-07:00",
+   "entries": 100
+  },
+  "it_us_free_prod": {
+   "title": "iTunes Store: Top Free Applications in Productivity",
+   "updated": "2026-11-27T16:00:00-07:00",
+   "entries": 98
+  },
+  "it_us_free_util": {
+   "title": "iTunes Store: Top Free Applications in Utilities",
+   "updated": "2026-11-27T16:00:34-07:00",
+   "entries": 100
+  },
+  "it_us_gross_prod": {
+   "title": "iTunes Store: Top Grossing",
+   "updated": "2026-11-27T16:00:41-07:00",
+   "entries": 100
+  },
+  "it_us_gross_util": {
+   "title": "iTunes Store: Top Grossing",
+   "updated": "2026-11-27T16:00:43-07:00",
+   "entries": 100
+  },
+  "it_us_mac_free_prod": {
+   "title": "iTunes Store: Top Free Mac Apps in Productivity",
+   "updated": "2026-11-27T16:00:45-07:00",
+   "entries": 0
+  },
+  "it_us_mac_free_util": {
+   "title": "iTunes Store: Top Free Mac Apps in Developer Tools",
+   "updated": "2026-11-27T16:00:47-07:00",
+   "entries": 0
+  },
+  "it_us_mac_gross_prod": {
+   "title": "iTunes Store: Top Grossing Mac Apps in Productivity",
+   "updated": "2026-11-27T16:00:49-07:00",
+   "entries": 0
+  },
+  "it_us_mac_paid_util": {
+   "title": "iTunes Store: Top Paid Mac Apps in Developer Tools",
+   "updated": "2026-11-27T16:00:48-07:00",
+   "entries": 0
+  },
+  "it_us_paid_prod": {
+   "title": "iTunes Store: Top Paid Applications in Productivity",
+   "updated": "2026-11-27T16:00:36-07:00",
+   "entries": 99
+  },
+  "it_us_paid_util": {
+   "title": "iTunes Store: Top Paid Applications in Utilities",
+   "updated": "2026-11-27T16:00:38-07:00",
+   "entries": 100
+  },
+  "mt_us_free": {
+   "title": "Top Free Apps",
+   "updated": "Sat, 28 Nov 2026 00:00:00 +0000",
+   "entries": 100
+  },
+  "mt_us_paid": {
+   "title": "Top Paid Apps",
+   "updated": "Sat, 28 Nov 2026 00:04:32 +0000",
+   "entries": 100
+  }
+ },
+ "hits": [
+  {
+   "feed": "it_de_free_6002",
+   "feed_title": "iTunes Store: Charts (gratis) aus Utilities",
+   "rank": 8,
+   "trackId": 388497605,
+   "name": "Google Authenticator",
+   "artist": "Google",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6002",
+   "feed_title": "iTunes Store: Charts (gratis) aus Utilities",
+   "rank": 23,
+   "trackId": 872559395,
+   "name": "FreeOTP Authenticator",
+   "artist": "Red Hat",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6002",
+   "feed_title": "iTunes Store: Charts (gratis) aus Utilities",
+   "rank": 58,
+   "trackId": 1602061522,
+   "name": "Authenticator ·",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6002",
+   "feed_title": "iTunes Store: Charts (gratis) aus Utilities",
+   "rank": 63,
+   "trackId": 6612014885,
+   "name": "Authenticator App | 2FA Auth",
+   "artist": "MAXLABS COMPANY LIMITED",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6007",
+   "feed_title": "iTunes Store: Charts (gratis) aus Productivity",
+   "rank": 6,
+   "trackId": 983156458,
+   "name": "Microsoft Authenticator",
+   "artist": "Microsoft Corporation",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6007",
+   "feed_title": "iTunes Store: Charts (gratis) aus Productivity",
+   "rank": 47,
+   "trackId": 6745221060,
+   "name": "Authenticator App – 2FA & TOTP",
+   "artist": "APPLY DIJITAL HIZMETLER TICARET LIMITED SIRKETI",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6007",
+   "feed_title": "iTunes Store: Charts (gratis) aus Productivity",
+   "rank": 49,
+   "trackId": 1217793794,
+   "name": "2FA Authenticator (2FAS)",
+   "artist": "Two Factor Authentication Service Inc.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_free_6007",
+   "feed_title": "iTunes Store: Charts (gratis) aus Productivity",
+   "rank": 71,
+   "trackId": 1137397744,
+   "name": "Bitwarden Passwortmanager",
+   "artist": "Bitwarden Inc",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_free_6007",
+   "feed_title": "iTunes Store: Charts (gratis) aus Productivity",
+   "rank": 97,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_gross_6002",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 14,
+   "trackId": 1602061522,
+   "name": "Authenticator ·",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_gross_6002",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 28,
+   "trackId": 1625641322,
+   "name": "TOTP Authenticator",
+   "artist": "Sparrow Code LTD",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 29,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 43,
+   "trackId": 517914548,
+   "name": "Passwort-Manager von Dashlane",
+   "artist": "Dashlane",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 74,
+   "trackId": 6745221060,
+   "name": "Authenticator App – 2FA & TOTP",
+   "artist": "APPLY DIJITAL HIZMETLER TICARET LIMITED SIRKETI",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 78,
+   "trackId": 6480253221,
+   "name": "Authenticator Ⓡ App",
+   "artist": "MatechMobile Software JSC",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 83,
+   "trackId": 6737840309,
+   "name": "Authenticator App - 2FA Auth.",
+   "artist": "UNIVERSE DIJITAL HIZMETLER LIMITED SIRKETI",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 85,
+   "trackId": 897283731,
+   "name": "Strongbox - Password Manager",
+   "artist": "Phoebe Code Limited",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 88,
+   "trackId": 455566716,
+   "name": "Enpass Password Manager",
+   "artist": "Enpass Technologies Private Limited",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 89,
+   "trackId": 287170072,
+   "name": "Keeper Passwort-Manager",
+   "artist": "Callpod Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_de_gross_6007",
+   "feed_title": "iTunes Store: Charts (Umsatz)",
+   "rank": 95,
+   "trackId": 1610508128,
+   "name": "Authenticator +",
+   "artist": "Rocket Apps GmbH",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_free_6002",
+   "feed_title": "iTunes Store: Top Free Applications in Utilities",
+   "rank": 7,
+   "trackId": 388497605,
+   "name": "Google Authenticator",
+   "artist": "Google",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_free_6002",
+   "feed_title": "iTunes Store: Top Free Applications in Utilities",
+   "rank": 24,
+   "trackId": 1602061522,
+   "name": "Authenticator ·",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_free_6007",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 4,
+   "trackId": 983156458,
+   "name": "Microsoft Authenticator",
+   "artist": "Microsoft Corporation",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_free_6007",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 66,
+   "trackId": 6480253221,
+   "name": "Authenticator Ⓡ App",
+   "artist": "MatechMobile Software JSC",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_free_6007",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 76,
+   "trackId": 1538761576,
+   "name": "Authenticator App",
+   "artist": "2Stable",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_free_6007",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 94,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_gb_gross_6002",
+   "feed_title": "iTunes Store: Top Grossing Apps",
+   "rank": 15,
+   "trackId": 1602061522,
+   "name": "Authenticator ·",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_gross_6007",
+   "feed_title": "iTunes Store: Top Grossing Apps",
+   "rank": 40,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_gb_gross_6007",
+   "feed_title": "iTunes Store: Top Grossing Apps",
+   "rank": 43,
+   "trackId": 6480253221,
+   "name": "Authenticator Ⓡ App",
+   "artist": "MatechMobile Software JSC",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_gb_gross_6007",
+   "feed_title": "iTunes Store: Top Grossing Apps",
+   "rank": 48,
+   "trackId": 517914548,
+   "name": "Dashlane Password Manager",
+   "artist": "Dashlane",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_gb_gross_6007",
+   "feed_title": "iTunes Store: Top Grossing Apps",
+   "rank": 52,
+   "trackId": 287170072,
+   "name": "Keeper Password Manager",
+   "artist": "Callpod Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_gb_gross_6007",
+   "feed_title": "iTunes Store: Top Grossing Apps",
+   "rank": 66,
+   "trackId": 1538761576,
+   "name": "Authenticator App",
+   "artist": "2Stable",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_free_6002",
+   "feed_title": "iTunes Store: Utilities トップ無料アプリ",
+   "rank": 2,
+   "trackId": 388497605,
+   "name": "Google Authenticator",
+   "artist": "Google",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_free_6002",
+   "feed_title": "iTunes Store: Utilities トップ無料アプリ",
+   "rank": 53,
+   "trackId": 493205060,
+   "name": "ワンタイムパスワード",
+   "artist": "NTT DATA GROUP CORPORATION",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_jp_free_6002",
+   "feed_title": "iTunes Store: Utilities トップ無料アプリ",
+   "rank": 70,
+   "trackId": 1152066360,
+   "name": "Google Smart Lock",
+   "artist": "Google",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_free_6007",
+   "feed_title": "iTunes Store: Productivity トップ無料アプリ",
+   "rank": 5,
+   "trackId": 983156458,
+   "name": "Microsoft Authenticator",
+   "artist": "Microsoft Corporation",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_free_6007",
+   "feed_title": "iTunes Store: Productivity トップ無料アプリ",
+   "rank": 56,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_jp_free_6007",
+   "feed_title": "iTunes Store: Productivity トップ無料アプリ",
+   "rank": 58,
+   "trackId": 6473080405,
+   "name": "認証アプリ ワンタイムパスワードアプリ 2段階認証",
+   "artist": "Appshub Bilgi Teknolojileri Limited Sirketi",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_free_6007",
+   "feed_title": "iTunes Store: Productivity トップ無料アプリ",
+   "rank": 89,
+   "trackId": 1662071074,
+   "name": "Authenticator App ©",
+   "artist": "IntelliVision limited",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_gross_6002",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 100,
+   "trackId": 1602061522,
+   "name": "認証アプリ 7",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_gross_6007",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 24,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_jp_gross_6007",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 45,
+   "trackId": 6473080405,
+   "name": "認証アプリ ワンタイムパスワードアプリ 2段階認証",
+   "artist": "Appshub Bilgi Teknolojileri Limited Sirketi",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_gross_6007",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 55,
+   "trackId": 287170072,
+   "name": "Keeper パスワード管理",
+   "artist": "Callpod Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_jp_gross_6007",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 99,
+   "trackId": 6745221060,
+   "name": "Authenticator App – 2FA & MFA",
+   "artist": "APPLY DIJITAL HIZMETLER TICARET LIMITED SIRKETI",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_jp_gross_6007",
+   "feed_title": "iTunes Store: トップセールス",
+   "rank": 100,
+   "trackId": 1662071074,
+   "name": "Authenticator App ©",
+   "artist": "IntelliVision limited",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_free_prod",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 11,
+   "trackId": 983156458,
+   "name": "Microsoft Authenticator",
+   "artist": "Microsoft Corporation",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_free_prod",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 47,
+   "trackId": 1446335066,
+   "name": "IDMe Authenticator",
+   "artist": "ID.me",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_free_prod",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 59,
+   "trackId": 1538761576,
+   "name": "Authenticator App",
+   "artist": "2Stable",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_free_prod",
+   "feed_title": "iTunes Store: Top Free Applications in Productivity",
+   "rank": 65,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_us_free_util",
+   "feed_title": "iTunes Store: Top Free Applications in Utilities",
+   "rank": 7,
+   "trackId": 388497605,
+   "name": "Google Authenticator",
+   "artist": "Google",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_free_util",
+   "feed_title": "iTunes Store: Top Free Applications in Utilities",
+   "rank": 65,
+   "trackId": 1602061522,
+   "name": "Authenticator ·",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_gross_prod",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 22,
+   "trackId": 287170072,
+   "name": "Keeper Password Manager",
+   "artist": "Callpod Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_us_gross_prod",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 33,
+   "trackId": 1511601750,
+   "name": "1Password: Password Manager",
+   "artist": "AgileBits Inc.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_us_gross_prod",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 35,
+   "trackId": 1538761576,
+   "name": "Authenticator App",
+   "artist": "2Stable",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_gross_prod",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 44,
+   "trackId": 517914548,
+   "name": "Dashlane Password Manager",
+   "artist": "Dashlane",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_us_gross_prod",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 77,
+   "trackId": 324613447,
+   "name": "LastPass Password Manager",
+   "artist": "LastPass US LP",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_us_gross_prod",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 78,
+   "trackId": 6480253221,
+   "name": "Authenticator ® App",
+   "artist": "MatechMobile Software JSC",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_gross_util",
+   "feed_title": "iTunes Store: Top Grossing",
+   "rank": 24,
+   "trackId": 1602061522,
+   "name": "Authenticator ·",
+   "artist": "SMM service, s.r.o.",
+   "category": "authenticator"
+  },
+  {
+   "feed": "it_us_paid_prod",
+   "feed_title": "iTunes Store: Top Paid Applications in Productivity",
+   "rank": 57,
+   "trackId": 952813813,
+   "name": "oneSafe+ password manager",
+   "artist": "Lunabee Pte. Ltd.",
+   "category": "password_manager"
+  },
+  {
+   "feed": "it_us_paid_util",
+   "feed_title": "iTunes Store: Top Paid Applications in Utilities",
+   "rank": 88,
+   "trackId": 938922963,
+   "name": "pwSafe 2 - Password Safe",
+   "artist": "Huvisoft B.V.",
+   "category": "password_manager"
+  }
+ ]
+}
