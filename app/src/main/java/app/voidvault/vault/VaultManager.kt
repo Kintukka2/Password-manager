@@ -30,6 +30,12 @@ sealed interface VaultState {
 /** Thrown by mutations when the vault was locked before or during the operation. */
 class VaultLockedException : IllegalStateException("Vault locked")
 
+/** Wrong PIN; [attemptsLeft] more tries before PIN unlock is erased. */
+class WrongPinException(val attemptsLeft: Int) : Exception("Wrong PIN")
+
+/** PIN unlock is unavailable (never set, erased after too many misses, or hardware key gone). */
+class PinLockedOutException : Exception("PIN unlock disabled")
+
 /**
  * Owns the vault file, the in-memory vault key and the lock state. Process-wide singleton so the
  * app UI and the autofill service share one session.
@@ -65,6 +71,10 @@ class VaultManager(private val context: Context, val settings: Settings) {
     @Volatile var holdAutoLock: Boolean = false
 
     val biometricKey by lazy { BiometricKey(context.packageManager) }
+
+    /** Outer hardware layer for PIN unlock. Replaceable for JVM tests (no Keystore there). */
+    @Volatile var pinWrapperFactory: () -> app.voidvault.crypto.HardwareWrapper = { app.voidvault.crypto.KeystoreWrapper(context.packageManager) }
+    private val pinWrapper by lazy { pinWrapperFactory() }
 
     private val _state = MutableStateFlow<VaultState>(if (file.exists() || backup.exists()) VaultState.Locked else VaultState.Empty)
     val state: StateFlow<VaultState> = _state.asStateFlow()
@@ -191,6 +201,85 @@ class VaultManager(private val context: Context, val settings: Settings) {
         runCatching { biometricKey.delete() }
         settings.update { it.copy(biometricEnabled = false) }
     }
+
+    // ---------------------------------------------------------------- PIN unlock
+
+    val pinEnabled: Boolean get() = settings.current.pinLength > 0 && settings.pinBlob != null
+
+    /** Wraps the current vault key under [pin] (Argon2id) and then the hardware key. */
+    suspend fun enablePin(pin: CharArray) = withContext(Dispatchers.Default) {
+        require(pin.size in PIN_MIN..PIN_MAX && pin.all { it in '0'..'9' }) { "PIN must be $PIN_MIN–$PIN_MAX digits" }
+        val s = snapshot()
+        try {
+            val salt = Crypto.randomBytes(16)
+            val k = Crypto.deriveKey(pin, app.voidvault.crypto.KdfParams(PIN_KDF_M, PIN_KDF_T, 1, salt))
+            try {
+                val inner = Crypto.seal(k, s.dek, pinAad(pin.size))
+                val packed = inner.iv + inner.ciphertext
+                val outer = try { pinWrapper.wrap(packed) } finally { Crypto.wipe(packed) }
+                settings.pinBlob = PinBlob(
+                    salt = VaultCodec.b64(salt), m = PIN_KDF_M, t = PIN_KDF_T, length = pin.size,
+                    outerIv = VaultCodec.b64(outer.iv), outerCt = VaultCodec.b64(outer.ciphertext),
+                )
+                settings.pinFailures = 0
+                settings.update { it.copy(pinLength = pin.size) }
+            } finally {
+                Crypto.wipe(k)
+            }
+        } finally {
+            Crypto.wipe(s.dek)
+        }
+    }
+
+    fun disablePin() {
+        settings.pinBlob = null
+        settings.pinFailures = 0
+        runCatching { pinWrapper.delete() }
+        settings.update { it.copy(pinLength = 0) }
+    }
+
+    /**
+     * @throws WrongPinException with the attempts left, or [PinLockedOutException] once PIN
+     * unlock has been erased (after [PIN_MAX_ATTEMPTS] misses, or if the hardware key is gone).
+     */
+    suspend fun unlockWithPin(pin: CharArray) = withContext(Dispatchers.Default) {
+        io.withLock {
+            val e = currentEpoch()
+            val blob = settings.pinBlob ?: throw PinLockedOutException()
+            if (settings.pinFailures >= PIN_MAX_ATTEMPTS) { disablePin(); throw PinLockedOutException() }
+            // Count the attempt before checking it: killing the app mid-check never grants a free try.
+            settings.pinFailures = settings.pinFailures + 1
+
+            val packed = try {
+                pinWrapper.unwrap(app.voidvault.crypto.Sealed(VaultCodec.unb64(blob.outerIv), VaultCodec.unb64(blob.outerCt)))
+            } catch (ex: Exception) {
+                disablePin(); throw PinLockedOutException()
+            }
+            val dek = try {
+                if (pin.size != blob.length) throw app.voidvault.crypto.DecryptionException("length")
+                val k = Crypto.deriveKey(pin, app.voidvault.crypto.KdfParams(blob.m, blob.t, 1, VaultCodec.unb64(blob.salt)))
+                try {
+                    Crypto.open(k, app.voidvault.crypto.Sealed(packed.copyOfRange(0, Crypto.IV_BYTES), packed.copyOfRange(Crypto.IV_BYTES, packed.size)), pinAad(blob.length))
+                } finally {
+                    Crypto.wipe(k)
+                }
+            } catch (ex: app.voidvault.crypto.DecryptionException) {
+                val left = PIN_MAX_ATTEMPTS - settings.pinFailures
+                if (left <= 0) { disablePin(); throw PinLockedOutException() }
+                throw WrongPinException(left)
+            } finally {
+                Crypto.wipe(packed)
+            }
+            settings.pinFailures = 0
+            try {
+                openWith(e) { dek.copyOf() }
+            } finally {
+                Crypto.wipe(dek)
+            }
+        }
+    }
+
+    private fun pinAad(length: Int) = "void-pin|v1|len=$length".toByteArray(Charsets.UTF_8)
 
     fun recordFailedAttempt() = settings.update { it.copy(failedAttempts = it.failedAttempts + 1) }
 
@@ -336,6 +425,7 @@ class VaultManager(private val context: Context, val settings: Settings) {
                 writeAtomic(newEnv, newKey, keepBackup = false)
                 settings.lastRevision = next.revision
                 disableBiometric()
+                disablePin()
                 if (!commit(s.epoch, newKey, newEnv, next)) throw VaultLockedException()
             } finally {
                 Crypto.wipe(s.dek)
@@ -358,6 +448,7 @@ class VaultManager(private val context: Context, val settings: Settings) {
         lock()
         file.delete(); backup.delete()
         disableBiometric()
+        disablePin()
         settings.clearAll()
         _state.value = VaultState.Empty
     }
@@ -395,4 +486,25 @@ class VaultManager(private val context: Context, val settings: Settings) {
             out.fd.sync()
         }
     }
+}
+
+const val PIN_MIN = 6
+const val PIN_MAX = 8
+const val PIN_MAX_ATTEMPTS = 5
+/** PIN KDF: OWASP Argon2id floor (19 MiB, t=2). Speed matters for a keypad; the hardware layer carries the real weight. */
+private const val PIN_KDF_M = 19 * 1024
+private const val PIN_KDF_T = 2
+
+/** Rejects PINs that are trivially guessable (repeats, straight runs, common picks). */
+fun isWeakPin(pin: String): Boolean {
+    if (pin.length < PIN_MIN || pin.any { it !in '0'..'9' }) return true
+    if (pin.toSet().size <= 2) return true
+    val d = pin.map { it - '0' }
+    val steps = d.zipWithNext { a, b -> b - a }
+    if (steps.all { it == 1 } || steps.all { it == -1 }) return true
+    val common = setOf("123123", "121212", "112233", "123321", "696969", "147258", "159753", "789456", "012345", "987654", "102030", "11223344", "12341234", "13579135")
+    if (pin in common) return true
+    // Repeated halves (abcabc, abcdabcd)
+    if (pin.length % 2 == 0 && pin.substring(0, pin.length / 2) == pin.substring(pin.length / 2)) return true
+    return false
 }

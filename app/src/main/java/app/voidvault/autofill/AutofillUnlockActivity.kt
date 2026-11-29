@@ -1,5 +1,7 @@
 package app.voidvault.autofill
 
+import app.voidvault.ui.components.PadKey
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import android.content.Intent
@@ -86,6 +88,10 @@ class AutofillUnlockActivity : FragmentActivity() {
     private var password by mutableStateOf("")
     private var error by mutableStateOf<String?>(null)
     private var busy by mutableStateOf(false)
+    private var usePin by mutableStateOf(false)
+    private var pin by mutableStateOf("")
+    private var pinState by mutableStateOf(app.voidvault.ui.components.PinState.IDLE)
+    private var pinShake by mutableStateOf(0)
     private var doneTitle by mutableStateOf("")
     private var doneDetail by mutableStateOf("")
     private var bioAvailable by mutableStateOf(false)
@@ -166,6 +172,37 @@ class AutofillUnlockActivity : FragmentActivity() {
                 error = "WRONG PASSWORD"
             } catch (e: Exception) {
                 error = "COULD NOT UNLOCK"
+            } finally {
+                chars.fill('\u0000')
+                busy = false
+            }
+        }
+    }
+
+    private fun unlockWithPin() {
+        if (busy) return
+        val chars = pin.toCharArray()
+        busy = true
+        error = null
+        pinState = app.voidvault.ui.components.PinState.BUSY
+        lifecycleScope.launch {
+            try {
+                vault.unlockWithPin(chars)
+                pinState = app.voidvault.ui.components.PinState.SUCCESS
+                onUnlocked()
+            } catch (e: app.voidvault.vault.WrongPinException) {
+                error = "WRONG PIN · ${e.attemptsLeft} LEFT"
+                pinState = app.voidvault.ui.components.PinState.ERROR; pinShake++
+                kotlinx.coroutines.delay(650)
+                pin = ""; pinState = app.voidvault.ui.components.PinState.IDLE
+            } catch (e: app.voidvault.vault.PinLockedOutException) {
+                error = "PIN ERASED · USE MASTER PASSWORD"
+                pin = ""; pinState = app.voidvault.ui.components.PinState.IDLE; usePin = false
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = "COULD NOT UNLOCK"
+                pin = ""; pinState = app.voidvault.ui.components.PinState.IDLE
             } finally {
                 chars.fill('\u0000')
                 busy = false
@@ -322,10 +359,44 @@ class AutofillUnlockActivity : FragmentActivity() {
     private fun UnlockPane() {
         val focus = remember { FocusRequester() }
         val fails = vault.settings.current.failedAttempts
+        LaunchedEffect(Unit) { if (vault.pinEnabled) usePin = true }
         Text(
             if (request.mode == AutofillContract.MODE_SAVE) "Unlock to save." else "Unlock to fill.",
             style = VoidType.Headline, color = VoidColors.TextPrimary,
         )
+        if (usePin && vault.pinEnabled) {
+            val len = vault.settings.current.pinLength
+            VSpace(20.dp)
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth(), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                MonoLabel(error ?: if (busy) "Checking" else "Enter PIN", color = if (error != null) VoidColors.Danger else VoidColors.TextSecondary)
+                VSpace(14.dp)
+                app.voidvault.ui.components.PinDots(len, pin.length, pinState, pinShake)
+                VSpace(16.dp)
+                app.voidvault.ui.components.PinPad(
+                    enabled = !busy,
+                    keyHeight = 56.dp,
+                    onDigit = { d ->
+                        if (pin.length < len && !busy) {
+                            error = null
+                            if (pinState == app.voidvault.ui.components.PinState.ERROR) pinState = app.voidvault.ui.components.PinState.IDLE
+                            pin += d
+                            if (pin.length == len) unlockWithPin()
+                        }
+                    },
+                    onBackspace = { if (!busy) pin = pin.dropLast(1) },
+                    onClear = { if (!busy) pin = "" },
+                    leftKey = if (bioAvailable) ({
+                        PadKey(height = 56.dp, label = "Unlock with fingerprint", onClick = { promptBiometric() }) { _ ->
+                            androidx.compose.material3.Icon(app.voidvault.ui.components.VoidIcons.Fingerprint, null, tint = VoidColors.Accent, modifier = Modifier.size(24.dp))
+                        }
+                    }) else null,
+                )
+                ArrowLink("Use master password", icon = app.voidvault.ui.components.VoidIcons.Key, underline = false, color = VoidColors.TextSecondary) {
+                    usePin = false; pin = ""; error = null; focusPassword++
+                }
+            }
+            return
+        }
         VSpace(28.dp)
         VoidField(
             value = password,
@@ -354,6 +425,11 @@ class AutofillUnlockActivity : FragmentActivity() {
             }
             if (bioAvailable) {
                 OutlineButton("", Modifier.width(52.dp).semantics { contentDescription = "Unlock with fingerprint" }, icon = app.voidvault.ui.components.VoidIcons.Fingerprint) { promptBiometric() }
+            }
+        }
+        if (vault.pinEnabled) {
+            ArrowLink("Use PIN", icon = app.voidvault.ui.components.VoidIcons.ArrowRight, underline = false, color = VoidColors.TextSecondary) {
+                usePin = true; password = ""; error = null
             }
         }
         LaunchedEffect(bioAvailable, focusPassword) {

@@ -54,6 +54,10 @@ import app.voidvault.ui.components.VSpace
 import app.voidvault.ui.components.VoidField
 import app.voidvault.ui.components.VoidSheet
 import app.voidvault.ui.components.enter
+import app.voidvault.ui.components.Chip
+import app.voidvault.ui.components.PinDots
+import app.voidvault.ui.components.PinPad
+import app.voidvault.ui.components.PinState
 import app.voidvault.ui.components.DisplayText
 import app.voidvault.ui.components.VoidIcons
 import androidx.compose.animation.AnimatedContent
@@ -97,6 +101,7 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
 
     var pending by remember { mutableStateOf<Pending?>(null) }
     var changePw by remember { mutableStateOf(false) }
+    var pinSetup by remember { mutableStateOf(false) }
     var wipe by remember { mutableStateOf(false) }
     var csvWarn by remember { mutableStateOf(false) }
     var autofillOn by remember { mutableStateOf(false) }
@@ -169,6 +174,13 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
                         .onFailure { toaster.show("Vault locked · try again") }
                 },
                 onError = { toaster.show(it) })
+        }
+        ToggleRow(
+            "PIN unlock",
+            if (prefs.pinLength > 0) "${prefs.pinLength} digits · erased after 5 wrong tries" else "Quick unlock, protected by the Pixel's security chip",
+            prefs.pinLength > 0,
+        ) { on ->
+            if (on) pinSetup = true else { vm.disablePin(); toaster.show("PIN unlock off") }
         }
         CycleRow("Auto-lock", "After leaving the app", autoLockOptions, prefs.autoLockSeconds) { v -> vm.settings.update { it.copy(autoLockSeconds = v) } }
         ToggleRow("Lock on screen off", "Seal the vault when the display sleeps", prefs.lockOnScreenOff) { on -> vm.settings.update { it.copy(lockOnScreenOff = on) } }
@@ -291,6 +303,7 @@ fun SettingsScreen(vm: VaultManager, nav: Navigator) {
         )
     }
     if (changePw) ChangePasswordSheet(vm, onDismiss = { changePw = false })
+    if (pinSetup) PinSetupSheet(vm, onDismiss = { pinSetup = false })
     if (wipe) WipeSheet(onDismiss = { wipe = false }) { vm.wipe(); wipe = false }
 }
 
@@ -418,7 +431,7 @@ private fun ChangePasswordSheet(vm: VaultManager, onDismiss: () -> Unit) {
             StrengthMeter(strength)
             VoidField(confirm, { confirm = it }, "Confirm new", secret = true, imeAction = ImeAction.Done)
             Text(
-                "The vault is re-encrypted under a brand-new key. Fingerprint unlock resets (re-enable it after). Backups you exported earlier still open with the old password.",
+                "The vault is re-encrypted under a brand-new key. Fingerprint and PIN unlock reset (re-enable them after). Backups you exported earlier still open with the old password.",
                 style = VoidType.BodySmall, color = VoidColors.TextTertiary,
             )
             error?.let { MonoLabel(it, color = VoidColors.Danger) }
@@ -440,6 +453,88 @@ private fun ChangePasswordSheet(vm: VaultManager, onDismiss: () -> Unit) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun PinSetupSheet(vm: VaultManager, onDismiss: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val toaster = LocalToaster.current
+    val haptics = rememberHaptics()
+    var length by remember { mutableIntStateOf(6) }
+    var first by remember { mutableStateOf<String?>(null) }
+    var entry by remember { mutableStateOf("") }
+    var state by remember { mutableStateOf(PinState.IDLE) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var shake by remember { mutableIntStateOf(0) }
+
+    fun reject(msg: String) {
+        message = msg; state = PinState.ERROR; shake++; haptics.reject()
+        scope.launch { kotlinx.coroutines.delay(650); entry = ""; state = PinState.IDLE }
+    }
+
+    fun complete(value: String) {
+        val firstPin = first
+        when {
+            firstPin == null && app.voidvault.vault.isWeakPin(value) -> reject("Too easy to guess · try another")
+            firstPin == null -> { first = value; entry = ""; message = null; haptics.tick() }
+            value != firstPin -> { first = null; reject("PINs didn't match · start again") }
+            else -> {
+                state = PinState.BUSY
+                scope.launch {
+                    val chars = value.toCharArray()
+                    try {
+                        vm.enablePin(chars)
+                        state = PinState.SUCCESS; haptics.confirm()
+                        toaster.show("PIN unlock on")
+                        kotlinx.coroutines.delay(350)
+                        onDismiss()
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        first = null; reject(e.message?.take(60) ?: "Could not set PIN")
+                    } finally {
+                        chars.fill('\u0000')
+                    }
+                }
+            }
+        }
+    }
+
+    VoidSheet(onDismiss, "PIN unlock") {
+        Text(if (first == null) "Choose a PIN" else "Confirm it", style = VoidType.Headline, color = VoidColors.TextPrimary)
+        VSpace(8.dp)
+        Text(
+            "Your vault key is wrapped by the PIN and then by a hardware key that never leaves this phone, so a copied vault can't be guessed offline. Five wrong PINs erase PIN unlock.",
+            style = VoidType.BodySmall, color = VoidColors.TextTertiary,
+        )
+        VSpace(16.dp)
+        if (first == null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(6, 8).forEach { n -> Chip("$n digits", length == n) { length = n; entry = ""; message = null; state = PinState.IDLE } }
+            }
+            VSpace(8.dp)
+        }
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            MonoLabel(message ?: if (first == null) "Enter $length digits" else "Re-enter to confirm", color = if (message != null) VoidColors.Danger else VoidColors.TextSecondary)
+            VSpace(16.dp)
+            PinDots(length, entry.length, state, shake)
+            VSpace(20.dp)
+            PinPad(
+                enabled = state != PinState.BUSY && state != PinState.SUCCESS,
+                keyHeight = 58.dp,
+                onDigit = { d ->
+                    if (entry.length < length && state != PinState.BUSY) {
+                        if (state == PinState.ERROR) state = PinState.IDLE
+                        message = null
+                        entry += d
+                        if (entry.length == length) complete(entry)
+                    }
+                },
+                onBackspace = { entry = entry.dropLast(1) },
+                onClear = { entry = "" },
+            )
         }
     }
 }
