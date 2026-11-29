@@ -16,6 +16,7 @@ No account, no cloud, no tracking. The vault never leaves the phone.
 
 - **Vault**: logins, payment cards and secure notes. Search, filters, favourites, tags, A–Z index and long-press to copy.
 - **Particle-sphere lock screen**: 2,400 depth-lit particles that you can drag, which tighten while the key is derived and scatter when the vault unlocks.
+- **PIN unlock (6 or 8 digits)**: the PIN goes through Argon2id and encrypts the vault key, and that result is encrypted again by a hardware Keystore key (StrongBox when available) that only works while the phone is unlocked. A copied vault can't be brute-forced offline. Five wrong PINs erase PIN unlock, and guessable PINs are refused.
 - **Fingerprint unlock**: the vault key is wrapped by an Android Keystore key, held in StrongBox (Titan M2) when available. That key requires a Class 3 biometric for each use and is destroyed if a new fingerprint is enrolled.
 - **Autofill service**: fills apps and browsers. It matches websites by registrable domain and apps by package name. Website domains are only trusted when they come from known browsers, so a WebView inside another app can't phish your credentials. It can save new logins, works with keyboard inline suggestions, and puts the 2FA code on the clipboard after filling.
 - **2FA codes (TOTP)**: RFC 6238 with SHA-1/256/512 and 6 or 8 digits. Add them by scanning a QR code (Google code scanner, no camera permission needed) or by pasting the secret or an `otpauth://` link. The code shows with a countdown ring.

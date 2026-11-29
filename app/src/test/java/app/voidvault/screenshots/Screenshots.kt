@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import app.voidvault.VoidApp
+import app.voidvault.review.FakeHardware
 import app.voidvault.ui.Route
 import app.voidvault.ui.VoidRoot
 import app.voidvault.ui.screens.HealthKind
@@ -127,5 +128,13 @@ class Screenshots {
     @Test fun s15_new_sheet() {
         seed()
         shot("15_generator_words") { VoidRoot(app.vault, listOf(Route.Generator)) }
+    }
+
+    @Test fun s16_lock_pin() {
+        seed()
+        app.vault.pinWrapperFactory = { FakeHardware() }
+        runBlocking { app.vault.enablePin("482916".toCharArray()) }
+        app.vault.lock()
+        shot("16_lock_pin", 3000) { VoidRoot(app.vault) }
     }
 }

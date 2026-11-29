@@ -14,6 +14,8 @@ data class Prefs(
     val haptics: Boolean = true,
     val lockOnScreenOff: Boolean = true,
     val failedAttempts: Int = 0,
+    /** Digits in the unlock PIN; 0 = PIN unlock off. */
+    val pinLength: Int = 0,
 )
 
 class Settings(context: Context) {
@@ -30,6 +32,7 @@ class Settings(context: Context) {
         haptics = sp.getBoolean("haptics", true),
         lockOnScreenOff = sp.getBoolean("screenOff", true),
         failedAttempts = sp.getInt("failed", 0),
+        pinLength = sp.getInt("pinLen", 0),
     )
 
     fun update(f: (Prefs) -> Prefs) {
@@ -42,6 +45,7 @@ class Settings(context: Context) {
             .putBoolean("haptics", n.haptics)
             .putBoolean("screenOff", n.lockOnScreenOff)
             .putInt("failed", n.failedAttempts)
+            .putInt("pinLen", n.pinLength)
             .apply()
         _prefs.value = n
     }
@@ -60,6 +64,20 @@ class Settings(context: Context) {
             }.apply()
         }
 
+    /** PIN-wrapped vault key (all fields are ciphertext or public KDF params). */
+    var pinBlob: PinBlob?
+        get() = sp.getString("pinBlob", null)?.let { runCatching { VaultCodec.json.decodeFromString(PinBlob.serializer(), it) }.getOrNull() }
+        set(v) {
+            sp.edit().apply {
+                if (v == null) remove("pinBlob") else putString("pinBlob", VaultCodec.json.encodeToString(PinBlob.serializer(), v))
+            }.commit()
+        }
+
+    /** Consecutive wrong PINs since the last successful unlock. */
+    var pinFailures: Int
+        get() = sp.getInt("pinFail", 0)
+        set(v) { sp.edit().putInt("pinFail", v).commit() }
+
     /** One-time UI hints (non-secret). */
     var longPressHintSeen: Boolean
         get() = sp.getBoolean("hintLongPress", false)
@@ -71,3 +89,18 @@ class Settings(context: Context) {
 
     fun clearAll() { sp.edit().clear().apply(); _prefs.value = Prefs() }
 }
+
+/**
+ * PIN unlock material. inner = AES-GCM(Argon2id(PIN, salt), vault key); outer = hardware-key
+ * AES-GCM(inner.iv || inner.ct). Without the device's Keystore key the inner layer is unreachable,
+ * so the PIN can't be brute-forced off-device; on-device, 5 misses delete the blob.
+ */
+@kotlinx.serialization.Serializable
+data class PinBlob(
+    val salt: String,
+    val m: Int,
+    val t: Int,
+    val length: Int,
+    val outerIv: String,
+    val outerCt: String,
+)

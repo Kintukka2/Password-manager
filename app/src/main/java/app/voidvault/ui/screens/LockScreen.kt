@@ -40,6 +40,18 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import app.voidvault.ui.Biometric
 import app.voidvault.ui.components.OutlineButton
+import app.voidvault.ui.components.ArrowLink
+import app.voidvault.ui.components.PadKey
+import app.voidvault.ui.components.PinDots
+import app.voidvault.ui.components.PinPad
+import app.voidvault.ui.components.PinState
+import app.voidvault.vault.PinLockedOutException
+import app.voidvault.vault.WrongPinException
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import app.voidvault.ui.components.VoidIcons
 import app.voidvault.ui.components.DashedBadge
 import app.voidvault.ui.components.LetterReveal
@@ -71,6 +83,13 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var shake by remember { mutableStateOf(0) }
+
+    // PIN mode is the default whenever a PIN is set; the master password is always one tap away.
+    var usePin by remember { mutableStateOf(vm.pinEnabled) }
+    var pin by remember { mutableStateOf("") }
+    var pinState by remember { mutableStateOf(PinState.IDLE) }
+    var pinMessage by remember { mutableStateOf<String?>(null) }
+    val pinLength = vm.settings.current.pinLength
 
     val intro = remember { Animatable(0f) }
     val contract = remember { Animatable(0f) }
@@ -127,6 +146,40 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
         }
     }
 
+    fun submitPin() {
+        if (busy) return
+        busy = true; pinState = PinState.BUSY; pinMessage = null
+        scope.launch {
+            val charge = launch { contract.animateTo(0.7f, tween(600, easing = Motion.EaseInOut)) }
+            val chars = pin.toCharArray()
+            try {
+                vm.unlockWithPin(chars)
+                pinState = PinState.SUCCESS
+            } catch (e: WrongPinException) {
+                charge.cancel(); contract.animateTo(0f, tween(300))
+                pinState = PinState.ERROR
+                pinMessage = "Wrong PIN · ${e.attemptsLeft} attempt${if (e.attemptsLeft == 1) "" else "s"} left"
+                fail(pinMessage!!)
+                delay(650)
+                pin = ""; pinState = PinState.IDLE
+            } catch (e: PinLockedOutException) {
+                charge.cancel(); contract.animateTo(0f, tween(300))
+                pin = ""; pinState = PinState.IDLE
+                usePin = false
+                fail("Too many wrong PINs · PIN unlock erased, use your master password")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                charge.cancel(); contract.animateTo(0f, tween(300))
+                pin = ""; pinState = PinState.IDLE
+                fail(e.message ?: "Could not open vault")
+            } finally {
+                chars.fill('\u0000')
+                busy = false
+            }
+        }
+    }
+
     fun tryBiometric() {
         val act = activity ?: return
         val cipher = vm.biometricUnlockCipher() ?: return
@@ -169,7 +222,7 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
             Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 MonoLabel("Void", color = VoidColors.TextPrimary)
                 Spacer(Modifier.padding(start = 10.dp))
-                DashedBadge("v1.1 · local")
+                DashedBadge("v1.2 · local")
                 Spacer(Modifier.weight(1f))
                 MonoLabel(clock.format(DateTimeFormatter.ofPattern("HH:mm")), color = VoidColors.TextTertiary)
             }
@@ -193,42 +246,88 @@ fun LockScreen(vm: VaultManager, unlocked: Boolean, onExitFinished: () -> Unit) 
                 }
             }
 
-            Column(Modifier.graphicsLayer { alpha = 1f - disperse.value; translationY = disperse.value * 40f }) {
-                LetterReveal("Locked.", style = VoidType.DisplayXL, delayMs = 250)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "Nothing to see here.",
-                    style = VoidType.DisplayL.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Light, fontSize = VoidType.Title.fontSize * 1.45f),
-                    color = VoidColors.Accent,
-                )
-                VSpace(32.dp)
-                VoidField(
-                    value = password,
-                    onValueChange = { password = it; error = null },
-                    label = "Master password",
-                    placeholder = "••••••••••••",
-                    secret = true,
-                    imeAction = ImeAction.Go,
-                    onIme = { unlockWithPassword() },
-                    error = error,
-                    shake = shake,
-                )
-                VSpace(20.dp)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PrimaryButton(
-                        if (busy) "Unlocking" else "Unlock",
-                        Modifier.weight(1f),
-                        enabled = password.isNotEmpty(),
-                        busy = busy,
-                        icon = if (busy) null else VoidIcons.ArrowRight,
-                    ) { unlockWithPassword() }
-                    if (bioReady) {
-                        OutlineButton("", Modifier.width(52.dp).semantics { contentDescription = "Unlock with fingerprint" }, icon = VoidIcons.Fingerprint) { tryBiometric() }
+            AnimatedContent(
+                targetState = usePin && vm.pinEnabled,
+                transitionSpec = { (fadeIn(tween(Motion.QUICK + 80)) + slideInVertically(tween(Motion.REVEAL - 200, easing = Motion.EaseOutQuint)) { it / 12 }) togetherWith fadeOut(tween(Motion.INSTANT)) },
+                modifier = Modifier.graphicsLayer { alpha = 1f - disperse.value; translationY = disperse.value * 40f },
+                label = "unlock-mode",
+            ) { pinMode ->
+                if (pinMode) {
+                    Column(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        MonoLabel(
+                            when { pinState == PinState.BUSY -> "Checking"; pinMessage != null -> pinMessage!!; else -> "Enter PIN" },
+                            color = if (pinMessage != null) VoidColors.Danger else VoidColors.TextSecondary,
+                        )
+                        VSpace(18.dp)
+                        PinDots(pinLength, pin.length, pinState, shake)
+                        VSpace(28.dp)
+                        PinPad(
+                            enabled = !busy,
+                            onDigit = { d ->
+                                if (pin.length < pinLength && !busy) {
+                                    if (pinState == PinState.ERROR) { pinState = PinState.IDLE }
+                                    pinMessage = null
+                                    pin += d
+                                    if (pin.length == pinLength) submitPin()
+                                }
+                            },
+                            onBackspace = { if (!busy) pin = pin.dropLast(1) },
+                            onClear = { if (!busy) pin = "" },
+                            leftKey = if (bioReady) ({
+                                PadKey(label = "Unlock with fingerprint", onClick = { tryBiometric() }) { tint ->
+                                    Icon(VoidIcons.Fingerprint, null, tint = VoidColors.Accent, modifier = Modifier.size(26.dp))
+                                }
+                            }) else null,
+                        )
+                        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.Center) {
+                            ArrowLink("Use master password", icon = VoidIcons.Key, underline = false, color = VoidColors.TextSecondary) {
+                                usePin = false; pin = ""; pinState = PinState.IDLE; pinMessage = null
+                            }
+                        }
                     }
-                }
-                Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val fails = vm.settings.current.failedAttempts
-                    if (fails > 0) MonoLabel("$fails failed attempt${if (fails == 1) "" else "s"} since last unlock", color = VoidColors.TextMuted)
+                } else {
+                    Column {
+                        LetterReveal("Locked.", style = VoidType.DisplayXL, delayMs = 250)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "Nothing to see here.",
+                            style = VoidType.DisplayL.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Light, fontSize = VoidType.Title.fontSize * 1.45f),
+                            color = VoidColors.Accent,
+                        )
+                        VSpace(32.dp)
+                        VoidField(
+                            value = password,
+                            onValueChange = { password = it; error = null },
+                            label = "Master password",
+                            placeholder = "••••••••••••",
+                            secret = true,
+                            imeAction = ImeAction.Go,
+                            onIme = { unlockWithPassword() },
+                            error = error,
+                            shake = shake,
+                        )
+                        VSpace(20.dp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PrimaryButton(
+                                if (busy) "Unlocking" else "Unlock",
+                                Modifier.weight(1f),
+                                enabled = password.isNotEmpty(),
+                                busy = busy,
+                                icon = if (busy) null else VoidIcons.ArrowRight,
+                            ) { unlockWithPassword() }
+                            if (bioReady) {
+                                OutlineButton("", Modifier.width(52.dp).semantics { contentDescription = "Unlock with fingerprint" }, icon = VoidIcons.Fingerprint) { tryBiometric() }
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            val fails = vm.settings.current.failedAttempts
+                            if (fails > 0) MonoLabel("$fails failed attempt${if (fails == 1) "" else "s"}", color = VoidColors.TextMuted)
+                            Spacer(Modifier.weight(1f))
+                            if (vm.pinEnabled) ArrowLink("Use PIN", icon = VoidIcons.ArrowRight, underline = false, color = VoidColors.TextSecondary) {
+                                usePin = true; error = null; password = ""
+                            }
+                        }
+                    }
                 }
             }
         }
